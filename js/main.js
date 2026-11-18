@@ -70,7 +70,8 @@
     if (!list || !pill) return;
 
     const links = $$('.side-link', list);
-    let active = links.find(l => l.classList.contains('is-active')) || links[0];
+    // A page may have no active item (e.g. Về Empire): the pill then only shows on hover
+    let active = links.find(l => l.classList.contains('is-active')) || null;
     let under = null;
     let start = null; // top edge
     let end = null;   // bottom edge
@@ -108,13 +109,19 @@
     }
 
     function moveTo(link, instant = false) {
-      if (!link) return;
+      pill.style.opacity = link ? '' : '0';
+      if (!link) {
+        if (under) under.classList.remove('is-under');
+        under = null;
+        return;
+      }
+      const wasHidden = !under;
       if (under) under.classList.remove('is-under');
       under = link;
       link.classList.add('is-under');
 
       const { a, b } = rectOf(link);
-      if (!start || instant || reduceMotion) {
+      if (!start || instant || reduceMotion || wasHidden) {
         start = createSpring(a);
         end = createSpring(b);
         render();
@@ -137,8 +144,10 @@
       link.addEventListener('pointerenter', () => moveTo(link));
       link.addEventListener('focus', () => moveTo(link));
       link.addEventListener('click', () => {
-        active.classList.remove('is-active');
-        active.removeAttribute('aria-current');
+        if (active) {
+          active.classList.remove('is-active');
+          active.removeAttribute('aria-current');
+        }
         active = link;
         link.classList.add('is-active');
         link.setAttribute('aria-current', 'page');
@@ -593,6 +602,41 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Tabs (Về Empire · course groups). Arrow keys move between tabs.
+     ------------------------------------------------------------------------ */
+  function initTabs() {
+    $$('[data-ab-tabs]').forEach(list => {
+      const tabs = $$('[role="tab"]', list);
+      const select = (tab, focus) => {
+        tabs.forEach(t => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (!panel) return;
+          panel.hidden = !on;
+          if (on) {
+            panel.classList.remove('is-entering');
+            void panel.offsetWidth;
+            panel.classList.add('is-entering');
+          }
+        });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab));
+        tab.addEventListener('keydown', e => {
+          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!step) return;
+          e.preventDefault();
+          select(tabs[(i + step + tabs.length) % tabs.length], true);
+        });
+      });
+    });
+  }
+
   initHeader();
   initNav();
   initSidebar();
@@ -605,5 +649,6 @@
   initToggles();
   initTicker();
   initForms();
+  initTabs();
   initReveal();
 })();

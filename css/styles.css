@@ -865,6 +865,10 @@ html[data-auth="member"] [data-guest-only] { display: none !important; }
    ========================================================================== */
 /* Narrower desktops: the sticky form moves out, the CTA card keeps its own form */
 @media (max-width: 1279px) {
+  /* Five header tabs: tighten them so logo, tabs and actions still fit on one row */
+  .topbar__tabs { gap: 6px; }
+  .topbar__tab { padding: 10px 14px; font-size: 14px; }
+  .topbar__logo, .topbar__actions { width: auto; }
   .layout { grid-template-columns: 256px minmax(0, 1fr); }
   .rightcol { display: none; }
 }

@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="vi" data-auth="guest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Về Empire · Empire Team</title>
+  <meta name="description" content="Về Empire Team: hoạt động nổi bật, hệ thống khoá học, đội ngũ giáo viên, thành tích và cảm nhận phụ huynh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/about.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Demo auth state (replace with your real session check): ?auth=member|guest or the last state saved by the demo login
+    (function () {
+      var q = new URLSearchParams(location.search).get('auth'), s = null;
+      try { s = localStorage.getItem('empire-auth'); } catch (e) {}
+      var a = q || s;
+      if (a === 'member' || a === 'guest') document.documentElement.dataset.auth = a;
+    })();
+  </script>
+</head>
+<body id="top" class="page-about">
+
+  <!--
+    Auth state lives on <html data-auth="guest|member">.
+    Guest: "Đăng nhập" in the top bar. Member: notifications in the top bar, account card in the sidebar.
+  -->
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar" data-header>
+    <a class="topbar__logo" href="index.html" aria-label="Empire Team – Trang chủ">
+      <img src="assets/img/logo.svg" width="184" height="32" alt="Empire Team">
+    </a>
+    <nav class="topbar__tabs" aria-label="Lối tắt">
+      <a class="topbar__tab" href="index.html">Trang chủ</a>
+      <a class="topbar__tab is-active" href="ve-empire.html" aria-current="page">Về Empire</a>
+      <a class="topbar__tab" href="index.html#khoa-hoc">Khóa học</a>
+      <a class="topbar__tab" href="index.html#thu-vien">Thư viện</a>
+      <a class="topbar__tab" href="index.html#tin-tuc">Tin tức</a>
+    </nav>
+    <div class="topbar__actions">
+      <a class="topbar__login" href="index.html#dang-ky" data-guest-only data-login>Đăng nhập</a>
+      <button class="hbtn notif" type="button" aria-label="Thông báo – có thông báo mới" data-member-only>
+        <span class="notif__icon"><img src="assets/img/nav-notification.svg" width="20" height="20" alt=""></span>
+        <img class="notif__dot" src="assets/img/unread-dot.svg" width="6" height="6" alt="">
+      </button>
+      <button class="hbtn burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="sidebar" data-drawer-toggle>
+        <img class="burger__open" src="assets/img/menu.svg" width="22" height="22" alt="">
+        <img class="burger__close" src="assets/img/close.svg" width="22" height="22" alt="">
+      </button>
+    </div>
+  </header>
+
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng" data-sidebar>
+      <div class="account" data-member-only>
+        <button class="account__btn" type="button" aria-expanded="false" aria-controls="account-menu" data-account-toggle>
+          <img class="account__avatar" src="assets/img/avatar-sidebar.png" width="40" height="40" alt="">
+          <span class="account__id">
+            <span class="b-m account__name" data-user-name>Mã Tiểu Linh</span>
+            <span class="cap account__email" data-user-email>matieulinh@tvb.com</span>
+          </span>
+          <img class="chev" src="assets/img/chevron-down.svg" width="12" height="12" alt="">
+        </button>
+        <div class="account__menu" id="account-menu" data-account-menu>
+          <div class="account__menu-inner">
+            <a class="menu-link" href="#"><img src="assets/img/nav-personal.svg" width="20" height="20" alt="">Thông tin cá nhân</a>
+            <a class="menu-link" href="#"><img src="assets/img/nav-ability.svg" width="20" height="20" alt="">Năng lực của tôi</a>
+            <a class="menu-link" href="index.html#khoa-hoc"><img src="assets/img/nav-book.svg" width="20" height="20" alt="">Khóa học của tôi</a>
+            <button class="menu-link menu-link--danger" type="button" data-logout><img src="assets/img/nav-logout.svg" width="20" height="20" alt="">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="side-panel" aria-label="Điều hướng chính">
+        <ul class="side-nav" data-nav>
+          <li class="nav-pill" aria-hidden="true" data-nav-pill></li>
+          <li><a class="side-link" href="index.html"><span class="side-ic"><img src="assets/img/nav-home.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-home-white.svg" width="20" height="20" alt=""></span>Trang chủ</a></li>
+          <li><a class="side-link is-active" href="ve-empire.html" aria-current="page"><span class="side-ic"><img src="assets/img/nav-about.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-about-white.svg" width="20" height="20" alt=""></span>Về Empire</a></li>
+          <li><a class="side-link" href="index.html#khoa-hoc"><span class="side-ic"><img src="assets/img/nav-book.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-book-white.svg" width="20" height="20" alt=""></span>Khoá học</a></li>
+          <li><a class="side-link" href="index.html#phong-live"><span class="side-ic"><img src="assets/img/nav-video.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-video-white.svg" width="20" height="20" alt=""></span>Phòng live</a></li>
+          <li><a class="side-link" href="index.html#quizlet"><span class="side-ic"><img src="assets/img/nav-quizlet.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-quizlet-white.svg" width="20" height="20" alt=""></span>Quizlet</a></li>
+          <li><a class="side-link" href="index.html#thi-thu"><span class="side-ic"><img src="assets/img/nav-report.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-report-white.svg" width="20" height="20" alt=""></span>Thi thử</a></li>
+          <li><a class="side-link" href="index.html#cong-dong"><span class="side-ic"><img src="assets/img/nav-community.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-community-white.svg" width="20" height="20" alt=""></span>Cộng đồng</a></li>
+          <li><a class="side-link" href="index.html#thu-vien"><span class="side-ic"><img src="assets/img/nav-library.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-library-white.svg" width="20" height="20" alt=""></span>Thư viện</a></li>
+          <li><a class="side-link" href="index.html#tin-tuc"><span class="side-ic"><img src="assets/img/nav-news.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-news-white.svg" width="20" height="20" alt=""></span>Tin tức</a></li>
+        </ul>
+      </nav>
+
+      <div class="side-extra">
+        <p class="b-m side-extra__label">Cùng Empire</p>
+        <div class="side-channels">
+          <a class="side-channel is-featured" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Empire Team</a>
+          <a class="side-channel" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Luyện thi HSA</a>
+          <a class="side-channel" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Luyện thi V-ACT</a>
+          <a class="side-channel" href="#"><span class="side-channel__ic side-channel__ic--tiktok"><img src="assets/img/channel-tiktok.svg" width="24.5" height="24.5" alt=""></span>@dgnl.empireteam</a>
+        </div>
+        <a class="b-m side-cta" href="index.html#dang-ky">Sẵn sàng chinh phục<br>HSA &amp; V-ACT?</a>
+      </div>
+    </aside>
+    <div class="scrim" data-scrim></div>
+
+  <main class="about">
+    <!-- 01 · Hoạt động nổi bật -->
+    <section class="ab-hero" id="hoat-dong">
+      <img class="ab-hero__glow" src="assets/img/about/hero-ellipse.svg" width="460" height="460" alt="" aria-hidden="true">
+      <div class="ab-hero__decor" aria-hidden="true">
+        <img class="ab-deco ab-deco--books" src="assets/img/about/deco-books-cap.svg" width="200" height="187.5" alt="">
+        <img class="ab-deco ab-deco--pencil" src="assets/img/about/deco-pencil.svg" width="92" height="184" alt="">
+        <img class="ab-deco ab-deco--trophy" src="assets/img/about/deco-trophy.svg" width="104" height="133.714" alt="">
+        <img class="ab-deco ab-spark ab-spark--1" src="assets/img/about/sparkle-28.svg" width="28" height="28" alt="">
+        <img class="ab-deco ab-spark ab-spark--2" src="assets/img/about/sparkle-18.svg" width="18" height="18" alt="">
+        <img class="ab-deco ab-spark ab-spark--3" src="assets/img/about/sparkle-26.svg" width="26" height="26" alt="">
+        <img class="ab-deco ab-spark ab-spark--4" src="assets/img/about/sparkle-20.svg" width="20" height="20" alt="">
+        <img class="ab-deco ab-spark ab-spark--5" src="assets/img/about/sparkle-20.svg" width="20" height="20" alt="">
+        <img class="ab-deco ab-spark ab-spark--6" src="assets/img/about/sparkle-24.svg" width="24" height="24" alt="">
+      </div>
+
+      <div class="ab-wrap ab-hero__head" data-reveal>
+        <span class="ab-eyebrow"><img src="assets/img/about/logo-square.svg" width="20" height="20" alt="">Về Empire Team</span>
+        <h1 class="ab-hero__title">Hoạt động nổi bật</h1>
+        <p class="ab-hero__sub">Những khoảnh khắc đáng nhớ của Empire: lễ vinh danh Top of Empire, sự kiện học viên và các hoạt động cộng đồng.</p>
+      </div>
+
+      <div class="ab-wrap ab-posts">
+        <article class="ab-post ab-post--feat" data-reveal>
+          <div class="ab-post__img">
+            <img src="assets/img/about/act-vinh-danh.jpg" width="1200" height="800" alt="Lễ vinh danh Top of Empire">
+            <span class="ab-tag" style="--bg:#ff5310">Vinh danh</span>
+            <span class="ab-sticker"><b>Mới</b><small>Nhất</small></span>
+          </div>
+          <div class="ab-post__body">
+            <p class="ab-date"><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</p>
+            <h2 class="ab-post__title">[Lễ vinh danh Top of Empire 2026 — tiêu đề bài viết]</h2>
+            <p class="ab-post__excerpt">[Tóm tắt 1–2 câu về buổi lễ: thời gian, địa điểm, số học viên được vinh danh…]</p>
+            <a class="ab-more" href="#">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></a>
+          </div>
+        </article>
+        <div class="ab-posts__side">
+          <article class="ab-post" data-reveal style="--d:.08s">
+            <div class="ab-post__img ab-post__img--short">
+              <img src="assets/img/about/act-su-kien.jpg" width="1200" height="800" alt="Sự kiện học viên Empire" style="object-position:50% 28%">
+              <span class="ab-tag" style="--bg:#3a90dd">Sự kiện</span>
+            </div>
+            <div class="ab-post__body">
+              <p class="ab-date"><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</p>
+              <h2 class="ab-post__title">[Sự kiện Empire — tiêu đề bài viết]</h2>
+              <p class="ab-post__excerpt">[Tóm tắt 1 câu]</p>
+              <a class="ab-more" href="#">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></a>
+            </div>
+          </article>
+          <article class="ab-post" data-reveal style="--d:.16s">
+            <div class="ab-post__img ab-post__img--short">
+              <img src="assets/img/about/act-cong-dong.jpg" width="1200" height="800" alt="Hoạt động cộng đồng Empire" style="object-position:50% 22%">
+              <span class="ab-tag" style="--bg:#31a388">Cộng đồng</span>
+            </div>
+            <div class="ab-post__body">
+              <p class="ab-date"><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</p>
+              <h2 class="ab-post__title">[Hoạt động cộng đồng / workshop — tiêu đề bài viết]</h2>
+              <p class="ab-post__excerpt">[Tóm tắt 1 câu]</p>
+              <a class="ab-more" href="#">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <a class="ab-btn ab-btn--ghost-light" href="#" data-reveal>Xem thêm hoạt động<img src="assets/img/about/arrow-white.svg" width="24" height="24" alt=""></a>
+    </section>
+
+    <!-- 02 · Khoá học (3 tab) -->
+    <section class="ab-section" id="khoa-hoc">
+      <div class="ab-wrap ab-stack">
+        <div class="ab-head" data-reveal>
+          <div class="ab-head__text">
+            <p class="ab-kicker">Hệ thống khoá học</p>
+            <h2 class="ab-title">Học gì ở Empire?</h2>
+            <p class="ab-lead">Lộ trình luyện thi chính, khoá bổ trợ nền tảng và ngoại ngữ — chọn tab để xem.</p>
+          </div>
+          <a class="ab-btn ab-btn--outline" href="index.html#khoa-hoc">Xem tất cả khoá học<img src="assets/img/about/arrow-brand.svg" width="24" height="24" alt=""></a>
+        </div>
+
+        <div class="ab-tabs" role="tablist" aria-label="Nhóm khoá học" data-ab-tabs data-reveal>
+          <button class="ab-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-chinh" id="tab-btn-chinh"><img src="assets/img/about/tab-book.svg" width="20" height="20" alt="">Khoá học chính<span class="ab-tab__count">[12] khoá</span></button>
+          <button class="ab-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-bo-tro" id="tab-btn-bo-tro" tabindex="-1"><img src="assets/img/about/tab-timer.svg" width="20" height="20" alt="">Khoá bổ trợ<span class="ab-tab__count">[8] khoá</span></button>
+          <button class="ab-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-ngoai-ngu" id="tab-btn-ngoai-ngu" tabindex="-1"><img src="assets/img/about/tab-flag.svg" width="20" height="20" alt="">Ngoại ngữ<span class="ab-tab__count">[6] khoá</span></button>
+        </div>
+
+        <div class="ab-panel ab-courses" id="tab-chinh" role="tabpanel" aria-labelledby="tab-btn-chinh">
+          <article class="course col--hsa" data-reveal>
+            <div class="course__thumb"><img src="assets/img/course-1.png" alt="Khoá ĐGNL HSA 2K9 – Tổ hợp Tiếng Anh"><span class="course__badge">-30% · Ưu đãi 2K9</span></div>
+            <div class="course__body">
+              <h3 class="b-m course__title">Khoá ĐGNL HSA 2K9 – Tổ hợp Tiếng Anh</h3>
+              <p class="cap course__meta">Xuất phát sớm · Khai giảng 01/10</p>
+              <p class="course__price"><span class="b-l">2.790.000đ</span><s class="cap">3.990.000đ</s></p>
+              <div class="course__actions"><a class="btn btn--grad btn--sm" href="index.html#dang-ky">Đăng ký ngay</a><a class="btn btn--ghost btn--sm" href="#">Chi tiết</a></div>
+            </div>
+          </article>
+          <article class="course col--hsa" data-reveal style="--d:.06s">
+            <div class="course__thumb"><img src="assets/img/course-2.png" alt="Casio chinh phục ĐGNL &amp; ĐGTD"><span class="course__badge">-30% · Ưu đãi 2K9</span></div>
+            <div class="course__body">
+              <h3 class="b-m course__title">Casio chinh phục ĐGNL &amp; ĐGTD</h3>
+              <p class="cap course__meta">Luyện đề · 15 đề chuẩn cấu trúc 2026</p>
+              <p class="course__price"><span class="b-l">1.290.000đ</span><s class="cap">1.790.000đ</s></p>
+              <div class="course__actions"><a class="btn btn--grad btn--sm" href="index.html#dang-ky">Đăng ký ngay</a><a class="btn btn--ghost btn--sm" href="#">Chi tiết</a></div>
+            </div>
+          </article>
+          <article class="course col--vact" data-reveal style="--d:.12s">
+            <div class="course__thumb"><img src="assets/img/course-3.png" alt="Casio chinh phục ĐGNL &amp; ĐGTD – Cấp tốc"><span class="course__badge">-30% · Ưu đãi 2K9</span></div>
+            <div class="course__body">
+              <h3 class="b-m course__title">Casio chinh phục ĐGNL &amp; ĐGTD</h3>
+              <p class="cap course__meta">Cấp tốc · Mục tiêu 900+</p>
+              <p class="course__price"><span class="b-l">2.490.000đ</span><s class="cap">3.590.000đ</s></p>
+              <div class="course__actions"><a class="btn btn--grad btn--sm" href="index.html#dang-ky">Đăng ký ngay</a><a class="btn btn--ghost btn--sm" href="#">Chi tiết</a></div>
+            </div>
+          </article>
+          <article class="course col--vact" data-reveal style="--d:.18s">
+            <div class="course__thumb"><img src="assets/img/course-4.png" alt="Casio chinh phục ĐGNL &amp; ĐGTD – Chuyên đề"><span class="course__badge">-30% · Ưu đãi 2K9</span></div>
+            <div class="course__body">
+              <h3 class="b-m course__title">Casio chinh phục ĐGNL &amp; ĐGTD</h3>
+              <p class="cap course__meta">Chuyên đề · Giải nhanh</p>
+              <p class="course__price"><span class="b-l">690.000đ</span><s class="cap">990.000đ</s></p>
+              <div class="course__actions"><a class="btn btn--grad btn--sm" href="index.html#dang-ky">Đăng ký ngay</a><a class="btn btn--ghost btn--sm" href="#">Chi tiết</a></div>
+            </div>
+          </article>
+        </div>
+        <div class="ab-panel ab-panel--empty" id="tab-bo-tro" role="tabpanel" aria-labelledby="tab-btn-bo-tro" hidden>
+          <p>Danh sách khoá bổ trợ đang được cập nhật.</p>
+        </div>
+        <div class="ab-panel ab-panel--empty" id="tab-ngoai-ngu" role="tabpanel" aria-labelledby="tab-btn-ngoai-ngu" hidden>
+          <p>Danh sách khoá ngoại ngữ đang được cập nhật.</p>
+        </div>
+
+        <p class="ab-note" data-reveal><img src="assets/img/about/info.svg" width="18" height="18" alt="">Khoá bổ trợ: Casio giải nhanh, Tiếng Anh nền tảng, Tư duy logic… · Ngoại ngữ: IELTS, TOEIC, Hán ngữ (HSK) — dùng cùng thẻ khoá học.</p>
+      </div>
+    </section>
+
+    <!-- 03 · Đội ngũ -->
+    <section class="ab-section ab-section--cream" id="doi-ngu">
+      <div class="ab-wrap ab-stack">
+        <div class="ab-head" data-reveal>
+          <div class="ab-head__text">
+            <p class="ab-kicker">Đội ngũ</p>
+            <h2 class="ab-title">Học cùng thầy cô dẫn đầu ĐGNL</h2>
+            <p class="ab-lead">Thầy cô đồng hành từ lấy gốc đến luyện đề thực chiến, luôn giải đáp trong nhóm học.</p>
+          </div>
+          <p class="ab-stat-pill"><b>20+</b>giáo viên ĐGNL</p>
+        </div>
+        <div class="ab-teachers">
+          <article class="teacher" style="--c:#0f3a8a;--sh:15,58,138;--d:0.00s" data-reveal>
+          <div class="teacher__photo"><img class="sprite-1" src="assets/img/teachers-sprite.png" alt="Thầy Tus (ảnh minh hoạ)"><span class="teacher__exp">⭐ 8+ năm kinh nghiệm</span><span class="chip teacher__exam" style="--bg:#0f3a8a">HSA</span></div>
+          <div class="teacher__id"><h3 class="h-xs">Thầy Tus</h3><p class="b-m teacher__subj">Toán · Tư duy định lượng</p></div>
+          <ul class="ticks"><li>Nhiều HS đạt 40+/50 phần Định lượng</li><li>Tác giả bộ 15 đề thực chiến HSA</li><li>Tiktok 60K followers</li></ul>
+          <div class="teacher__foot"><a class="b-m teacher__link" href="#">Xem hồ sơ →</a><span class="teacher__anon">🙈 Ẩn danh: Tắt</span></div>
+          </article>
+          <article class="teacher teacher--vact" style="--c:var(--vact-to);--d:0.06s" data-reveal>
+          <div class="teacher__photo"><img class="sprite-2" src="assets/img/teachers-sprite.png" alt="Cô Vân Anh (ảnh minh hoạ)"><span class="teacher__exp">⭐ 6+ năm kinh nghiệm</span><span class="chip teacher__exam" style="--bg:#55b6ff">V-ACT</span></div>
+          <div class="teacher__id"><h3 class="h-xs">Cô Vân Anh</h3><p class="b-m teacher__subj">Ngữ văn · Tiếng Việt</p></div>
+          <ul class="ticks"><li>HS đạt 280+/300 Tiếng Việt V-ACT</li><li>Chủ biên tài liệu đọc hiểu Empire</li><li>Livestream chữa đề mỗi tuần</li></ul>
+          <div class="teacher__foot"><a class="b-m teacher__link" href="#">Xem hồ sơ →</a><span class="teacher__anon">🙈 Ẩn danh: Tắt</span></div>
+          </article>
+          <article class="teacher" style="--c:#0f3a8a;--sh:15,58,138;--d:0.12s" data-reveal>
+          <div class="teacher__photo"><img class="sprite-3" src="assets/img/teachers-sprite.png" alt="Thầy Minh (ảnh minh hoạ)"><span class="teacher__exp">⭐ 7+ năm kinh nghiệm</span><span class="chip teacher__exam" style="--bg:#0f3a8a">HSA</span></div>
+          <div class="teacher__id"><h3 class="h-xs">Thầy Minh</h3><p class="b-m teacher__subj">Tiếng Anh</p></div>
+          <ul class="ticks"><li>IELTS 8.0 · Cử nhân SP TP.HCM</li><li>HS đạt 45+/50 phần Tiếng Anh</li><li>Giáo viên thỉnh giảng THPT chuyên</li></ul>
+          <div class="teacher__foot"><a class="b-m teacher__link" href="#">Xem hồ sơ →</a><span class="teacher__anon">🙈 Ẩn danh: Tắt</span></div>
+          </article>
+          <article class="teacher teacher--vact" style="--c:var(--vact-to);--d:0.18s" data-reveal>
+          <div class="teacher__photo"><img class="sprite-4" src="assets/img/teachers-sprite.png" alt="Cô Hà (ảnh minh hoạ)"><span class="teacher__exp">⭐ 10+ năm kinh nghiệm</span><span class="chip teacher__exam" style="--bg:#55b6ff">V-ACT</span></div>
+          <div class="teacher__id"><h3 class="h-xs">Cô Hà</h3><p class="b-m teacher__subj">Khoa học tự nhiên</p></div>
+          <ul class="ticks"><li>Thạc sĩ Sinh học · ĐHKHTN</li><li>HS đỗ Y Dược top đầu</li><li>Biên soạn chuyên đề Tư duy Khoa học</li></ul>
+          <div class="teacher__foot"><a class="b-m teacher__link" href="#">Xem hồ sơ →</a><span class="teacher__anon">🙈 Ẩn danh: Tắt</span></div>
+          </article>
+        </div>
+        <a class="ab-btn ab-btn--outline ab-center" href="#" data-reveal>Xem toàn bộ đội ngũ<img src="assets/img/about/arrow-brand.svg" width="24" height="24" alt=""></a>
+      </div>
+    </section>
+
+    <!-- 04 · Thành tích -->
+    <section class="ab-section" id="thanh-tich">
+      <div class="ab-wrap ab-stack">
+        <div class="ab-head" data-reveal>
+          <div class="ab-head__text">
+            <p class="ab-kicker">Thành tích</p>
+            <h2 class="ab-title">Bảng vàng Empire qua từng mùa thi</h2>
+            <p class="ab-lead">Những con số và gương mặt thủ khoa nói thay mọi lời giới thiệu.</p>
+          </div>
+          <a class="ab-btn ab-btn--outline" href="index.html#vinh-danh">Xem bảng vinh danh<img src="assets/img/about/arrow-brand.svg" width="24" height="24" alt=""></a>
+        </div>
+        <ul class="ab-stats" data-reveal>
+          <li class="ab-stat"><span class="ab-stat__ic"><img src="assets/img/about/stat-users.svg" width="24" height="24" alt=""></span><span class="ab-stat__text"><b>[120.000+]</b>học viên đã đồng hành</span></li>
+          <li class="ab-stat"><span class="ab-stat__ic"><img src="assets/img/about/stat-trophy.svg" width="24" height="24" alt=""></span><span class="ab-stat__text"><b>[1.000+]</b>học viên đạt điểm 100+ HSA</span></li>
+          <li class="ab-stat"><span class="ab-stat__ic"><img src="assets/img/about/stat-star.svg" width="24" height="24" alt=""></span><span class="ab-stat__text"><b>[50+]</b>thủ khoa – á khoa toàn quốc</span></li>
+          <li class="ab-stat"><span class="ab-stat__ic"><img src="assets/img/about/stat-flame.svg" width="24" height="24" alt=""></span><span class="ab-stat__text"><b>[95%]</b>học viên tăng điểm sau khoá</span></li>
+        </ul>
+        <div class="lanes">
+        <!-- Lane HSA -->
+        <article class="lane lane--hsa" data-lane>
+          <img class="lane__deco" src="assets/img/deco-lane-hsa.svg" width="200" height="200" alt="" aria-hidden="true">
+          <header class="lane__head">
+            <span class="exam-badge exam-badge--hsa exam-badge--44">H</span>
+            <div class="lane__titles">
+              <h3 class="h-m lane__title">Thủ khoa HSA 2026</h3>
+              <p class="b-m lane__sub">ĐHQG Hà Nội · 20 học viên vinh danh</p>
+            </div>
+            <span class="lane__max">Điểm tối đa 150</span>
+          </header>
+          <div class="lane__viewport">
+            <div class="lane__track" data-lane-track>
+              <div class="spot spot--feat">
+                <span class="spot__rank spot__rank--champ">CHAMPION</span>
+                <div class="portrait portrait--feat"><img src="assets/img/students-sprite.png" alt="Ảnh học viên (minh hoạ)"></div>
+                <div class="spot__info"><p class="h-s">Học viên Empire</p><p class="b-m spot__school">Trường trúng tuyển</p></div>
+                <div class="spot__score"><p class="h-m">128 / 150</p><p class="cap spot__muted">Điểm được xác thực</p></div>
+              </div>
+              <div class="spot">
+                <span class="spot__rank">TOP 2</span>
+                <div class="portrait portrait--std"><img src="assets/img/students-sprite.png" alt="Ảnh học viên (minh hoạ)"></div>
+                <div class="spot__info"><p class="h-xs">Học viên Empire</p><p class="b-m spot__school">Trường trúng tuyển</p></div>
+                <div class="spot__score spot__score--box"><p class="h-s">127 / 150</p><p class="cap spot__muted">Điểm được xác thực</p></div>
+              </div>
+              <div class="spot">
+                <span class="spot__rank">TOP 3</span>
+                <div class="portrait portrait--std"><img src="assets/img/students-sprite.png" alt="Ảnh học viên (minh hoạ)"></div>
+                <div class="spot__info"><p class="h-xs">Học viên Empire</p><p class="b-m spot__school">Trường trúng tuyển</p></div>
+                <div class="spot__score spot__score--box"><p class="h-s">120 / 150</p><p class="cap spot__muted">Điểm được xác thực</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="dots" data-lane-dots aria-hidden="true"></div>
+        </article>
+
+        <!-- Lane V-ACT -->
+        <article class="lane lane--vact" data-lane>
+          <img class="lane__deco" src="assets/img/deco-lane-vact.svg" width="200" height="200" alt="" aria-hidden="true">
+          <header class="lane__head">
+            <span class="exam-badge exam-badge--vact exam-badge--44">V</span>
+            <div class="lane__titles">
+              <h3 class="h-m lane__title">Thủ khoa V-ACT 2026</h3>
+              <p class="b-m lane__sub">ĐHQG TP.HCM · 10 học viên vinh danh</p>
+            </div>
+            <span class="lane__max">Điểm tối đa 1200</span>
+          </header>
+          <div class="lane__viewport">
+            <div class="lane__track" data-lane-track>
+              <div class="spot spot--feat">
+                <span class="spot__rank spot__rank--champ">CHAMPION</span>
+                <div class="portrait portrait--feat"><img src="assets/img/students-sprite.png" alt="Ảnh học viên (minh hoạ)"></div>
+                <div class="spot__info"><p class="h-s">Học viên Empire</p><p class="b-m spot__school">Trường trúng tuyển</p></div>
+                <div class="spot__score"><p class="h-m">1158 / 1200</p><p class="cap spot__muted">Điểm được xác thực</p></div>
+              </div>
+              <div class="spot">
+                <span class="spot__rank">TOP 2</span>
+                <div class="portrait portrait--std"><img src="assets/img/students-sprite.png" alt="Ảnh học viên (minh hoạ)"></div>
+                <div class="spot__info"><p class="h-xs">Học viên Empire</p><p class="b-m spot__school">Trường trúng tuyển</p></div>
+                <div class="spot__score spot__score--box"><p class="h-s">1095 / 1200</p><p class="cap spot__muted">Điểm được xác thực</p></div>
+              </div>
+              <div class="spot">
+                <span class="spot__rank">TOP 3</span>
+                <div class="portrait portrait--std"><img src="assets/img/students-sprite.png" alt="Ảnh học viên (minh hoạ)"></div>
+                <div class="spot__info"><p class="h-xs">Học viên Empire</p><p class="b-m spot__school">Trường trúng tuyển</p></div>
+                <div class="spot__score spot__score--box"><p class="h-s">1082 / 1200</p><p class="cap spot__muted">Điểm được xác thực</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="dots" data-lane-dots aria-hidden="true"></div>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- 05 · Hướng nghiệp -->
+    <section class="ab-section ab-section--blush" id="huong-nghiep">
+      <div class="ab-wrap ab-stack">
+        <div class="ab-career">
+          <div class="ab-career__copy" data-reveal>
+            <span class="ab-chip-soft"><img src="assets/img/about/clock.svg" width="16" height="16" alt="">Miễn phí · Có kết quả ngay sau 10 phút</span>
+            <div class="ab-career__heading">
+              <p class="ab-kicker">Hướng nghiệp Empire</p>
+              <h2 class="ab-career__title">Hiểu mình, <span>chọn đúng ngành</span></h2>
+            </div>
+            <p class="ab-career__lead">Làm trắc nghiệm Holland &amp; 16 nhóm tính cách để nhận gợi ý nhóm ngành phù hợp, rồi đối chiếu ngay với điểm chuẩn 3 năm gần nhất.</p>
+            <ul class="ab-mini-stats">
+              <li><b>302</b>Trường đại học</li>
+              <li><b>329</b>Ngành đào tạo</li>
+              <li><b>3 năm</b>Dữ liệu điểm chuẩn</li>
+            </ul>
+            <div class="ab-career__cta">
+              <a class="ab-btn ab-btn--solid" href="#">Bắt đầu trắc nghiệm<img src="assets/img/about/arrow-white.svg" width="24" height="24" alt=""></a>
+              <a class="ab-btn ab-btn--outline" href="#">Tra cứu điểm chuẩn</a>
+            </div>
+          </div>
+          <div class="ab-result" data-reveal style="--d:.1s" data-bars>
+            <span class="ab-result__sticker"><img src="assets/img/about/star-sticker.svg" width="16" height="16" alt="">Chỉ 10 phút</span>
+            <div class="ab-result__head">
+              <span class="ab-result__code">SEA</span>
+              <div class="ab-result__name"><p>Kết quả mẫu</p><h3>Người dẫn dắt – truyền cảm hứng</h3></div>
+            </div>
+            <div class="ab-bars">
+              <div class="ab-bar" style="--v:86%;--c:#ff8f29"><p><span>Xã hội (S)</span><b>86%</b></p><span class="ab-bar__track"><span class="ab-bar__fill"></span></span></div>
+              <div class="ab-bar" style="--v:72%;--c:#ef6348"><p><span>Quản lý (E)</span><b>72%</b></p><span class="ab-bar__track"><span class="ab-bar__fill"></span></span></div>
+              <div class="ab-bar" style="--v:58%;--c:#ffb21a"><p><span>Nghệ thuật (A)</span><b>58%</b></p><span class="ab-bar__track"><span class="ab-bar__fill"></span></span></div>
+            </div>
+            <div class="ab-result__majors">
+              <p>Ngành gợi ý cho bạn</p>
+              <ul><li>Quan hệ công chúng</li><li>Tâm lý học</li><li>Marketing</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ab-tests">
+          <a class="ab-test" href="#" style="--c:#ff8f29;--bg:rgba(255,143,41,.14)" data-reveal>
+            <span class="ab-test__top"><span class="ab-test__ic"><img src="assets/img/about/test-book.svg" width="24" height="24" alt=""></span><span class="ab-test__tag">Gợi ý ngành</span></span>
+            <h3>Trắc nghiệm Holland</h3>
+            <p>60 hoạt động · Mô hình RIASEC — gợi ý nhóm ngành phù hợp sở thích.</p>
+            <span class="ab-test__go">Làm bài ngay<img src="assets/img/about/arrow-orange-16.svg" width="16" height="16" alt=""></span>
+          </a>
+          <a class="ab-test" href="#" style="--c:#3a90dd;--bg:rgba(58,144,221,.14);--d:.06s" data-reveal>
+            <span class="ab-test__top"><span class="ab-test__ic"><img src="assets/img/about/test-person.svg" width="24" height="24" alt=""></span><span class="ab-test__tag">Tính cách</span></span>
+            <h3>MBTI 16 nhóm tính cách</h3>
+            <p>60 tình huống — tham khảo tính cách và môi trường làm việc hợp với bạn.</p>
+            <span class="ab-test__go">Làm bài ngay<img src="assets/img/about/arrow-orange-16.svg" width="16" height="16" alt=""></span>
+          </a>
+          <a class="ab-test" href="#" style="--c:#31a388;--bg:rgba(49,163,136,.14);--d:.12s" data-reveal>
+            <span class="ab-test__top"><span class="ab-test__ic"><img src="assets/img/about/test-star.svg" width="24" height="24" alt=""></span><span class="ab-test__tag">Giải trí</span></span>
+            <h3>Thần số học</h3>
+            <p>Khám phá con số chủ đạo của bạn — chỉ mang tính giải trí.</p>
+            <span class="ab-test__go">Làm bài ngay<img src="assets/img/about/arrow-orange-16.svg" width="16" height="16" alt=""></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Mạng xã hội -->
+    <section class="ab-section" id="mang-xa-hoi">
+      <div class="ab-wrap ab-social">
+        <div class="ab-social__copy">
+          <div class="ab-social__head" data-reveal>
+            <p class="ab-kicker">Mạng xã hội</p>
+            <span class="chip ab-social__chip">💬 Kênh hỗ trợ chính thức</span>
+            <h2 class="h-s">3 fanpage lớn + TikTok đồng hành mỗi ngày</h2>
+          </div>
+          <div class="ab-channels">
+            <a class="ab-channel" href="#" data-reveal>
+              <span class="ab-channel__ic"><img src="assets/img/about/social-facebook.svg" width="38.3333" height="38.3333" alt=""></span>
+              <span class="b-m ab-channel__name">Empire Team</span>
+              <span class="cap ab-channel__desc">Fanpage · Tin thi &amp; livestream</span>
+              <span class="chip" style="--bg:#1e69f3">Theo dõi ↗</span>
+            </a>
+            <a class="ab-channel" href="#" data-reveal style="--d:.05s">
+              <span class="ab-channel__ic"><span class="exam-badge exam-badge--hsa">H</span></span>
+              <span class="b-m ab-channel__name">Luyện thi HSA</span>
+              <span class="cap ab-channel__desc">Nhóm · Hỏi đáp &amp; đề HSA</span>
+              <span class="chip" style="--bg:#0f3a8a">Tham gia ↗</span>
+            </a>
+            <a class="ab-channel" href="#" data-reveal style="--d:.1s">
+              <span class="ab-channel__ic"><span class="exam-badge exam-badge--vact">V</span></span>
+              <span class="b-m ab-channel__name">Luyện thi V-ACT</span>
+              <span class="cap ab-channel__desc">Nhóm · Hỏi đáp &amp; đề V-ACT</span>
+              <span class="chip" style="--bg:#55b6ff">Tham gia ↗</span>
+            </a>
+            <a class="ab-channel" href="#" data-reveal style="--d:.15s">
+              <span class="ab-channel__ic"><img src="assets/img/about/social-tiktok.svg" width="35" height="35" alt=""></span>
+              <span class="b-m ab-channel__name">@dgnl.empireteam</span>
+              <span class="cap ab-channel__desc">TikTok · Mẹo làm bài 60s</span>
+              <span class="chip" style="--bg:#171717">Xem ↗</span>
+            </a>
+          </div>
+          <div class="ab-perks" data-reveal>
+            <p>Theo dõi để nhận mỗi ngày</p>
+            <ul>
+              <li><img src="assets/img/about/perk-book.svg" width="16" height="16" alt="">Đề luyện mỗi ngày</li>
+              <li><img src="assets/img/about/perk-camera.svg" width="16" height="16" alt="">Livestream chữa đề</li>
+              <li><img src="assets/img/about/perk-flame.svg" width="16" height="16" alt="">Mẹo thi ĐGNL</li>
+              <li><img src="assets/img/about/perk-calendar.svg" width="16" height="16" alt="">Tin tuyển sinh mới</li>
+              <li><img src="assets/img/about/perk-trophy.svg" width="16" height="16" alt="">[Minigame &amp; quà tặng]</li>
+            </ul>
+          </div>
+        </div>
+        <img class="ab-social__hero" src="assets/img/about/social-hero.jpg" width="840" height="992" loading="lazy" alt="Học sinh Empire (ảnh minh hoạ)" data-reveal style="--d:.1s">
+      </div>
+    </section>
+
+    <!-- 07 · Cảm nhận phụ huynh -->
+    <section class="ab-section ab-section--cream" id="phu-huynh">
+      <div class="ab-wrap ab-stack">
+        <div class="ab-head" data-reveal>
+          <div class="ab-head__text">
+            <p class="ab-kicker">Cảm nhận của phụ huynh</p>
+            <h2 class="ab-title">Phụ huynh yên tâm khi con học ở Empire</h2>
+            <p class="ab-lead">Những chia sẻ thật từ phụ huynh đã đồng hành cùng con trong mùa thi ĐGNL.</p>
+          </div>
+          <p class="ab-rating"><span class="ab-stars" aria-label="5 sao"><img src="assets/img/about/star-sticker.svg" width="16" height="16" alt=""><img src="assets/img/about/star-sticker.svg" width="16" height="16" alt=""><img src="assets/img/about/star-sticker.svg" width="16" height="16" alt=""><img src="assets/img/about/star-sticker.svg" width="16" height="16" alt=""><img src="assets/img/about/star-sticker.svg" width="16" height="16" alt=""></span>[4.9/5] · [2.000+] phụ huynh</p>
+        </div>
+
+        <div class="ab-reviews">
+          <article class="ab-review ab-review--video" data-reveal>
+            <div class="ab-review__media">
+              <img src="assets/img/about/parent-1.jpg" width="720" height="604" alt="Phụ huynh Empire (ảnh minh hoạ)">
+              <button class="ab-review__play" type="button" aria-label="Phát video phỏng vấn phụ huynh"><img src="assets/img/about/play-btn.svg" width="96" height="96" alt=""></button>
+              <p class="ab-review__cap">[Video phỏng vấn phụ huynh · 60s]</p>
+            </div>
+            <div class="ab-review__body">
+              <p class="ab-review__quote">“[Trích dẫn ngắn từ video — ví dụ: Con tự tin hơn hẳn sau 3 tháng học.]”</p>
+              <div class="ab-person"><img src="assets/img/about/parent-1.jpg" width="44" height="44" alt=""><p><b>[Chị Nguyễn Thị A]</b><span>[Phụ huynh em B · Hà Nội]</span></p></div>
+              <span class="ab-result-chip">[Con đạt 112/150 HSA]</span>
+            </div>
+          </article>
+          <article class="ab-review" data-reveal style="--d:.08s">
+            <div class="ab-review__main">
+              <span class="ab-review__mark" aria-hidden="true">“</span>
+              <span class="ab-stars ab-stars--18"><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""></span>
+              <p class="ab-review__text">“[Cảm nhận của phụ huynh về sự tiến bộ của con: lộ trình rõ ràng, thầy cô theo sát, báo cáo kết quả định kỳ…]”</p>
+            </div>
+            <div class="ab-review__foot">
+              <div class="ab-person"><img src="assets/img/about/parent-2.jpg" width="44" height="44" alt=""><p><b>[Anh Trần Văn C]</b><span>[Phụ huynh em D · TP.HCM]</span></p></div>
+              <span class="ab-result-chip">[Con đạt 1050/1200 V-ACT]</span>
+            </div>
+          </article>
+          <article class="ab-review" data-reveal style="--d:.16s">
+            <div class="ab-review__main">
+              <span class="ab-review__mark" aria-hidden="true">“</span>
+              <span class="ab-stars ab-stars--18"><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""><img src="assets/img/about/star-18.svg" width="18" height="18" alt=""></span>
+              <p class="ab-review__text">“[Cảm nhận của phụ huynh về sự đồng hành: tư vấn tận tình, nhóm hỗ trợ giải đáp nhanh, con chủ động học hơn…]”</p>
+            </div>
+            <div class="ab-review__foot">
+              <div class="ab-person"><img src="assets/img/about/parent-3.jpg" width="44" height="44" alt=""><p><b>[Chị Lê Thị E]</b><span>[Phụ huynh em F · Đà Nẵng]</span></p></div>
+              <span class="ab-result-chip">[Con đỗ ĐH Bách khoa HN]</span>
+            </div>
+          </article>
+        </div>
+
+        <a class="ab-btn ab-btn--solid ab-center" href="index.html#dang-ky" data-reveal>Đăng ký tư vấn cho con<img src="assets/img/about/arrow-white.svg" width="24" height="24" alt=""></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__cols wrap">
+      <div class="footer__brand" data-reveal>
+        <img src="assets/img/logo-footer.svg" width="179" height="31" alt="Empire Team">
+        <p class="b-l footer__name">Hệ Thống Giáo Dục Empire Team</p>
+        <p class="b-m">Hệ thống luyện thi Đánh giá năng lực trực tuyến, kết hợp học thuật chuyên sâu, rèn luyện tư duy và công nghệ cá nhân hoá giúp học sinh tối ưu điểm số và chinh phục kỳ thi đại học.</p>
+        <div class="social">
+          <a class="ic ic--28" href="#" aria-label="Facebook"><img src="assets/img/footer-facebook.svg" width="26.8333" height="26.8334" alt="" style="left:.58px;top:.58px"></a>
+          <a class="ic ic--28" href="#" aria-label="TikTok"><img src="assets/img/footer-tiktok.svg" width="24.5" height="24.5" alt="" style="left:1.75px;top:1.75px"></a>
+          <a class="ic ic--28" href="#" aria-label="YouTube"><img src="assets/img/footer-youtube.svg" width="28" height="19.6934" alt="" style="left:0;top:4.15px"></a>
+          <a class="ic ic--28" href="#" aria-label="Messenger"><img src="assets/img/footer-messenger.svg" width="27.7177" height="28" alt="" style="left:.14px;top:0"></a>
+          <a class="ic ic--28" href="#" aria-label="Zalo"><img src="assets/img/footer-zalo.svg" width="28" height="28" alt="" style="left:0;top:0"></a>
+        </div>
+      </div>
+      <nav class="footer__col" aria-label="Thông tin" data-reveal>
+        <p class="b-l footer__h">Thông tin</p>
+        <a class="b-m" href="index.html#khoa-hoc">Tìm khoá học</a>
+        <a class="b-m" href="index.html#giao-vien">Giáo viên</a>
+        <a class="b-m" href="#">Khoá học của tôi</a>
+        <a class="b-m" href="#">Điều khoản sử dụng</a>
+      </nav>
+      <nav class="footer__col" aria-label="Học viên" data-reveal>
+        <p class="b-l footer__h">Học viên</p>
+        <a class="b-m" href="#">Tài khoản</a>
+        <a class="b-m" href="#">Thời khoá biểu của tôi</a>
+        <a class="b-m" href="#">Khoá học của tôi</a>
+      </nav>
+      <div class="footer__col" data-reveal>
+        <p class="b-l footer__h">Liên hệ</p>
+        <p class="b-m footer__row"><img src="assets/img/footer-mail.svg" width="20" height="20" alt=""><a href="mailto:hotro@empire.edu.vn">hotro@empire.edu.vn</a></p>
+        <p class="b-m footer__row"><img src="assets/img/footer-phone.svg" width="20" height="20" alt=""><a href="tel:0988585856">098 858 5856</a></p>
+        <p class="b-m footer__row"><img src="assets/img/footer-address.svg" width="20" height="20" alt=""><span>Trụ sở chính: D2-L21, An Vượng, Khu đô thị Dương Nội, Phường Dương Nội, Thành phố Hà Nội, Việt Nam</span></p>
+        <p class="b-m footer__row"><img src="assets/img/footer-address.svg" width="20" height="20" alt=""><span>Văn phòng TP. HCM: 409/25 Nguyễn Trọng Tuyển, Tân Sơn Hòa, Hồ Chí Minh</span></p>
+      </div>
+    </div>
+    <div class="footer__legal wrap">
+      <div class="footer__company">
+        <p class="b-l footer__legal-title">Thông tin doanh nghiệp</p>
+        <p class="b-m footer__strong">Công ty TNHH Phát triển Giáo dục Empire</p>
+        <p class="b-m">Giấy CNĐKKD số: 0111275377 cấp ngày 06/11/2025 tại Sở Tài chính Thành phố Hà Nội.</p>
+        <p class="b-m">Địa chỉ: D2-L21, An Vượng, Khu đô thị Dương Nội, Phường Dương Nội, Thành phố Hà Nội, Việt Nam.</p>
+        <p class="b-m footer__strong">Chịu trách nhiệm nội dung: Nguyễn Thị Nhi</p>
+        <p class="b-m">Điện thoại: <a href="tel:0988585856">098 858 5856</a> — Email: <a href="mailto:hotro@empire.edu.vn">hotro@empire.edu.vn</a></p>
+        <a class="b-m footer__terms" href="#">Thỏa thuận cung cấp và sử dụng dịch vụ</a>
+      </div>
+      <p class="b-m footer__copy">© 2026 Empire Team</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
+
