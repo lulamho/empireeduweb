@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="vi" data-auth="guest">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoạt động của Empire · Empire Team</title>
+  <meta name="description" content="Hoạt động của Empire Team: lễ vinh danh, sự kiện học viên, lớp học và hoạt động cộng đồng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/about.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Demo auth state (replace with your real session check): ?auth=member|guest or the last state saved by the demo login
+    (function () {
+      var q = new URLSearchParams(location.search).get('auth'), s = null;
+      try { s = localStorage.getItem('empire-auth'); } catch (e) {}
+      var a = q || s;
+      if (a === 'member' || a === 'guest') document.documentElement.dataset.auth = a;
+    })();
+  </script>
+</head>
+<body id="top" class="page-about page-activities">
+
+  <!--
+    Auth state lives on <html data-auth="guest|member">.
+    Guest: "Đăng nhập" in the top bar. Member: notifications in the top bar, account card in the sidebar.
+  -->
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar" data-header>
+    <a class="topbar__logo" href="index.html" aria-label="Empire Team – Trang chủ">
+      <img src="assets/img/logo.svg" width="184" height="32" alt="Empire Team">
+    </a>
+    <nav class="topbar__tabs" aria-label="Lối tắt">
+      <a class="topbar__tab" href="index.html">Trang chủ</a>
+      <a class="topbar__tab is-active" href="ve-empire.html" aria-current="page">Về Empire</a>
+      <a class="topbar__tab" href="index.html#khoa-hoc">Khóa học</a>
+      <a class="topbar__tab" href="index.html#thu-vien">Thư viện</a>
+      <a class="topbar__tab" href="index.html#tin-tuc">Tin tức</a>
+    </nav>
+    <div class="topbar__actions">
+      <a class="topbar__login" href="index.html#dang-ky" data-guest-only data-login>Đăng nhập</a>
+      <button class="hbtn notif" type="button" aria-label="Thông báo – có thông báo mới" data-member-only>
+        <span class="notif__icon"><img src="assets/img/nav-notification.svg" width="20" height="20" alt=""></span>
+        <img class="notif__dot" src="assets/img/unread-dot.svg" width="6" height="6" alt="">
+      </button>
+      <button class="hbtn burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="sidebar" data-drawer-toggle>
+        <img class="burger__open" src="assets/img/menu.svg" width="22" height="22" alt="">
+        <img class="burger__close" src="assets/img/close.svg" width="22" height="22" alt="">
+      </button>
+    </div>
+  </header>
+
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng" data-sidebar>
+      <div class="account" data-member-only>
+        <button class="account__btn" type="button" aria-expanded="false" aria-controls="account-menu" data-account-toggle>
+          <img class="account__avatar" src="assets/img/avatar-sidebar.png" width="40" height="40" alt="">
+          <span class="account__id">
+            <span class="b-m account__name" data-user-name>Mã Tiểu Linh</span>
+            <span class="cap account__email" data-user-email>matieulinh@tvb.com</span>
+          </span>
+          <img class="chev" src="assets/img/chevron-down.svg" width="12" height="12" alt="">
+        </button>
+        <div class="account__menu" id="account-menu" data-account-menu>
+          <div class="account__menu-inner">
+            <a class="menu-link" href="#"><img src="assets/img/nav-personal.svg" width="20" height="20" alt="">Thông tin cá nhân</a>
+            <a class="menu-link" href="#"><img src="assets/img/nav-ability.svg" width="20" height="20" alt="">Năng lực của tôi</a>
+            <a class="menu-link" href="index.html#khoa-hoc"><img src="assets/img/nav-book.svg" width="20" height="20" alt="">Khóa học của tôi</a>
+            <button class="menu-link menu-link--danger" type="button" data-logout><img src="assets/img/nav-logout.svg" width="20" height="20" alt="">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="side-panel" aria-label="Điều hướng chính">
+        <ul class="side-nav" data-nav>
+          <li class="nav-pill" aria-hidden="true" data-nav-pill></li>
+          <li><a class="side-link" href="index.html"><span class="side-ic"><img src="assets/img/nav-home.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-home-white.svg" width="20" height="20" alt=""></span>Trang chủ</a></li>
+          <li><a class="side-link is-active" href="ve-empire.html" aria-current="page"><span class="side-ic"><img src="assets/img/nav-about.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-about-white.svg" width="20" height="20" alt=""></span>Về Empire</a></li>
+          <li><a class="side-link" href="index.html#khoa-hoc"><span class="side-ic"><img src="assets/img/nav-book.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-book-white.svg" width="20" height="20" alt=""></span>Khoá học</a></li>
+          <li><a class="side-link" href="index.html#phong-live"><span class="side-ic"><img src="assets/img/nav-video.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-video-white.svg" width="20" height="20" alt=""></span>Phòng live</a></li>
+          <li><a class="side-link" href="index.html#quizlet"><span class="side-ic"><img src="assets/img/nav-quizlet.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-quizlet-white.svg" width="20" height="20" alt=""></span>Quizlet</a></li>
+          <li><a class="side-link" href="index.html#thi-thu"><span class="side-ic"><img src="assets/img/nav-report.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-report-white.svg" width="20" height="20" alt=""></span>Thi thử</a></li>
+          <li><a class="side-link" href="index.html#cong-dong"><span class="side-ic"><img src="assets/img/nav-community.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-community-white.svg" width="20" height="20" alt=""></span>Cộng đồng</a></li>
+          <li><a class="side-link" href="index.html#thu-vien"><span class="side-ic"><img src="assets/img/nav-library.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-library-white.svg" width="20" height="20" alt=""></span>Thư viện</a></li>
+          <li><a class="side-link" href="index.html#tin-tuc"><span class="side-ic"><img src="assets/img/nav-news.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-news-white.svg" width="20" height="20" alt=""></span>Tin tức</a></li>
+        </ul>
+      </nav>
+
+      <div class="side-extra">
+        <p class="b-m side-extra__label">Cùng Empire</p>
+        <div class="side-channels">
+          <a class="side-channel is-featured" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Empire Team</a>
+          <a class="side-channel" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Luyện thi HSA</a>
+          <a class="side-channel" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Luyện thi V-ACT</a>
+          <a class="side-channel" href="#"><span class="side-channel__ic side-channel__ic--tiktok"><img src="assets/img/channel-tiktok.svg" width="24.5" height="24.5" alt=""></span>@dgnl.empireteam</a>
+        </div>
+        <a class="b-m side-cta" href="index.html#dang-ky">Sẵn sàng chinh phục<br>HSA &amp; V-ACT?</a>
+      </div>
+    </aside>
+    <div class="scrim" data-scrim></div>
+
+  <main class="about">
+    <!-- 01 · Tiêu đề + bài mới nhất -->
+    <section class="act-hero">
+      <div class="ab-hero__decor act-hero__decor" aria-hidden="true">
+        <img class="ab-deco act-deco--books" src="assets/img/about/deco-books-cap-soft.svg" width="180" height="168.75" alt="">
+        <img class="ab-deco act-deco--pencil" src="assets/img/about/deco-pencil-soft.svg" width="86" height="172" alt="">
+        <img class="ab-deco act-deco--trophy" src="assets/img/about/deco-trophy-soft.svg" width="100" height="128.571" alt="">
+        <img class="ab-deco ab-spark act-spark--1" src="assets/img/about/sparkle-24.svg" width="24" height="24" alt="">
+        <img class="ab-deco ab-spark act-spark--2" src="assets/img/about/sparkle-18.svg" width="18" height="18" alt="">
+        <img class="ab-deco ab-spark act-spark--3" src="assets/img/about/sparkle-22.svg" width="22" height="22" alt="">
+        <img class="ab-deco ab-spark act-spark--4" src="assets/img/about/sparkle-18.svg" width="18" height="18" alt="">
+        <img class="ab-deco ab-spark act-spark--5" src="assets/img/about/sparkle-22.svg" width="22" height="22" alt="">
+        <img class="ab-deco ab-spark act-spark--6" src="assets/img/about/sparkle-16.svg" width="16" height="16" alt="">
+      </div>
+
+      <div class="ab-wrap act-hero__head" data-reveal>
+        <a class="act-back" href="ve-empire.html"><img src="assets/img/about/arrow-back-white.svg" width="18" height="18" alt="">Về Empire</a>
+        <h1 class="ab-hero__title">Hoạt động của Empire</h1>
+        <p class="ab-hero__sub">Lễ vinh danh, sự kiện học viên và hoạt động cộng đồng — những khoảnh khắc làm nên Empire.</p>
+      </div>
+
+      <article class="ab-wrap act-latest" data-reveal>
+        <div class="act-latest__img">
+          <img src="assets/img/about/act-vinh-danh.jpg" width="1200" height="800" alt="Lễ vinh danh Top of Empire">
+          <span class="ab-tag act-latest__tag" style="--bg:#ff5310">Vinh danh</span>
+          <span class="ab-sticker act-latest__sticker"><b>Mới</b><small>Nhất</small></span>
+        </div>
+        <div class="act-latest__body">
+          <p class="act-meta act-meta--l">
+            <span><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</span>
+            <span><img src="assets/img/about/clock-amber.svg" width="16" height="16" alt="">[5] phút đọc</span>
+          </p>
+          <h2 class="act-latest__title"><a class="card-link" href="bai-viet.html">[Lễ vinh danh Top of Empire 2026 — tiêu đề bài viết]</a></h2>
+          <p class="act-latest__excerpt">[Tóm tắt 2–3 câu: thời gian, địa điểm, số học viên được vinh danh, điểm nhấn của buổi lễ…]</p>
+          <span class="ab-btn ab-btn--solid" aria-hidden="true">Đọc bài viết<img src="assets/img/about/arrow-white.svg" width="24" height="24" alt=""></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02 · Danh sách bài viết -->
+    <section class="act-list" data-act-list>
+      <div class="ab-wrap act-list__inner">
+        <div class="act-filter" data-reveal>
+          <div class="act-chips" role="group" aria-label="Lọc theo chủ đề">
+            <button class="act-chip is-active" type="button" aria-pressed="true" data-filter="all" style="--c:#ff7348">Tất cả · [24]</button>
+            <button class="act-chip" type="button" aria-pressed="false" data-filter="vinh-danh" style="--c:#ff5310">Vinh danh</button>
+            <button class="act-chip" type="button" aria-pressed="false" data-filter="su-kien" style="--c:#3a90dd">Sự kiện</button>
+            <button class="act-chip" type="button" aria-pressed="false" data-filter="cong-dong" style="--c:#31a388">Cộng đồng</button>
+            <button class="act-chip" type="button" aria-pressed="false" data-filter="lop-hoc" style="--c:#ff9624">Lớp học</button>
+          </div>
+          <label class="act-sort">
+            <span class="sr-only">Sắp xếp</span>
+            <select data-sort>
+              <option value="new">Mới nhất</option>
+              <option value="old">Cũ nhất</option>
+            </select>
+            <img src="assets/img/about/chevron-down-brown.svg" width="18" height="18" alt="">
+          </label>
+        </div>
+
+        <div class="act-grid" data-act-grid>
+          <article class="act-card" data-cat="su-kien" data-reveal>
+            <div class="act-card__img">
+              <img src="assets/img/about/act-su-kien.jpg" width="1200" height="800" alt="Sự kiện học viên Empire" loading="lazy" style="object-position:50% 16%">
+              <span class="ab-tag" style="--bg:#3a90dd">Sự kiện</span>
+            </div>
+            <div class="act-card__body">
+              <p class="act-meta"><span><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</span><span><img src="assets/img/about/clock-amber.svg" width="16" height="16" alt="">[5] phút đọc</span></p>
+              <h3 class="act-card__title"><a class="card-link" href="bai-viet.html">[Sự kiện Empire — tiêu đề bài viết]</a></h3>
+              <p class="act-card__excerpt">[Tóm tắt 1–2 câu]</p>
+              <span class="ab-more" aria-hidden="true">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></span>
+            </div>
+          </article>
+          <article class="act-card" data-cat="cong-dong" data-reveal>
+            <div class="act-card__img">
+              <img src="assets/img/about/act-cong-dong.jpg" width="1200" height="800" alt="Hoạt động cộng đồng Empire" loading="lazy" style="object-position:50% 16%">
+              <span class="ab-tag" style="--bg:#31a388">Cộng đồng</span>
+            </div>
+            <div class="act-card__body">
+              <p class="act-meta"><span><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</span><span><img src="assets/img/about/clock-amber.svg" width="16" height="16" alt="">[5] phút đọc</span></p>
+              <h3 class="act-card__title"><a class="card-link" href="bai-viet.html">[Hoạt động cộng đồng / workshop]</a></h3>
+              <p class="act-card__excerpt">[Tóm tắt 1–2 câu]</p>
+              <span class="ab-more" aria-hidden="true">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></span>
+            </div>
+          </article>
+          <article class="act-card" data-cat="vinh-danh" data-reveal>
+            <div class="act-card__img">
+              <img src="assets/img/about/act-vinh-danh-hsa.jpg" width="1200" height="917" alt="Vinh danh thủ khoa HSA" loading="lazy" style="object-position:50% 0%">
+              <span class="ab-tag" style="--bg:#ff5310">Vinh danh</span>
+            </div>
+            <div class="act-card__body">
+              <p class="act-meta"><span><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</span><span><img src="assets/img/about/clock-amber.svg" width="16" height="16" alt="">[5] phút đọc</span></p>
+              <h3 class="act-card__title"><a class="card-link" href="bai-viet.html">[Vinh danh thủ khoa HSA đợt [x]]</a></h3>
+              <p class="act-card__excerpt">[Tóm tắt 1–2 câu]</p>
+              <span class="ab-more" aria-hidden="true">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></span>
+            </div>
+          </article>
+          <article class="act-card" data-cat="lop-hoc" data-reveal>
+            <div class="act-card__img">
+              <img src="assets/img/about/act-lop-hoc.jpg" width="1200" height="800" alt="Buổi học offline tại Empire" loading="lazy" style="object-position:50% 0%">
+              <span class="ab-tag" style="--bg:#ff9624">Lớp học</span>
+            </div>
+            <div class="act-card__body">
+              <p class="act-meta"><span><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</span><span><img src="assets/img/about/clock-amber.svg" width="16" height="16" alt="">[5] phút đọc</span></p>
+              <h3 class="act-card__title"><a class="card-link" href="bai-viet.html">[Buổi học offline / livestream đặc biệt]</a></h3>
+              <p class="act-card__excerpt">[Tóm tắt 1–2 câu]</p>
+              <span class="ab-more" aria-hidden="true">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></span>
+            </div>
+          </article>
+          <article class="act-card" data-cat="su-kien" data-reveal>
+            <div class="act-card__img">
+              <img src="assets/img/about/act-ngay-hoi.jpg" width="1200" height="800" alt="Ngày hội ĐGNL cùng học viên Empire" loading="lazy" style="object-position:50% 70%">
+              <span class="ab-tag" style="--bg:#3a90dd">Sự kiện</span>
+            </div>
+            <div class="act-card__body">
+              <p class="act-meta"><span><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</span><span><img src="assets/img/about/clock-amber.svg" width="16" height="16" alt="">[5] phút đọc</span></p>
+              <h3 class="act-card__title"><a class="card-link" href="bai-viet.html">[Ngày hội ĐGNL / giao lưu học viên]</a></h3>
+              <p class="act-card__excerpt">[Tóm tắt 1–2 câu]</p>
+              <span class="ab-more" aria-hidden="true">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></span>
+            </div>
+          </article>
+          <article class="act-card" data-cat="cong-dong" data-reveal>
+            <div class="act-card__img">
+              <img src="assets/img/about/act-thien-nguyen.jpg" width="1200" height="800" alt="Hoạt động thiện nguyện của Empire" loading="lazy" style="object-position:50% 67%">
+              <span class="ab-tag" style="--bg:#31a388">Cộng đồng</span>
+            </div>
+            <div class="act-card__body">
+              <p class="act-meta"><span><img src="assets/img/about/calendar.svg" width="16" height="16" alt="">[dd/mm/yyyy]</span><span><img src="assets/img/about/clock-amber.svg" width="16" height="16" alt="">[5] phút đọc</span></p>
+              <h3 class="act-card__title"><a class="card-link" href="bai-viet.html">[Hoạt động thiện nguyện / chia sẻ]</a></h3>
+              <p class="act-card__excerpt">[Tóm tắt 1–2 câu]</p>
+              <span class="ab-more" aria-hidden="true">Đọc tiếp<img src="assets/img/about/arrow-orange.svg" width="18" height="18" alt=""></span>
+            </div>
+          </article>
+        </div>
+        <p class="act-empty" data-act-empty hidden>Chưa có bài viết nào trong chủ đề này.</p>
+
+        <div class="act-more" data-reveal>
+          <p class="act-more__count" aria-live="polite">Đang hiển thị <span data-act-count>7</span> / [24] bài viết</p>
+          <a class="ab-btn ab-btn--outline" href="#">Tải thêm bài viết</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__cols wrap">
+      <div class="footer__brand" data-reveal>
+        <img src="assets/img/logo-footer.svg" width="179" height="31" alt="Empire Team">
+        <p class="b-l footer__name">Hệ Thống Giáo Dục Empire Team</p>
+        <p class="b-m">Hệ thống luyện thi Đánh giá năng lực trực tuyến, kết hợp học thuật chuyên sâu, rèn luyện tư duy và công nghệ cá nhân hoá giúp học sinh tối ưu điểm số và chinh phục kỳ thi đại học.</p>
+        <div class="social">
+          <a class="ic ic--28" href="#" aria-label="Facebook"><img src="assets/img/footer-facebook.svg" width="26.8333" height="26.8334" alt="" style="left:.58px;top:.58px"></a>
+          <a class="ic ic--28" href="#" aria-label="TikTok"><img src="assets/img/footer-tiktok.svg" width="24.5" height="24.5" alt="" style="left:1.75px;top:1.75px"></a>
+          <a class="ic ic--28" href="#" aria-label="YouTube"><img src="assets/img/footer-youtube.svg" width="28" height="19.6934" alt="" style="left:0;top:4.15px"></a>
+          <a class="ic ic--28" href="#" aria-label="Messenger"><img src="assets/img/footer-messenger.svg" width="27.7177" height="28" alt="" style="left:.14px;top:0"></a>
+          <a class="ic ic--28" href="#" aria-label="Zalo"><img src="assets/img/footer-zalo.svg" width="28" height="28" alt="" style="left:0;top:0"></a>
+        </div>
+      </div>
+      <nav class="footer__col" aria-label="Thông tin" data-reveal>
+        <p class="b-l footer__h">Thông tin</p>
+        <a class="b-m" href="index.html#khoa-hoc">Tìm khoá học</a>
+        <a class="b-m" href="index.html#giao-vien">Giáo viên</a>
+        <a class="b-m" href="#">Khoá học của tôi</a>
+        <a class="b-m" href="#">Điều khoản sử dụng</a>
+      </nav>
+      <nav class="footer__col" aria-label="Học viên" data-reveal>
+        <p class="b-l footer__h">Học viên</p>
+        <a class="b-m" href="#">Tài khoản</a>
+        <a class="b-m" href="#">Thời khoá biểu của tôi</a>
+        <a class="b-m" href="#">Khoá học của tôi</a>
+      </nav>
+      <div class="footer__col" data-reveal>
+        <p class="b-l footer__h">Liên hệ</p>
+        <p class="b-m footer__row"><img src="assets/img/footer-mail.svg" width="20" height="20" alt=""><a href="mailto:hotro@empire.edu.vn">hotro@empire.edu.vn</a></p>
+        <p class="b-m footer__row"><img src="assets/img/footer-phone.svg" width="20" height="20" alt=""><a href="tel:0988585856">098 858 5856</a></p>
+        <p class="b-m footer__row"><img src="assets/img/footer-address.svg" width="20" height="20" alt=""><span>Trụ sở chính: D2-L21, An Vượng, Khu đô thị Dương Nội, Phường Dương Nội, Thành phố Hà Nội, Việt Nam</span></p>
+        <p class="b-m footer__row"><img src="assets/img/footer-address.svg" width="20" height="20" alt=""><span>Văn phòng TP. HCM: 409/25 Nguyễn Trọng Tuyển, Tân Sơn Hòa, Hồ Chí Minh</span></p>
+      </div>
+    </div>
+    <div class="footer__legal wrap">
+      <div class="footer__company">
+        <p class="b-l footer__legal-title">Thông tin doanh nghiệp</p>
+        <p class="b-m footer__strong">Công ty TNHH Phát triển Giáo dục Empire</p>
+        <p class="b-m">Giấy CNĐKKD số: 0111275377 cấp ngày 06/11/2025 tại Sở Tài chính Thành phố Hà Nội.</p>
+        <p class="b-m">Địa chỉ: D2-L21, An Vượng, Khu đô thị Dương Nội, Phường Dương Nội, Thành phố Hà Nội, Việt Nam.</p>
+        <p class="b-m footer__strong">Chịu trách nhiệm nội dung: Nguyễn Thị Nhi</p>
+        <p class="b-m">Điện thoại: <a href="tel:0988585856">098 858 5856</a> — Email: <a href="mailto:hotro@empire.edu.vn">hotro@empire.edu.vn</a></p>
+        <a class="b-m footer__terms" href="#">Thỏa thuận cung cấp và sử dụng dịch vụ</a>
+      </div>
+      <p class="b-m footer__copy">© 2026 Empire Team</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
+

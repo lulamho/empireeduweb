@@ -637,6 +637,128 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Hoạt động (list page): topic chips filter the grid, the select flips the order.
+     ------------------------------------------------------------------------ */
+  function initActivities() {
+    const root = $('[data-act-list]');
+    if (!root) return;
+    const grid = $('[data-act-grid]', root);
+    const cards = $$('.act-card', grid);
+    const chips = $$('[data-filter]', root);
+    const sort = $('[data-sort]', root);
+    const count = $('[data-act-count]', root);
+    const empty = $('[data-act-empty]', root);
+    const featured = 1; // the latest post above the list is always shown
+
+    const play = list => {
+      if (reduceMotion) return;
+      list.forEach((card, i) => {
+        card.classList.remove('is-entering');
+        void card.offsetWidth;
+        card.style.animationDelay = `${Math.min(i * 0.05, 0.3)}s`;
+        card.classList.add('is-entering');
+      });
+    };
+    cards.forEach(card => card.addEventListener('animationend', () => {
+      card.classList.remove('is-entering');
+      card.style.removeProperty('animation-delay');
+    }));
+
+    const filter = cat => {
+      chips.forEach(c => {
+        const on = c.dataset.filter === cat;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      const shown = cards.filter(card => {
+        const on = cat === 'all' || card.dataset.cat === cat;
+        card.hidden = !on;
+        if (on) card.removeAttribute('data-reveal');
+        return on;
+      });
+      if (empty) empty.hidden = shown.length > 0;
+      if (count) count.textContent = String(shown.length + featured);
+      play(shown);
+    };
+
+    chips.forEach(chip => chip.addEventListener('click', () => filter(chip.dataset.filter)));
+    if (sort) sort.addEventListener('change', () => {
+      const ordered = sort.value === 'old' ? [...cards].reverse() : cards;
+      ordered.forEach(card => grid.appendChild(card));
+      play(ordered.filter(card => !card.hidden));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Bài viết: share buttons + table of contents that follows the reader.
+     ------------------------------------------------------------------------ */
+  function initPost() {
+    const url = location.href.split('#')[0];
+
+    const copy = async btn => {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (e) {
+        const t = document.createElement('textarea');
+        t.value = url;
+        t.setAttribute('readonly', '');
+        t.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        t.remove();
+      }
+      const copyBtns = $$('[data-share="copy"]');
+      copyBtns.forEach(b => {
+        b.dataset.label = b.dataset.label || b.textContent;
+        b.textContent = 'Đã sao chép!';
+        b.classList.add('is-done');
+      });
+      clearTimeout(copy.t);
+      copy.t = setTimeout(() => copyBtns.forEach(b => {
+        b.textContent = b.dataset.label;
+        b.classList.remove('is-done');
+      }), 2000);
+    };
+
+    $$('[data-share]').forEach(btn => btn.addEventListener('click', async () => {
+      const kind = btn.dataset.share;
+      if (kind === 'facebook') {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'noopener,width=640,height=560');
+      } else if (kind === 'zalo' && navigator.share) {
+        // Zalo has no plain share URL; the phone's share sheet lists Zalo when it is installed
+        try { await navigator.share({ title: document.title, url }); } catch (e) { /* closed */ }
+      } else {
+        copy(btn);
+      }
+    }));
+
+    const toc = $('[data-toc]');
+    if (!toc) return;
+    const items = $$('a[href^="#"]', toc);
+    const heads = items.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    const setActive = id => items.forEach(a => {
+      const on = a.getAttribute('href') === `#${id}`;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    // The active section is the last heading that has scrolled above the upper third of the screen
+    const update = () => {
+      const line = window.innerHeight / 3;
+      let current = heads[0];
+      heads.forEach(h => { if (h.getBoundingClientRect().top <= line) current = h; });
+      if (current) setActive(current.id);
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+    update();
+  }
+
   initHeader();
   initNav();
   initSidebar();
@@ -650,5 +772,7 @@
   initTicker();
   initForms();
   initTabs();
+  initActivities();
+  initPost();
   initReveal();
 })();
