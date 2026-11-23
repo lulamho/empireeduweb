@@ -759,6 +759,108 @@
     update();
   }
 
+
+  /* ==== Về Empire v2 section scripts ==== */
+  /* ------------------------------------------------------------------------
+     Sách (Về Empire): the shortcut cards under the shelf switch tabs; the
+     card for the shelf that is already open is hidden. Tab switching itself
+     is done by initTabs() — this just clicks the matching tab.
+     ------------------------------------------------------------------------ */
+  function initBooks() {
+    const root = $('#sach');
+    if (!root) return;
+    const cards = $$('[data-books-go]', root);
+    if (!cards.length) return;
+    const tabOf = card => document.getElementById(card.dataset.booksGo);
+    const sync = () => cards.forEach(card => {
+      const tab = tabOf(card);
+      card.parentElement.hidden = !!tab && tab.getAttribute('aria-selected') === 'true';
+    });
+    cards.forEach(card => card.addEventListener('click', () => {
+      const tab = tabOf(card);
+      if (!tab) return;
+      tab.click();
+      tab.focus({ preventScroll: true });
+      tab.closest('[role="tablist"]').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }));
+    const mo = new MutationObserver(sync);
+    $$('[role="tab"]', root).forEach(tab => mo.observe(tab, { attributes: true, attributeFilter: ['aria-selected'] }));
+    sync();
+  }
+
+  /* ------------------------------------------------------------------------
+     Về Empire · Học viên nói về Empire — arrows step one card (looping at the
+     ends), dots = one per reachable start position, both follow native scroll.
+     ------------------------------------------------------------------------ */
+  function initStudents() {
+    const root = $('[data-ab-students]');
+    if (!root) return;
+    const track = $('[data-track]', root);
+    const dots = $('[data-dots]', root);
+    const cards = [...track.children];
+    if (!cards.length) return;
+
+    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+    const positions = () => Math.max(1, cards.length - Math.round((track.clientWidth - 24 + 16) / step()) + 1);
+    const current = () => Math.round(track.scrollLeft / step());
+    const behavior = reduceMotion ? 'auto' : 'smooth';
+    const go = i => track.scrollTo({ left: i * step(), behavior });
+
+    let count = 0;
+    function buildDots() {
+      const n = positions();
+      if (n === count) return;
+      count = n;
+      dots.replaceChildren(...Array.from({ length: n }, (_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Xem nhóm cảm nhận ${i + 1}`);
+        b.addEventListener('click', () => go(i));
+        return b;
+      }));
+      dots.hidden = n < 2;
+      sync();
+    }
+    function sync() {
+      const i = Math.min(current(), count - 1);
+      [...dots.children].forEach((d, k) => {
+        d.classList.toggle('is-active', k === i);
+        d.setAttribute('aria-current', String(k === i));
+      });
+    }
+
+    $('[data-prev]', root).addEventListener('click', () => { const i = current(); go(i <= 0 ? count - 1 : i - 1); });
+    $('[data-next]', root).addEventListener('click', () => { const i = current(); go(i >= count - 1 ? 0 : i + 1); });
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    window.addEventListener('resize', buildDots);
+    buildDots();
+  }
+
+  /* ------------------------------------------------------------------------
+     09 · Cộng đồng: thumbnails under each career-guidance preview pick the
+     active photo/video and update the "n / 4" counter.
+     (Program switching itself is handled by initTabs via [data-ab-tabs].)
+     ------------------------------------------------------------------------ */
+  function initCommunityGallery() {
+    const galleries = $$('#cong-dong [data-ab-gallery]');
+    if (!galleries.length) return;
+    galleries.forEach(gallery => {
+      const thumbs = $$('.ab-guide-thumb', gallery);
+      const counter = $('[data-ab-counter]', gallery);
+      thumbs.forEach((thumb, i) => {
+        thumb.addEventListener('click', () => {
+          thumbs.forEach(t => {
+            const on = t === thumb;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-pressed', String(on));
+          });
+          if (counter) counter.textContent = `${i + 1} / ${thumbs.length}`;
+        });
+      });
+    });
+  }
+  /* ==== end Về Empire v2 section scripts ==== */
+
   initHeader();
   initNav();
   initSidebar();
@@ -774,5 +876,9 @@
   initTabs();
   initActivities();
   initPost();
+  /* v2 calls */
+  initBooks();
+  initStudents();
+  initCommunityGallery();
   initReveal();
 })();
