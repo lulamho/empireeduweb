@@ -532,7 +532,29 @@
     </main>
 
     <!-- ============ Right column (sticky) ============ -->
-    <aside class="rightcol" aria-label="Liên hệ tư vấn">
+    <aside class="rightcol" aria-label="Đếm ngược, tư vấn và tin tức" data-rightcol>
+      <!-- Đếm ngược kỳ thi: tab mặc định = kỳ thi gần nhất; ngày thi lấy từ CMS (data-date, giờ Việt Nam) -->
+      <section class="rc-card countdown" aria-labelledby="countdown-title" data-countdown data-exam="hsa">
+        <div class="rc-card__head">
+          <span class="rc-card__ic"><img src="assets/img/rc-timer.svg" width="16" height="16" alt=""></span>
+          <h2 class="rc-card__title" id="countdown-title">Đếm ngược kỳ thi</h2>
+        </div>
+        <div class="countdown__tabs" role="tablist" aria-label="Chọn kỳ thi">
+          <button class="countdown__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="countdown-board" data-exam="hsa" data-date="2027-03-06T08:00:00+07:00" data-label="[Đợt 1 · 06/03/2027]" data-icon="assets/img/rc-calendar.svg" data-tip="mỗi ngày 1 đề là kịp!"><b>HSA</b><small data-days>101 ngày</small></button>
+          <button class="countdown__tab" type="button" role="tab" aria-selected="false" aria-controls="countdown-board" tabindex="-1" data-exam="vact" data-date="2027-04-04T08:00:00+07:00" data-label="[Đợt 1 · 04/04/2027]" data-icon="assets/img/rc-calendar-vact.svg" data-tip="đủ thời gian tổng ôn!"><b>V-ACT</b><small data-days>130 ngày</small></button>
+          <button class="countdown__tab" type="button" role="tab" aria-selected="false" aria-controls="countdown-board" tabindex="-1" data-exam="thpt" data-date="2027-06-11T08:00:00+07:00" data-label="[Dự kiến 11/06/2027]" data-icon="assets/img/rc-calendar-thpt.svg" data-tip="luyện đề từ hôm nay!"><b>THPT</b><small data-days>198 ngày</small></button>
+        </div>
+        <div class="countdown__board" id="countdown-board" role="tabpanel">
+          <p class="countdown__date"><img src="assets/img/rc-calendar.svg" width="12" height="12" alt="" data-cd-icon><span data-cd-label>[Đợt 1 · 06/03/2027]</span></p>
+          <div class="countdown__units" role="timer" aria-live="off">
+            <p class="countdown__unit countdown__unit--main"><b data-cd="d">101</b><small>Ngày</small></p>
+            <p class="countdown__unit"><b data-cd="h">08</b><small>Giờ</small></p>
+            <p class="countdown__unit"><b data-cd="m">42</b><small>Phút</small></p>
+            <p class="countdown__unit"><b data-cd="s">17</b><small>Giây</small></p>
+          </div>
+          <p class="countdown__note"><img src="assets/img/rc-flame.svg" width="14" height="14" alt=""><span data-cd-note>Còn 14 tuần — mỗi ngày 1 đề là kịp!</span></p>
+        </div>
+      </section>
       <form class="consult" data-lead-form novalidate>
         <div class="consult__head">
           <img class="consult__ellipse" src="assets/img/form-ellipse.svg" width="110" height="110" alt="" aria-hidden="true">
@@ -566,6 +588,52 @@
         </span>
         <a class="hotline__zalo" href="#">Zalo</a>
       </div>
+      <!-- Tin tức: 1 bài nổi bật + 4 bài mới nhất từ CMS -->
+      <section class="rc-card side-news" aria-labelledby="side-news-title">
+        <div class="rc-card__head">
+          <span class="rc-card__ic"><img src="assets/img/about/exam-book2.svg" width="16" height="16" alt=""></span>
+          <h2 class="rc-card__title" id="side-news-title">Tin tức</h2>
+          <a class="side-news__all" href="#tin-tuc">Xem tất cả<img src="assets/img/rc-arrow.svg" width="12" height="12" alt=""></a>
+        </div>
+        <article class="side-news__feat">
+          <div class="side-news__img side-news__img--feat">
+            <img src="assets/img/rc-news.jpg" width="1800" height="600" alt="" loading="lazy">
+            <span class="side-news__tag side-news__tag--float" style="--bg:#ff5310">Thông báo</span>
+          </div>
+          <h3 class="side-news__feat-title"><a class="card-link" href="bai-viet.html">Empire mở đăng ký thi thử HSA tập trung đợt 3 — miễn phí cho 2K9</a></h3>
+          <p class="side-news__date"><img src="assets/img/rc-news-calendar.svg" width="12" height="12" alt=""><time datetime="2026-11-24">24/11/2026</time></p>
+        </article>
+        <ul class="side-news__list">
+          <li class="side-news__item">
+            <div class="side-news__img side-news__img--thumb"><img src="assets/img/rc-news.jpg" width="1800" height="600" alt="" loading="lazy"></div>
+            <div class="side-news__body">
+              <h3><a class="card-link" href="bai-viet.html">Gợi ý đáp án đề thi thử V-ACT tháng 11/2026</a></h3>
+              <p class="side-news__meta"><span class="side-news__tag side-news__tag--vact">V-ACT</span><time datetime="2026-11-22">22/11/2026</time></p>
+            </div>
+          </li>
+          <li class="side-news__item">
+            <div class="side-news__img side-news__img--thumb"><img src="assets/img/rc-news.jpg" width="1800" height="600" alt="" loading="lazy"></div>
+            <div class="side-news__body">
+              <h3><a class="card-link" href="bai-viet.html">Cấu trúc đề HSA 2027: những điểm mới 2K9 cần biết</a></h3>
+              <p class="side-news__meta"><span class="side-news__tag side-news__tag--hsa">HSA</span><time datetime="2026-11-20">20/11/2026</time></p>
+            </div>
+          </li>
+          <li class="side-news__item">
+            <div class="side-news__img side-news__img--thumb"><img src="assets/img/rc-news.jpg" width="1800" height="600" alt="" loading="lazy"></div>
+            <div class="side-news__body">
+              <h3><a class="card-link" href="bai-viet.html">Danh sách trường xét tuyển bằng điểm ĐGNL 2027</a></h3>
+              <p class="side-news__meta"><span class="side-news__tag" style="--bg:#ff9624">Tuyển sinh</span><time datetime="2026-11-18">18/11/2026</time></p>
+            </div>
+          </li>
+          <li class="side-news__item">
+            <div class="side-news__img side-news__img--thumb"><img src="assets/img/rc-news.jpg" width="1800" height="600" alt="" loading="lazy"></div>
+            <div class="side-news__body">
+              <h3><a class="card-link" href="bai-viet.html">Hướng nghiệp tại Gia Lai: hơn 1.000 học sinh tham gia</a></h3>
+              <p class="side-news__meta"><span class="side-news__tag" style="--bg:#ef6348">Sự kiện</span><time datetime="2026-11-15">15/11/2026</time></p>
+            </div>
+          </li>
+        </ul>
+      </section>
     </aside>
   </div>
 

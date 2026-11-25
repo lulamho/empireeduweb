@@ -861,6 +861,87 @@
   }
   /* ==== end Về Empire v2 section scripts ==== */
 
+  /* ------------------------------------------------------------------------
+     Right column. While it fits the screen it sticks under the top bar; when
+     it is taller it scrolls with the page and sticks once its bottom is in view.
+     ------------------------------------------------------------------------ */
+  function initRightcol() {
+    const col = $('[data-rightcol]');
+    if (!col) return;
+    const update = () => {
+      const topbar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 64;
+      const top = Math.min(topbar + 20, window.innerHeight - col.offsetHeight - 20);
+      col.style.setProperty('--rc-top', `${top}px`);
+    };
+    update();
+    window.addEventListener('resize', update);
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(col);
+  }
+
+  /* ------------------------------------------------------------------------
+     Exam countdown. Exam dates come from the tabs' data-date (CMS, VN time).
+     The default tab is the nearest upcoming exam; seconds tick in real time.
+     ------------------------------------------------------------------------ */
+  function initCountdown() {
+    const root = $('[data-countdown]');
+    if (!root) return;
+    const tabs = $$('[role="tab"]', root);
+    const label = $('[data-cd-label]', root);
+    const icon = $('[data-cd-icon]', root);
+    const note = $('[data-cd-note]', root);
+    const out = { d: $('[data-cd="d"]', root), h: $('[data-cd="h"]', root), m: $('[data-cd="m"]', root), s: $('[data-cd="s"]', root) };
+    const pad = n => String(n).padStart(2, '0');
+    const left = tab => Math.max(0, new Date(tab.dataset.date).getTime() - Date.now());
+    let active = null;
+
+    const render = () => {
+      // Day counts on every tab
+      tabs.forEach(t => { $('[data-days]', t).textContent = `${Math.floor(left(t) / 864e5)} ngày`; });
+      const ms = left(active);
+      const sec = Math.floor(ms / 1000);
+      const days = Math.floor(sec / 86400);
+      out.d.textContent = days;
+      out.h.textContent = pad(Math.floor(sec / 3600) % 24);
+      out.m.textContent = pad(Math.floor(sec / 60) % 60);
+      out.s.textContent = pad(sec % 60);
+      const weeks = Math.floor(days / 7);
+      const tip = active.dataset.tip;
+      note.textContent = ms === 0 ? 'Kỳ thi đã diễn ra — chúc bạn đạt kết quả cao!'
+        : weeks >= 1 ? `Còn ${weeks} tuần — ${tip}`
+        : `Còn ${days} ngày — ${tip}`;
+    };
+
+    const select = (tab, focus) => {
+      active = tab;
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      root.dataset.exam = tab.dataset.exam;
+      label.textContent = tab.dataset.label;
+      if (icon && tab.dataset.icon) icon.src = tab.dataset.icon;
+      if (focus) tab.focus();
+      render();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        select(tabs[(i + step + tabs.length) % tabs.length], true);
+      });
+    });
+
+    // Nearest exam that hasn't happened yet (falls back to the first tab)
+    const upcoming = tabs.filter(t => left(t) > 0).sort((a, b) => left(a) - left(b));
+    select(upcoming[0] || tabs[0]);
+    setInterval(render, 1000);
+  }
+
   initHeader();
   initNav();
   initSidebar();
@@ -873,6 +954,8 @@
   initToggles();
   initTicker();
   initForms();
+  initRightcol();
+  initCountdown();
   initTabs();
   initActivities();
   initPost();

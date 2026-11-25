@@ -70,6 +70,10 @@ img { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; padding: 0; }
 :focus-visible { outline: 2px solid var(--hsa); outline-offset: 2px; }
+/* Stretched link: the title link covers its positioned card, so the whole card is clickable */
+.card-link { color: inherit; }
+.card-link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.card-link:focus-visible { outline: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Typography (Figma text styles) ---------- */
@@ -329,7 +333,7 @@ html[data-auth="member"] [data-guest-only] { display: none !important; }
 .scrim { display: none; }
 
 /* ---------- Right column ---------- */
-.rightcol { display: flex; flex-direction: column; gap: 16px; }
+.rightcol { display: flex; flex-direction: column; gap: 16px; top: var(--rc-top, calc(var(--topbar-h) + 20px)); }
 .consult {
   display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 10px 0 20px;
   border-radius: 20px; background: var(--white);
@@ -379,6 +383,73 @@ html[data-auth="member"] [data-guest-only] { display: none !important; }
 .hotline__label { font-weight: 600; color: var(--cocoa); }
 .hotline__text .h-xs { font-weight: 700; color: var(--amber-ink); }
 .hotline__zalo { flex: none; padding: 5px 10px; border-radius: 100px; background: var(--blue-fb); color: var(--white); font-size: 12px; line-height: 16px; font-weight: 600; }
+
+/* Right-column cards (countdown, news) */
+.rc-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; background: var(--white); box-shadow: 0 0 8px rgba(229, 193, 41, .75); }
+.rc-card__head { display: flex; align-items: center; gap: 8px; }
+.rc-card__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 10px; background: linear-gradient(225deg, #ffb21a 14.645%, #ff5a1f 85.355%); }
+.rc-card__ic img { width: 16px; height: 16px; }
+.rc-card__title { flex: 1 1 0; min-width: 0; font-size: 17px; line-height: 24px; font-weight: 800; letter-spacing: -.17px; color: #0c0a0a; }
+
+/* ---------- Đếm ngược kỳ thi ---------- */
+/* Each exam has its own palette (Figma variants Exam=HSA / V-ACT / THPT); data-exam is set by JS */
+.countdown { --cd-from: #f9a619; --cd-to: #ff7a00; --cd-ink: #c95600; --cd-glow: 201, 86, 0; --cd-t1: #fff3d6; --cd-t2: #fff8e8; --cd-line: rgba(249, 166, 25, .5); }
+.countdown[data-exam="vact"] { --cd-from: #45afff; --cd-to: #007acc; --cd-ink: #007acc; --cd-glow: 0, 122, 204; --cd-t1: #e3f2ff; --cd-t2: #eef7ff; --cd-line: rgba(85, 182, 255, .5); }
+.countdown[data-exam="thpt"] { --cd-from: #ff966c; --cd-to: #f45a1e; --cd-ink: #e23b0e; --cd-glow: 226, 59, 14; --cd-t1: #fff2ee; --cd-t2: #fff7f4; --cd-line: rgba(255, 115, 72, .5); }
+.countdown__tabs { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: #fff4e4; }
+.countdown__tab {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 12px; white-space: nowrap;
+  transition: background-color .3s var(--ease-out), filter .3s, color .3s;
+}
+.countdown__tab b { font-size: 14px; line-height: 20px; font-weight: 900; color: #0c0a0a; }
+.countdown__tab small { font-size: 11px; line-height: 14px; font-weight: 700; color: #9b6540; }
+.countdown__tab:hover:not(.is-active) { background: rgba(255, 255, 255, .7); }
+.countdown__tab.is-active { background: linear-gradient(209deg, var(--cd-from) 14.645%, var(--cd-to) 85.355%); filter: drop-shadow(0 4px 5px rgba(var(--cd-glow), .35)); }
+.countdown__tab.is-active b, .countdown__tab.is-active small { color: var(--white); }
+.countdown__board {
+  display: flex; flex-direction: column; gap: 12px; padding: 13px; /* 14px in Figma, minus the 1px border */
+  border: 1px solid var(--cd-line); border-radius: 16px; background: linear-gradient(to bottom, var(--cd-t1), var(--cd-t2));
+  transition: background-color .3s, border-color .3s;
+}
+.countdown__date { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 100px; background: var(--white); font-size: 11px; line-height: 16px; font-weight: 800; color: var(--cd-ink); white-space: nowrap; }
+.countdown__date img { flex: none; width: 12px; height: 12px; }
+.countdown__units { display: flex; gap: 8px; }
+.countdown__unit { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border-radius: 12px; background: var(--white); filter: drop-shadow(0 4px 4px rgba(var(--cd-glow), .15)); }
+.countdown__unit b { font-size: 24px; line-height: 28px; font-weight: 900; letter-spacing: -.48px; color: var(--cd-ink); font-variant-numeric: tabular-nums; }
+.countdown__unit small { font-size: 10px; line-height: 14px; font-weight: 700; color: #755f4e; }
+.countdown__unit--main { background: linear-gradient(224.5deg, var(--cd-from) 14.645%, var(--cd-to) 85.355%); }
+.countdown__unit--main b, .countdown__unit--main small { color: var(--white); }
+.countdown__note { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 700; color: #72492e; }
+.countdown__note img { flex: none; width: 14px; height: 14px; }
+
+/* ---------- Tin tức (cột phải) ---------- */
+.side-news { gap: 16px; box-shadow: 0 0 4px rgba(229, 193, 41, .75); }
+.side-news__all { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 800; color: #e8590c; }
+.side-news__all img { width: 12px; height: 12px; transition: transform .35s var(--ease-out); }
+.side-news__all:hover img { transform: translateX(2px); }
+.side-news__img { position: relative; flex: none; overflow: hidden; }
+.side-news__img > img { position: absolute; max-width: none; transition: transform .6s var(--ease-out); }
+/* The artwork is a 3-panel strip; each slot shows one panel, cropped as in Figma */
+.side-news__img--feat { height: 150px; border-radius: 14px; }
+.side-news__img--feat > img { width: 318.71%; height: 203.97%; left: -4.18%; top: -82.74%; transform-origin: 20% 60%; }
+.side-news__img--thumb { width: 76px; height: 58px; border-radius: 10px; }
+.side-news__img--thumb > img { width: 347.37%; height: 151.72%; left: -123.68%; top: -25.86%; transform-origin: 45% 45%; }
+.side-news__feat { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.side-news__feat:hover .side-news__img > img, .side-news__item:hover .side-news__img > img { transform: scale(1.06); }
+.side-news__feat-title { font-size: 15px; line-height: 20px; font-weight: 800; color: #0c0a0a; transition: color .3s; }
+.side-news__date { display: flex; align-items: center; gap: 4px; font-size: 11px; line-height: 16px; font-weight: 600; color: #755f4e; }
+.side-news__date img { width: 12px; height: 12px; }
+.side-news__tag { flex: none; padding: 2px 8px; border-radius: 100px; background: var(--bg); font-size: 10px; line-height: 14px; font-weight: 800; color: var(--white); white-space: nowrap; }
+.side-news__tag--float { position: absolute; left: 10px; top: 10px; }
+.side-news__tag--vact { background: linear-gradient(199deg, #45afff 14.645%, #007acc 85.355%); }
+.side-news__tag--hsa { background: linear-gradient(205deg, #f9a619 14.645%, #ff7a00 85.355%); }
+.side-news__list { display: flex; flex-direction: column; gap: 16px; }
+.side-news__item { position: relative; display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #f1e6da; }
+.side-news__body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.side-news__body h3 { font-size: 13px; line-height: 18px; font-weight: 700; color: #0c0a0a; transition: color .3s; }
+.side-news__meta { display: flex; align-items: center; gap: 6px; font-size: 11px; line-height: 16px; font-weight: 600; color: #755f4e; }
+.side-news__feat:hover .side-news__feat-title, .side-news__item:hover h3 { color: #e8590c; }
+.side-news__feat:has(.card-link:focus-visible), .side-news__item:has(.card-link:focus-visible) { outline: 2px solid rgba(249, 157, 13, .6); outline-offset: 4px; border-radius: 12px; }
 
 /* ---------- Lead forms ---------- */
 .lead { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; background: var(--white); }
