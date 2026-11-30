@@ -6,7 +6,7 @@
 .ab-wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
 
 /* The sidebar only exists as the mobile drawer on this page */
-@media (min-width: 1024px) { .page-about .sidebar, .page-about .scrim { display: none; } }
+@media (min-width: 1024px) { .page-about .sidebar { display: none; } }
 
 /* ---------- Shared bits ---------- */
 .ab-eyebrow {

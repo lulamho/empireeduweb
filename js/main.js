@@ -144,6 +144,7 @@
       link.addEventListener('pointerenter', () => moveTo(link));
       link.addEventListener('focus', () => moveTo(link));
       link.addEventListener('click', () => {
+        if (link.tagName !== 'A') return;
         if (active) {
           active.classList.remove('is-active');
           active.removeAttribute('aria-current');
@@ -161,6 +162,7 @@
 
     const snap = () => moveTo(under || active, true);
     window.addEventListener('resize', snap);
+    if ('ResizeObserver' in window) new ResizeObserver(snap).observe(list);
     document.fonts && document.fonts.ready.then(snap);
     moveTo(active, true);
   }
@@ -172,41 +174,104 @@
   function initSidebar() {
     const sidebar = $('[data-sidebar]');
     if (!sidebar) return;
-
     const accountBtn = $('[data-account-toggle]', sidebar);
     const accountMenu = $('[data-account-menu]', sidebar);
+    if (!accountBtn || !accountMenu) return;
     const setAccount = open => {
-      if (!accountBtn) return;
       accountBtn.setAttribute('aria-expanded', String(open));
       accountMenu.classList.toggle('is-open', open);
       accountMenu.inert = !open;
     };
-    if (accountBtn) {
-      setAccount(false);
-      accountBtn.addEventListener('click', () => setAccount(accountBtn.getAttribute('aria-expanded') !== 'true'));
-    }
-
-    const toggle = $('[data-drawer-toggle]');
-    const scrim = $('[data-scrim]');
-    const drawerMode = window.matchMedia('(max-width: 1023px)');
-    const setDrawer = open => {
-      sidebar.classList.toggle('is-open', open);
-      scrim && scrim.classList.toggle('is-open', open);
-      if (toggle) {
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
-      }
-      sidebar.inert = drawerMode.matches && !open;
-    };
-    setDrawer(false);
-    toggle && toggle.addEventListener('click', () => setDrawer(!sidebar.classList.contains('is-open')));
-    scrim && scrim.addEventListener('click', () => setDrawer(false));
-    $$('a', sidebar).forEach(a => a.addEventListener('click', () => { if (drawerMode.matches) setDrawer(false); }));
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && sidebar.classList.contains('is-open')) { setDrawer(false); toggle && toggle.focus(); }
-    });
-    drawerMode.addEventListener('change', () => setDrawer(false));
+    setAccount(false);
+    accountBtn.addEventListener('click', () => setAccount(accountBtn.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('authchange', () => setAccount(false));
+  }
+
+  /* ------------------------------------------------------------------------
+     Expandable menu items (Hướng nghiệp, Tiện ích) in the sidebar and drawer.
+     ------------------------------------------------------------------------ */
+  function initSubmenus() {
+    $$('[data-side-toggle]').forEach(btn => {
+      const sub = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!sub) return;
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', String(open));
+        sub.classList.toggle('is-open', open);
+        sub.inert = !open;
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Mobile & tablet navigation: hamburger drawer, bottom sheets (tab menu) and
+     the avatar account dropdown. One panel open at a time, with a shared overlay.
+     ------------------------------------------------------------------------ */
+  function initMobileNav() {
+    const overlay = $('[data-moverlay]');
+    if (!overlay) return;
+    const mobile = window.matchMedia('(max-width: 1023px)');
+    let panel = null;
+    let trigger = null;
+
+    const close = (restoreFocus = true) => {
+      if (!panel) return;
+      panel.classList.remove('is-open');
+      panel.inert = true;
+      overlay.classList.remove('is-open');
+      document.documentElement.classList.remove('has-mpanel');
+      if (trigger) {
+        trigger.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) trigger.focus();
+      }
+      const done = overlay;
+      setTimeout(() => { if (!panel) done.hidden = true; }, 350);
+      panel = null;
+      trigger = null;
+    };
+
+    const open = (target, btn, light = false) => {
+      if (panel === target) { close(); return; }
+      close(false);
+      panel = target;
+      trigger = btn;
+      overlay.hidden = false;
+      overlay.classList.toggle('moverlay--light', light);
+      void overlay.offsetWidth;
+      overlay.classList.add('is-open');
+      target.inert = false;
+      target.classList.add('is-open');
+      if (!light) document.documentElement.classList.add('has-mpanel');
+      btn && btn.setAttribute('aria-expanded', 'true');
+      const first = $('button, a[href]', target);
+      first && first.focus({ preventScroll: true });
+    };
+
+    const drawer = $('[data-mdrawer]');
+    $$('[data-mdrawer-open]').forEach(btn => btn.addEventListener('click', () => drawer && open(drawer, btn)));
+    $$('[data-sheet-open]').forEach(btn => btn.addEventListener('click', () => {
+      const sheet = document.getElementById(btn.dataset.sheetOpen);
+      sheet && open(sheet, btn);
+    }));
+    const account = $('[data-maccount]');
+    $$('[data-maccount-toggle]').forEach(btn => btn.addEventListener('click', () => account && open(account, btn, true)));
+
+    overlay.addEventListener('click', () => close());
+    $$('[data-overlay-close]').forEach(btn => btn.addEventListener('click', () => close()));
+    // Following a link (or signing in/out) closes the panel
+    $$('[data-mdrawer] a, [data-sheet] a, [data-maccount] a').forEach(a => a.addEventListener('click', () => close(false)));
+    document.addEventListener('authchange', () => close(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel) close(); });
+    mobile.addEventListener('change', () => { if (!mobile.matches) close(false); });
+
+    // Avatar initial = first letter of the given name (last word of a Vietnamese name)
+    const setInitial = () => {
+      const name = ($('[data-user-name]') || {}).textContent || '';
+      const given = name.trim().split(/\s+/).pop() || '';
+      $$('[data-user-initial]').forEach(el => { el.textContent = given.charAt(0).toUpperCase() || '?'; });
+    };
+    setInitial();
+    document.addEventListener('authchange', setInitial);
   }
 
   /* ------------------------------------------------------------------------
@@ -945,6 +1010,8 @@
   initHeader();
   initNav();
   initSidebar();
+  initSubmenus();
+  initMobileNav();
   initPromo();
   initHScroll();
   initAuth();

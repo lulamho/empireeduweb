@@ -29,15 +29,17 @@
   -->
 
   <!-- ============ Top bar ============ -->
+  <!-- nav:header:start -->
   <header class="topbar" data-header>
     <a class="topbar__logo" href="index.html" aria-label="Empire Team – Trang chủ">
       <img src="assets/img/logo.svg" width="184" height="32" alt="Empire Team">
     </a>
-    <nav class="topbar__tabs" aria-label="Lối tắt">
+    <nav class="topbar__tabs" aria-label="Menu chính">
       <a class="topbar__tab" href="index.html">Trang chủ</a>
       <a class="topbar__tab is-active" href="ve-empire.html" aria-current="page">Về Empire</a>
-      <a class="topbar__tab" href="index.html#khoa-hoc">Khóa học</a>
-      <a class="topbar__tab" href="index.html#thu-vien">Thư viện</a>
+      <a class="topbar__tab" href="#">Tài liệu</a>
+      <a class="topbar__tab" href="#">Luyện đề</a>
+      <a class="topbar__tab" href="index.html#thi-thu">Thi thử</a>
       <a class="topbar__tab" href="index.html#tin-tuc">Tin tức</a>
     </nav>
     <div class="topbar__actions">
@@ -46,12 +48,29 @@
         <span class="notif__icon"><img src="assets/img/nav-notification.svg" width="20" height="20" alt=""></span>
         <img class="notif__dot" src="assets/img/unread-dot.svg" width="6" height="6" alt="">
       </button>
-      <button class="hbtn burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="sidebar" data-drawer-toggle>
-        <img class="burger__open" src="assets/img/menu.svg" width="22" height="22" alt="">
-        <img class="burger__close" src="assets/img/close.svg" width="22" height="22" alt="">
+      <!-- Mobile / tablet (< 1024px) -->
+      <button class="m-bell" type="button" aria-label="Thông báo – 3 thông báo mới" data-member-only>
+        <img src="assets/img/nav2/hd-bell.svg" width="20" height="20" alt=""><span class="m-bell__count" aria-hidden="true">3</span>
+      </button>
+      <button class="m-avatar" type="button" aria-label="Tài khoản" aria-haspopup="menu" aria-expanded="false" aria-controls="m-account" data-member-only data-maccount-toggle>
+        <span data-user-initial>L</span>
+      </button>
+      <button class="m-burger" type="button" aria-label="Mở menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="m-drawer" data-mdrawer-open>
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
+
+  <!-- Mobile / tablet: the sidebar becomes a horizontal tab menu (swipe), sticky under the header -->
+  <nav class="mtabs" aria-label="Lối tắt">
+    <div class="mtabs__track">
+      <a class="mtab" href="index.html#khoa-hoc"><img src="assets/img/nav2/tm-book.svg" width="16" height="16" alt="">Khoá học</a>
+      <a class="mtab" href="#" data-member-only><img src="assets/img/nav2/tm-video.svg" width="16" height="16" alt="">Phòng live</a>
+      <button class="mtab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet-career" data-sheet-open="sheet-career"><span class="mtab__ic"><img src="assets/img/nav2/tm-compass.svg" width="14.2223" height="14.2219" alt=""></span>Hướng nghiệp<img class="mtab__chev" src="assets/img/nav2/tm-chevron.svg" width="14" height="14" alt=""></button>
+      <button class="mtab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet-tools" data-sheet-open="sheet-tools"><span class="mtab__ic"><img src="assets/img/nav2/tm-puzzle.svg" width="13.5556" height="13.5555" alt=""></span>Tiện ích<img class="mtab__chev" src="assets/img/nav2/tm-chevron.svg" width="14" height="14" alt=""></button>
+    </div>
+  </nav>
+  <!-- nav:header:end -->
 
     <!-- ============ Sidebar ============ -->
     <aside class="sidebar" id="sidebar" aria-label="Điều hướng" data-sidebar>
@@ -74,20 +93,34 @@
         </div>
       </div>
 
+      <!-- nav:side:start -->
       <nav class="side-panel" aria-label="Điều hướng chính">
         <ul class="side-nav" data-nav>
           <li class="nav-pill" aria-hidden="true" data-nav-pill></li>
-          <li><a class="side-link" href="index.html"><span class="side-ic"><img src="assets/img/nav-home.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-home-white.svg" width="20" height="20" alt=""></span>Trang chủ</a></li>
-          <li><a class="side-link is-active" href="ve-empire.html" aria-current="page"><span class="side-ic"><img src="assets/img/nav-about.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-about-white.svg" width="20" height="20" alt=""></span>Về Empire</a></li>
-          <li><a class="side-link" href="index.html#khoa-hoc"><span class="side-ic"><img src="assets/img/nav-book.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-book-white.svg" width="20" height="20" alt=""></span>Khoá học</a></li>
-          <li><a class="side-link" href="index.html#phong-live"><span class="side-ic"><img src="assets/img/nav-video.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-video-white.svg" width="20" height="20" alt=""></span>Phòng live</a></li>
-          <li><a class="side-link" href="index.html#quizlet"><span class="side-ic"><img src="assets/img/nav-quizlet.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-quizlet-white.svg" width="20" height="20" alt=""></span>Quizlet</a></li>
-          <li><a class="side-link" href="index.html#thi-thu"><span class="side-ic"><img src="assets/img/nav-report.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-report-white.svg" width="20" height="20" alt=""></span>Thi thử</a></li>
-          <li><a class="side-link" href="index.html#cong-dong"><span class="side-ic"><img src="assets/img/nav-community.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-community-white.svg" width="20" height="20" alt=""></span>Cộng đồng</a></li>
-          <li><a class="side-link" href="index.html#thu-vien"><span class="side-ic"><img src="assets/img/nav-library.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-library-white.svg" width="20" height="20" alt=""></span>Thư viện</a></li>
-          <li><a class="side-link" href="index.html#tin-tuc"><span class="side-ic"><img src="assets/img/nav-news.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-news-white.svg" width="20" height="20" alt=""></span>Tin tức</a></li>
+          <li><a class="side-link" href="index.html#khoa-hoc"><span class="side-ic"><img src="assets/img/nav2/sb-book.svg" width="20" height="20" alt=""><img class="side-ic__on" src="assets/img/nav-book-white.svg" width="20" height="20" alt=""></span>Khoá học</a></li>
+          <li>
+            <button class="side-link side-link--toggle" type="button" aria-expanded="false" aria-controls="side-sub-career" data-side-toggle>
+              <span class="side-ic side-ic--tint"><img src="assets/img/nav2/sb-compass.svg" width="17.7778" height="17.7773" alt=""></span>
+              <span class="side-link__label">Hướng nghiệp</span>
+              <img class="side-link__chev" src="assets/img/nav2/sb-chevron.svg" width="20" height="20" alt="">
+            </button>
+            <div class="side-sub" id="side-sub-career" data-side-sub inert>
+              <div class="side-sub__inner"><p class="nav-group">Thông tin tuyển sinh</p><ul class="nav-chips nav-chips--side"><li><a class="nav-chip" href="#">Tổng quan</a></li><li><a class="nav-chip" href="#">Trắc nghiệm nghề nghiệp</a></li><li><a class="nav-chip" href="#">Tra cứu điểm chuẩn</a></li><li><a class="nav-chip" href="#">Tổ hợp môn</a></li><li><a class="nav-chip" href="#">Kỳ thi</a></li><li><a class="nav-chip" href="#">Đề án tuyển sinh</a></li><li><a class="nav-chip" href="#">Tư vấn chọn ngành</a></li><li><a class="nav-chip" href="#">Tin tuyển sinh</a></li><li><a class="nav-chip" href="#">Review trường</a></li><li><a class="nav-chip" href="#">Tin tức</a></li></ul><p class="nav-group">Công cụ chung</p><ul class="nav-chips nav-chips--side"><li><a class="nav-chip" href="#">Quy đổi điểm xét tuyển ĐH</a></li><li><a class="nav-chip" href="#">Tra xếp hạng điểm thi THPT</a></li><li><a class="nav-chip" href="#">Tính điểm xét học bạ</a></li><li><a class="nav-chip" href="#">Tính điểm tốt nghiệp THPT</a></li><li><a class="nav-chip" href="#">Demo đăng ký nguyện vọng</a></li><li><a class="nav-chip" href="#">Tra cứu xếp hạng thi</a></li><li><a class="nav-chip" href="#">Đếm ngược ngày thi</a></li></ul></div>
+            </div>
+          </li>
+          <li>
+            <button class="side-link side-link--toggle" type="button" aria-expanded="false" aria-controls="side-sub-tools" data-side-toggle>
+              <span class="side-ic side-ic--tint"><img src="assets/img/nav2/sb-puzzle.svg" width="16.9444" height="16.9444" alt=""></span>
+              <span class="side-link__label">Tiện ích</span>
+              <img class="side-link__chev" src="assets/img/nav2/sb-chevron.svg" width="20" height="20" alt="">
+            </button>
+            <div class="side-sub" id="side-sub-tools" data-side-sub inert>
+              <div class="side-sub__inner"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--side"><li><a class="nav-chip" href="#">[Phòng live]</a></li><li><a class="nav-chip" href="#">[Quizlet]</a></li><li><a class="nav-chip" href="#">[Cộng đồng]</a></li></ul></div>
+            </div>
+          </li>
         </ul>
       </nav>
+      <!-- nav:side:end -->
 
       <div class="side-extra">
         <p class="b-m side-extra__label">Cùng Empire</p>
@@ -100,7 +133,6 @@
         <a class="b-m side-cta" href="index.html#dang-ky">Sẵn sàng chinh phục<br>HSA &amp; V-ACT?</a>
       </div>
     </aside>
-    <div class="scrim" data-scrim></div>
 
   <main class="about">
     <article class="post">
@@ -294,6 +326,94 @@
       <p class="b-m footer__copy">© 2026 Empire Team</p>
     </div>
   </footer>
+
+  <!-- nav:mobile:start -->
+  <!-- Mobile / tablet bottom navigation -->
+  <nav class="bnav" aria-label="Điều hướng nhanh">
+    <a class="bnav__item" href="index.html"><span class="bnav__ic"><img src="assets/img/nav2/bn-home-muted.svg" width="22" height="22" alt=""></span>Trang chủ</a>
+    <a class="bnav__item" href="index.html#khoa-hoc"><span class="bnav__ic"><img src="assets/img/nav2/bn-book.svg" width="22" height="22" alt=""></span>Khoá học</a>
+    <a class="bnav__item" href="#"><span class="bnav__ic"><img src="assets/img/nav2/bn-quiz.svg" width="22" height="22" alt=""></span>Luyện đề</a>
+    <a class="bnav__item" href="#"><span class="bnav__ic"><img src="assets/img/nav2/bn-library.svg" width="22" height="22" alt=""></span>Tài liệu</a>
+    <a class="bnav__item" href="index.html#thi-thu"><span class="bnav__ic"><img src="assets/img/nav2/bn-reward.svg" width="22" height="22" alt=""></span>Thi thử</a>
+  </nav>
+
+  <div class="moverlay" data-moverlay hidden></div>
+
+  <!-- Hamburger drawer -->
+  <div class="mdrawer" id="m-drawer" role="dialog" aria-modal="true" aria-label="Menu" data-mdrawer inert>
+    <div class="mdrawer__head">
+      <img src="assets/img/logo.svg" width="140" height="24.259" alt="Empire Team">
+      <button class="mclose" type="button" aria-label="Đóng menu" data-overlay-close><img src="assets/img/nav2/dr-close.svg" width="18" height="18" alt=""></button>
+    </div>
+    <div class="mdrawer__auth" data-guest-only>
+      <a class="mdrawer__btn mdrawer__btn--solid" href="index.html#dang-ky" data-login>Đăng nhập</a>
+      <a class="mdrawer__btn mdrawer__btn--outline" href="index.html#dang-ky">Đăng ký</a>
+    </div>
+    <p class="mdrawer__label">Menu chính</p>
+    <ul class="mdrawer__list">
+          <li><a class="mdrawer__link" href="index.html"><img src="assets/img/nav2/dr-home-muted.svg" width="20" height="20" alt=""><span>Trang chủ</span></a></li>
+          <li><a class="mdrawer__link is-active" aria-current="page" href="ve-empire.html"><img src="assets/img/nav2/dr-people.svg" width="20" height="20" alt=""><span>Về Empire</span></a></li>
+          <li><a class="mdrawer__link" href="#"><img src="assets/img/nav2/dr-library.svg" width="20" height="20" alt=""><span>Tài liệu</span></a></li>
+          <li><a class="mdrawer__link" href="#"><img src="assets/img/nav2/dr-quiz.svg" width="20" height="20" alt=""><span>Luyện đề</span></a></li>
+          <li><a class="mdrawer__link" href="index.html#thi-thu"><img src="assets/img/nav2/dr-reward.svg" width="20" height="20" alt=""><span>Thi thử</span><span class="mdrawer__badge">Miễn phí</span></a></li>
+          <li data-member-only><a class="mdrawer__link" href="#"><img src="assets/img/nav2/dr-video.svg" width="20" height="20" alt=""><span>Phòng live</span><span class="mdrawer__badge mdrawer__badge--live">LIVE</span></a></li>
+          <li><a class="mdrawer__link" href="index.html#tin-tuc"><img src="assets/img/nav2/dr-news.svg" width="20" height="20" alt=""><span>Tin tức</span></a></li>
+    </ul>
+    <hr class="mdrawer__rule">
+    <p class="mdrawer__label">Khám phá</p>
+    <ul class="mdrawer__list">
+          <li><a class="mdrawer__link" href="index.html#khoa-hoc"><img src="assets/img/nav2/dr-book.svg" width="20" height="20" alt=""><span>Khoá học</span></a></li>
+          <li>
+            <button class="mdrawer__link" type="button" aria-expanded="false" aria-controls="m-sub-career" data-side-toggle><img src="assets/img/nav2/dr-compass.svg" width="20" height="20" alt=""><span>Hướng nghiệp</span><img class="mdrawer__chev" src="assets/img/nav2/dr-chevron.svg" width="16" height="16" alt=""></button>
+            <div class="side-sub" id="m-sub-career" data-side-sub inert><div class="side-sub__inner"><p class="nav-group">Thông tin tuyển sinh</p><ul class="nav-chips nav-chips--drawer"><li><a class="nav-chip" href="#">Tổng quan</a></li><li><a class="nav-chip" href="#">Trắc nghiệm nghề nghiệp</a></li><li><a class="nav-chip" href="#">Tra cứu điểm chuẩn</a></li><li><a class="nav-chip" href="#">Tổ hợp môn</a></li><li><a class="nav-chip" href="#">Kỳ thi</a></li><li><a class="nav-chip" href="#">Đề án tuyển sinh</a></li><li><a class="nav-chip" href="#">Tư vấn chọn ngành</a></li><li><a class="nav-chip" href="#">Tin tuyển sinh</a></li><li><a class="nav-chip" href="#">Review trường</a></li><li><a class="nav-chip" href="#">Tin tức</a></li></ul><p class="nav-group">Công cụ chung</p><ul class="nav-chips nav-chips--drawer"><li><a class="nav-chip" href="#">Quy đổi điểm xét tuyển ĐH</a></li><li><a class="nav-chip" href="#">Tra xếp hạng điểm thi THPT</a></li><li><a class="nav-chip" href="#">Tính điểm xét học bạ</a></li><li><a class="nav-chip" href="#">Tính điểm tốt nghiệp THPT</a></li><li><a class="nav-chip" href="#">Demo đăng ký nguyện vọng</a></li><li><a class="nav-chip" href="#">Tra cứu xếp hạng thi</a></li><li><a class="nav-chip" href="#">Đếm ngược ngày thi</a></li></ul></div></div>
+          </li>
+          <li>
+            <button class="mdrawer__link" type="button" aria-expanded="false" aria-controls="m-sub-tools" data-side-toggle><img src="assets/img/nav2/dr-puzzle.svg" width="20" height="20" alt=""><span>Tiện ích</span><img class="mdrawer__chev" src="assets/img/nav2/dr-chevron.svg" width="16" height="16" alt=""></button>
+            <div class="side-sub" id="m-sub-tools" data-side-sub inert><div class="side-sub__inner"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--drawer"><li><a class="nav-chip" href="#">[Phòng live]</a></li><li><a class="nav-chip" href="#">[Quizlet]</a></li><li><a class="nav-chip" href="#">[Cộng đồng]</a></li></ul></div></div>
+          </li>
+    </ul>
+    <p class="mdrawer__label">Cùng Empire</p>
+    <div class="side-channels mdrawer__channels">
+      <a class="side-channel" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Empire Team</a>
+      <a class="side-channel" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Luyện thi HSA</a>
+      <a class="side-channel" href="#"><span class="side-channel__ic"><img src="assets/img/channel-facebook.svg" width="26.8333" height="26.8333" alt=""></span>Luyện thi V-ACT</a>
+      <a class="side-channel" href="#"><span class="side-channel__ic side-channel__ic--tiktok"><img src="assets/img/channel-tiktok.svg" width="24.5" height="24.5" alt=""></span>@dgnl.empireteam</a>
+    </div>
+    <a class="mdrawer__hotline" href="tel:0934101968">
+      <span class="mdrawer__hotline-ic"><img src="assets/img/nav2/dr-phone.svg" width="18" height="18" alt=""></span>
+      <span><small>Hotline tư vấn (8:00–22:00)</small><b>093 410 1968</b></span>
+    </a>
+  </div>
+
+  <!-- Bottom sheets opened from the tab menu -->
+  <div class="msheet" id="sheet-career" role="dialog" aria-modal="true" aria-labelledby="sheet-career-title" data-sheet inert>
+    <div class="msheet__head">
+      <h2 class="msheet__title" id="sheet-career-title">Hướng nghiệp</h2>
+      <button class="mclose mclose--sm" type="button" aria-label="Đóng" data-overlay-close><img src="assets/img/nav2/sh-close.svg" width="16" height="16" alt=""></button>
+    </div>
+    <div class="msheet__body"><p class="nav-group">Thông tin tuyển sinh</p><ul class="nav-chips nav-chips--sheet"><li><a class="nav-chip" href="#">Tổng quan</a></li><li><a class="nav-chip" href="#">Trắc nghiệm nghề nghiệp</a></li><li><a class="nav-chip" href="#">Tra cứu điểm chuẩn</a></li><li><a class="nav-chip" href="#">Tổ hợp môn</a></li><li><a class="nav-chip" href="#">Kỳ thi</a></li><li><a class="nav-chip" href="#">Đề án tuyển sinh</a></li><li><a class="nav-chip" href="#">Tư vấn chọn ngành</a></li><li><a class="nav-chip" href="#">Tin tuyển sinh</a></li><li><a class="nav-chip" href="#">Review trường</a></li><li><a class="nav-chip" href="#">Tin tức</a></li></ul><p class="nav-group">Công cụ chung</p><ul class="nav-chips nav-chips--sheet"><li><a class="nav-chip" href="#">Quy đổi điểm xét tuyển ĐH</a></li><li><a class="nav-chip" href="#">Tra xếp hạng điểm thi THPT</a></li><li><a class="nav-chip" href="#">Tính điểm xét học bạ</a></li><li><a class="nav-chip" href="#">Tính điểm tốt nghiệp THPT</a></li><li><a class="nav-chip" href="#">Demo đăng ký nguyện vọng</a></li><li><a class="nav-chip" href="#">Tra cứu xếp hạng thi</a></li><li><a class="nav-chip" href="#">Đếm ngược ngày thi</a></li></ul></div>
+  </div>
+  <div class="msheet" id="sheet-tools" role="dialog" aria-modal="true" aria-labelledby="sheet-tools-title" data-sheet inert>
+    <div class="msheet__head">
+      <h2 class="msheet__title" id="sheet-tools-title">Tiện ích</h2>
+      <button class="mclose mclose--sm" type="button" aria-label="Đóng" data-overlay-close><img src="assets/img/nav2/sh-close.svg" width="16" height="16" alt=""></button>
+    </div>
+    <div class="msheet__body"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--sheet"><li><a class="nav-chip" href="#">[Phòng live]</a></li><li><a class="nav-chip" href="#">[Quizlet]</a></li><li><a class="nav-chip" href="#">[Cộng đồng]</a></li></ul></div>
+  </div>
+
+  <!-- Account dropdown (avatar, logged in) -->
+  <div class="maccount" id="m-account" role="menu" aria-label="Tài khoản" data-maccount data-member-only inert>
+    <div class="maccount__head">
+      <span class="m-avatar m-avatar--static" aria-hidden="true"><span data-user-initial>L</span></span>
+      <span class="maccount__id"><b data-user-name>Mã Tiểu Linh</b><small data-user-email>matieulinh@tvb.com</small></span>
+    </div>
+    <a class="maccount__item" role="menuitem" href="#"><span class="maccount__ic"><img src="assets/img/nav2/ac-person.svg" width="20" height="20" alt=""></span>Thông tin cá nhân<img src="assets/img/nav2/ac-arrow.svg" width="14" height="14" alt=""></a>
+    <a class="maccount__item" role="menuitem" href="#"><span class="maccount__ic"><img src="assets/img/nav2/dr-reward.svg" width="20" height="20" alt=""></span>Năng lực của tôi<img src="assets/img/nav2/ac-arrow.svg" width="14" height="14" alt=""></a>
+    <a class="maccount__item" role="menuitem" href="index.html#khoa-hoc"><span class="maccount__ic"><img src="assets/img/nav2/dr-book.svg" width="20" height="20" alt=""></span>Khoá học của tôi<img src="assets/img/nav2/ac-arrow.svg" width="14" height="14" alt=""></a>
+    <hr class="maccount__rule">
+    <button class="maccount__logout" role="menuitem" type="button" data-logout>Đăng xuất</button>
+  </div>
+  <!-- nav:mobile:end -->
 
   <script src="js/main.js" defer></script>
 </body>
