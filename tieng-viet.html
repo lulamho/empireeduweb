@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hành trình tiếng Việt · Empire Team</title>
+  <meta name="description" content="Hành trình tiếng Việt: học bằng thẻ lật, trắc nghiệm, ôn tập theo chuyên đề và theo dõi tiến độ mỗi ngày.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/tieng-viet.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tieng-viet.js" defer></script>
+</head>
+<body class="tv">
+  <div class="tv-sky" aria-hidden="true"></div>
+  <a class="tv-skip" href="#tv-main">Bỏ qua điều hướng</a>
+
+  <!-- ===== Top navigation (Liquid Glass) ===== -->
+  <header class="tv-top">
+    <div class="tv-topbar glass">
+      <a class="tv-logo" href="index.html" aria-label="Empire Team · Trang chủ">
+        <img src="assets/img/tv/logo.svg" width="202" height="35" alt="Empire Team">
+      </a>
+
+      <button class="tv-menu-btn" type="button" aria-expanded="false" aria-controls="tv-nav">
+        <span class="tv-menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only">Mở menu điều hướng</span>
+      </button>
+
+      <nav class="tv-nav" id="tv-nav" aria-label="Điều hướng chính">
+        <ul class="tv-nav__list">
+          <li><a class="tv-nav__item" href="index.html"><img src="assets/img/tv/nav-home.svg" width="24" height="24" alt=""><span>Trang chủ</span></a></li>
+          <li><a class="tv-nav__item" href="index.html#khoa-hoc"><img src="assets/img/tv/nav-courses.svg" width="24" height="24" alt=""><span>Khoá học</span></a></li>
+          <li><a class="tv-nav__item" href="#"><img src="assets/img/tv/nav-docs.svg" width="24" height="24" alt=""><span>Tài liệu</span></a></li>
+          <li><a class="tv-nav__item" href="#"><img src="assets/img/tv/nav-practice.svg" width="24" height="24" alt=""><span>Phòng luyện đề</span></a></li>
+          <li><a class="tv-nav__item" href="index.html#thi-thu"><img src="assets/img/tv/nav-arena.svg" width="24" height="24" alt=""><span>Đấu trường thi thử</span></a></li>
+          <li class="tv-dd">
+            <button class="tv-nav__item" type="button" aria-expanded="false" aria-controls="tv-dd-career" data-dd>
+              <img src="assets/img/tv/nav-career.svg" width="24" height="24" alt=""><span>Hướng nghiệp</span>
+              <img class="tv-nav__chev" src="assets/img/tv/nav-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="tv-dd__panel tv-dd__panel--cols glass" id="tv-dd-career">
+              <div class="tv-dd__group">
+                <p class="tv-dd__title" id="tv-dd-career-a">THÔNG TIN TUYỂN SINH</p>
+                <ul aria-labelledby="tv-dd-career-a">
+                  <li><a href="#">Tổng quan</a></li>
+                  <li><a href="#">Trắc nghiệm nghề nghiệp</a></li>
+                  <li><a href="#">Tra cứu điểm chuẩn</a></li>
+                  <li><a href="#">Tổ hợp môn</a></li>
+                  <li><a href="#">Kỳ thi</a></li>
+                  <li><a href="#">Đề án tuyển sinh</a></li>
+                  <li><a href="#">Tư vấn chọn ngành</a></li>
+                  <li><a href="#">Tin tuyển sinh</a></li>
+                  <li><a href="#">Review trường</a></li>
+                  <li><a href="#">Tin tức</a></li>
+                </ul>
+              </div>
+              <div class="tv-dd__group">
+                <p class="tv-dd__title" id="tv-dd-career-b">CÔNG CỤ CHUNG</p>
+                <ul aria-labelledby="tv-dd-career-b">
+                  <li><a href="#">Quy đổi điểm xét tuyển ĐH</a></li>
+                  <li><a href="#">Tra xếp hạng điểm thi THPT</a></li>
+                  <li><a href="#">Tính điểm xét học bạ</a></li>
+                  <li><a href="#">Tính điểm tốt nghiệp THPT</a></li>
+                  <li><a href="#">Demo đăng ký nguyện vọng</a></li>
+                  <li><a href="#">Tra cứu xếp hạng thi</a></li>
+                  <li><a href="#">Đếm ngược ngày thi</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="tv-dd">
+            <button class="tv-nav__item" type="button" aria-expanded="false" aria-controls="tv-dd-utils" data-dd>
+              <span class="tv-ico24" aria-hidden="true"><img class="tv-ico-utils" src="assets/img/tv/nav-utilities.svg" width="20.5" height="20.5" alt=""></span><span>Tiện ích</span>
+              <img class="tv-nav__chev" src="assets/img/tv/nav-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="tv-dd__panel tv-dd__panel--end glass" id="tv-dd-utils">
+              <ul>
+                <li><a href="https://english.ltdgnl.io.vn" target="_blank" rel="noopener">Quizlet <span class="sr-only">(mở trong thẻ mới)</span></a></li>
+                <li><a href="tieng-viet.html" aria-current="page">Tiếng Việt</a></li>
+                <li><a href="#">Phòng live</a></li>
+                <li><a href="#">Thư viện</a></li>
+                <li><a href="#">Cộng đồng</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="tv-body">
+    <!-- ===== Side menu (Liquid Glass) ===== -->
+    <aside class="tv-side">
+      <nav class="tv-sidebar glass glass--side" aria-label="Hành trình tiếng Việt">
+        <ul class="tv-side__list">
+          <li><a class="tv-side__item is-active" href="#" aria-current="page"><span class="tv-ico24" aria-hidden="true"><img class="i-home" src="assets/img/tv/side-home.svg" alt=""></span><span class="tv-side__label">Trang chủ</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-topics" src="assets/img/tv/side-topics.svg" alt=""></span><span class="tv-side__label">Chuyên đề</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-practice" src="assets/img/tv/side-practice.svg" alt=""></span><span class="tv-side__label">Luyện tập</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-games" src="assets/img/tv/side-games.svg" alt=""></span><span class="tv-side__label">Trò chơi</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-arena" src="assets/img/tv/side-arena.svg" alt=""></span><span class="tv-side__label">Đấu trường</span><span class="tv-badge-hot">HOT</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-ranking" src="assets/img/tv/side-ranking.svg" alt=""></span><span class="tv-side__label">Xếp hạng</span></a></li>
+        </ul>
+
+        <div class="tv-profile">
+          <div class="tv-profile__user">
+            <span class="tv-avatar" aria-hidden="true"><img src="assets/img/tv/avatar.svg" width="40" height="40" alt=""><span>A</span></span>
+            <div class="tv-profile__info">
+              <p class="tv-profile__name">Trần Minh Cường</p>
+              <p class="tv-profile__meta">Cấp 2 · 55 / 100 XP</p>
+            </div>
+          </div>
+          <div class="tv-bar" role="progressbar" aria-label="Tiến độ lên cấp 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-valuetext="55 / 100 XP"><span style="width:55%"></span></div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ===== Dashboard ===== -->
+    <main class="tv-dash" id="tv-main" tabindex="-1">
+      <header class="tv-head glass">
+        <div class="tv-head__title">
+          <h1>Chào Minh Cường!</h1>
+          <p>Hôm nay · 14/12</p>
+        </div>
+        <div class="tv-head__actions">
+          <form class="tv-search" role="search" action="#">
+            <label class="sr-only" for="tv-q">Tra khái niệm</label>
+            <img src="assets/img/tv/search.svg" width="24" height="24" alt="">
+            <input id="tv-q" type="search" name="q" placeholder="Tra khái niệm" autocomplete="off">
+          </form>
+          <a class="btn btn--ghost btn--pill" href="#"><img src="assets/img/tv/star-brand.svg" width="24" height="24" alt=""><span>Sổ thẻ của tôi</span></a>
+        </div>
+      </header>
+
+      <div class="tv-row">
+        <!-- Left column -->
+        <div class="tv-learn">
+          <section class="tv-hero" aria-labelledby="tv-hero-title">
+            <img class="tv-hero__art" src="assets/img/tv/halong-boat.svg" width="390" height="264" alt="Thuyền buồm giữa vịnh Hạ Long">
+            <p class="tv-hero__eyebrow">TIẾP TỤC HỌC</p>
+            <h2 class="tv-hero__title" id="tv-hero-title">Từ và câu</h2>
+            <p class="tv-hero__stats">Đã thuộc 8/67 thẻ   ·   Còn 59 thẻ</p>
+            <div class="tv-bar tv-bar--white tv-hero__bar" role="progressbar" aria-label="Tiến độ chuyên đề Từ và câu" aria-valuemin="0" aria-valuemax="67" aria-valuenow="8" aria-valuetext="Đã thuộc 8 trên 67 thẻ"><span style="width:11.94%"></span></div>
+            <div class="tv-hero__actions">
+              <a class="btn btn--filled" href="#"><img src="assets/img/tv/cards.svg" width="24" height="24" alt=""><span>Học tiếp bằng thẻ lật</span></a>
+              <button class="btn btn--ghost btn--sm-radius" type="button"><span>Đổi chuyên đề</span><img src="assets/img/tv/chevron-down.svg" width="24" height="24" alt=""></button>
+            </div>
+          </section>
+
+          <section class="tv-card tv-due" aria-labelledby="tv-due-title">
+            <span class="tv-tile tv-tile--teal" aria-hidden="true"><img src="assets/img/tv/refresh.svg" width="28" height="28" alt=""></span>
+            <div class="tv-due__text">
+              <h2 class="tv-h-xs" id="tv-due-title">9 thẻ cần ôn hôm nay</h2>
+              <p>Ôn lại các thẻ đến hạn để nhớ lâu hơn nhé!</p>
+            </div>
+            <a class="btn btn--filled" href="#">Bắt đầu ôn tập</a>
+          </section>
+
+          <section class="tv-quick" aria-labelledby="tv-quick-title">
+            <div class="tv-card__head tv-quick__head">
+              <h2 class="tv-h-s" id="tv-quick-title">Bắt đầu nhanh</h2>
+              <a class="btn-text" href="#">Xem tất cả<img src="assets/img/tv/arrow-forward.svg" width="20" height="20" alt=""></a>
+            </div>
+            <ul class="tv-quick__list">
+              <li><a class="tv-qs tv-qs--blue" href="#"><img src="assets/img/tv/qs-flashcard.svg" width="56" height="56" alt=""><span class="tv-qs__text"><span class="tv-qs__title">Thẻ lật</span><span class="tv-qs__sub">Ôn từng khái niệm</span></span></a></li>
+              <li><a class="tv-qs tv-qs--lavender" href="#"><img src="assets/img/tv/qs-quiz.svg" width="56" height="56" alt=""><span class="tv-qs__text"><span class="tv-qs__title">Trắc nghiệm</span><span class="tv-qs__sub">Chọn 1 trong 4 đáp án</span></span></a></li>
+              <li><a class="tv-qs tv-qs--teal" href="#"><img src="assets/img/tv/qs-review.svg" width="56" height="56" alt=""><span class="tv-qs__text"><span class="tv-qs__title">Ôn tập</span><span class="tv-qs__sub">9 thẻ đến hạn</span></span></a></li>
+            </ul>
+          </section>
+
+          <section class="tv-card tv-topics" aria-labelledby="tv-topics-title">
+            <div class="tv-card__head">
+              <h2 class="tv-h-s" id="tv-topics-title">Chuyên đề</h2>
+              <a class="btn-text" href="#">Xem tất cả<img src="assets/img/tv/arrow-forward.svg" width="20" height="20" alt=""></a>
+            </div>
+            <p class="tv-topics__meta">38 chuyên đề  ·  647 thẻ  ·  Đã thuộc 8 thẻ</p>
+            <ul class="tv-topics__list">
+              <li><a class="tv-topic" href="#">
+                <span class="tv-topic__num tv-num--orange">01</span>
+                <span class="tv-topic__text"><span class="tv-topic__name">Từ và câu</span><span class="tv-topic__sub">8 mục  ·  67 thẻ</span></span>
+                <span class="tv-topic__progress"><span class="tv-bar" role="progressbar" aria-label="Đã thuộc" aria-valuemin="0" aria-valuemax="67" aria-valuenow="8"><span style="width:11.94%"></span></span><span class="tv-topic__count">8/67</span></span>
+                <img class="tv-topic__chev" src="assets/img/tv/chevron-right.svg" width="24" height="24" alt="">
+              </a></li>
+              <li><a class="tv-topic" href="#">
+                <span class="tv-topic__num tv-num--teal">02</span>
+                <span class="tv-topic__text"><span class="tv-topic__name">Tiếng Việt mở rộng</span><span class="tv-topic__sub">6 mục  ·  51 thẻ</span></span>
+                <span class="tv-topic__progress"><span class="tv-bar" role="progressbar" aria-label="Đã thuộc" aria-valuemin="0" aria-valuemax="51" aria-valuenow="0"><span style="width:0%"></span></span><span class="tv-topic__count">0/51</span></span>
+                <img class="tv-topic__chev" src="assets/img/tv/chevron-right.svg" width="24" height="24" alt="">
+              </a></li>
+              <li><a class="tv-topic" href="#">
+                <span class="tv-topic__num tv-num--lavender">03</span>
+                <span class="tv-topic__text"><span class="tv-topic__name">Văn học dân gian và sân khấu dân gian</span><span class="tv-topic__sub">4 mục  ·  27 thẻ</span></span>
+                <span class="tv-topic__progress"><span class="tv-bar" role="progressbar" aria-label="Đã thuộc" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0"><span style="width:0%"></span></span><span class="tv-topic__count">0/27</span></span>
+                <img class="tv-topic__chev" src="assets/img/tv/chevron-right.svg" width="24" height="24" alt="">
+              </a></li>
+              <li><a class="tv-topic" href="#">
+                <span class="tv-topic__num tv-num--red">04</span>
+                <span class="tv-topic__text"><span class="tv-topic__name">Văn học trung đại Việt Nam</span><span class="tv-topic__sub">6 mục  ·  39 thẻ</span></span>
+                <span class="tv-topic__progress"><span class="tv-bar" role="progressbar" aria-label="Đã thuộc" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0"><span style="width:0%"></span></span><span class="tv-topic__count">0/39</span></span>
+                <img class="tv-topic__chev" src="assets/img/tv/chevron-right.svg" width="24" height="24" alt="">
+              </a></li>
+              <li><a class="tv-topic" href="#">
+                <span class="tv-topic__num tv-num--blue">05</span>
+                <span class="tv-topic__text"><span class="tv-topic__name">Văn học Việt Nam hiện đại</span><span class="tv-topic__sub">10 mục  ·  80 thẻ</span></span>
+                <span class="tv-topic__progress"><span class="tv-bar" role="progressbar" aria-label="Đã thuộc" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0"><span style="width:0%"></span></span><span class="tv-topic__count">0/80</span></span>
+                <img class="tv-topic__chev" src="assets/img/tv/chevron-right.svg" width="24" height="24" alt="">
+              </a></li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Right column -->
+        <aside class="tv-progress" aria-label="Tiến độ của tôi">
+          <section class="tv-card tv-missions" aria-labelledby="tv-missions-title">
+            <div class="tv-card__head">
+              <h2 class="tv-h-xs" id="tv-missions-title">Nhiệm vụ hôm nay</h2>
+              <span class="tv-pill"><span class="sr-only">Đã xong </span>0/3</span>
+            </div>
+            <ul class="tv-missions__list">
+              <li class="tv-mission">
+                <div class="tv-mission__row"><span class="tv-mission__name" id="tv-m1">Thuộc 5 thẻ mới</span><span class="tv-mission__count">0/5</span></div>
+                <div class="tv-bar" role="progressbar" aria-labelledby="tv-m1" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span style="width:0%"></span></div>
+              </li>
+              <li class="tv-mission">
+                <div class="tv-mission__row"><span class="tv-mission__name" id="tv-m2">Xong 2 lượt học</span><span class="tv-mission__count">0/2</span></div>
+                <div class="tv-bar" role="progressbar" aria-labelledby="tv-m2" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0"><span style="width:0%"></span></div>
+              </li>
+              <li class="tv-mission">
+                <div class="tv-mission__row"><span class="tv-mission__name" id="tv-m3">Chơi 3 ván trò chơi</span><span class="tv-mission__count">2/3</span></div>
+                <div class="tv-bar tv-bar--teal" role="progressbar" aria-labelledby="tv-m3" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2"><span style="width:66.67%"></span></div>
+              </li>
+            </ul>
+            <div class="tv-reward">
+              <img src="assets/img/tv/reward-chest.svg" width="48" height="48" alt="">
+              <p>Hoàn thành cả 3 để nhận thêm 40 XP</p>
+            </div>
+          </section>
+
+          <section class="tv-card tv-level" aria-labelledby="tv-level-title">
+            <div class="tv-card__head">
+              <h2 class="tv-h-xs" id="tv-level-title">Cấp 2</h2>
+              <span class="tv-level__xp">55 / 100 XP</span>
+            </div>
+            <div class="tv-bar tv-bar--white tv-bar--lavender" role="progressbar" aria-label="Kinh nghiệm cấp 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span style="width:55%"></span></div>
+            <p class="tv-card__note">Còn 45 XP nữa là lên cấp 3!</p>
+          </section>
+
+          <section class="tv-card tv-streak" aria-labelledby="tv-streak-title">
+            <div class="tv-card__head">
+              <h2 class="tv-h-xs" id="tv-streak-title">Chuỗi ngày học</h2>
+              <span class="tv-streak__count">2 ngày</span>
+            </div>
+            <ol class="tv-streak__days">
+              <li><span class="tv-streak__day">T2</span><span class="tv-streak__mark" aria-hidden="true">·</span><span class="sr-only">chưa học</span></li>
+              <li><span class="tv-streak__day">T3</span><span class="tv-streak__mark" aria-hidden="true">·</span><span class="sr-only">chưa học</span></li>
+              <li><span class="tv-streak__day">T4</span><span class="tv-streak__mark" aria-hidden="true">·</span><span class="sr-only">chưa học</span></li>
+              <li><span class="tv-streak__day">T5</span><span class="tv-streak__mark" aria-hidden="true">·</span><span class="sr-only">chưa học</span></li>
+              <li><span class="tv-streak__day">T6</span><span class="tv-streak__mark is-done" aria-hidden="true">✓</span><span class="sr-only">đã học</span></li>
+              <li><span class="tv-streak__day">T7</span><span class="tv-streak__mark is-done" aria-hidden="true">✓</span><span class="sr-only">đã học</span></li>
+              <li><span class="tv-streak__day">CN</span><span class="tv-streak__mark" aria-hidden="true">·</span><span class="sr-only">chưa học</span></li>
+            </ol>
+            <p class="tv-card__note">Đã điểm danh hôm nay  ·  Kỷ lục 2 ngày</p>
+          </section>
+
+          <section class="tv-card tv-rank" aria-labelledby="tv-rank-title">
+            <div class="tv-card__head">
+              <h2 class="tv-h-xs" id="tv-rank-title">Hạng tuần này</h2>
+              <a class="btn-text" href="#">Xem bảng xếp hạng<img src="assets/img/tv/arrow-forward.svg" width="20" height="20" alt=""></a>
+            </div>
+            <div class="tv-rank__row">
+              <span class="tv-tile tv-tile--orange" aria-hidden="true"><img src="assets/img/tv/trophy.svg" width="28" height="28" alt=""></span>
+              <p class="tv-rank__pos"><span class="sr-only">Hạng </span>#28</p>
+              <p class="tv-rank__pts">523 điểm</p>
+              <span class="tv-rank__stars" aria-hidden="true">
+                <img class="s1" src="assets/img/tv/star-1.svg" width="18" height="18" alt="">
+                <img class="s2" src="assets/img/tv/star-2.svg" width="26" height="26" alt="">
+                <img class="s3" src="assets/img/tv/star-3.svg" width="18" height="18" alt="">
+              </span>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

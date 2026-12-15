@@ -36,11 +36,18 @@
     </a>
     <nav class="topbar__tabs" aria-label="Menu chính">
       <a class="topbar__tab" href="index.html">Trang chủ</a>
-      <a class="topbar__tab is-active" href="ve-empire.html" aria-current="page">Về Empire</a>
+      <a class="topbar__tab" href="index.html#khoa-hoc">Khoá học</a>
       <a class="topbar__tab" href="#">Tài liệu</a>
-      <a class="topbar__tab" href="#">Luyện đề</a>
-      <a class="topbar__tab" href="index.html#thi-thu">Thi thử</a>
-      <a class="topbar__tab" href="index.html#tin-tuc">Tin tức</a>
+      <a class="topbar__tab" href="#">Phòng luyện đề</a>
+      <a class="topbar__tab" href="index.html#thi-thu">Đấu trường thi thử</a>
+      <div class="topbar__menu" data-hmenu>
+        <button class="topbar__tab topbar__tab--menu" type="button" aria-expanded="false" aria-controls="hmenu-career">Hướng nghiệp<img class="topbar__chev" src="assets/img/nav2/sb-chevron.svg" width="16" height="16" alt=""></button>
+        <div class="hmenu hmenu--wide" id="hmenu-career" hidden><div class="hmenu__col"><p class="nav-group">Thông tin tuyển sinh</p><ul><li><a class="hmenu__link" href="#">Tổng quan</a></li><li><a class="hmenu__link" href="#">Trắc nghiệm nghề nghiệp</a></li><li><a class="hmenu__link" href="#">Tra cứu điểm chuẩn</a></li><li><a class="hmenu__link" href="#">Tổ hợp môn</a></li><li><a class="hmenu__link" href="#">Kỳ thi</a></li><li><a class="hmenu__link" href="#">Đề án tuyển sinh</a></li><li><a class="hmenu__link" href="#">Tư vấn chọn ngành</a></li><li><a class="hmenu__link" href="#">Tin tuyển sinh</a></li><li><a class="hmenu__link" href="#">Review trường</a></li><li><a class="hmenu__link" href="#">Tin tức</a></li></ul></div><div class="hmenu__col"><p class="nav-group">Công cụ chung</p><ul><li><a class="hmenu__link" href="#">Quy đổi điểm xét tuyển ĐH</a></li><li><a class="hmenu__link" href="#">Tra xếp hạng điểm thi THPT</a></li><li><a class="hmenu__link" href="#">Tính điểm xét học bạ</a></li><li><a class="hmenu__link" href="#">Tính điểm tốt nghiệp THPT</a></li><li><a class="hmenu__link" href="#">Demo đăng ký nguyện vọng</a></li><li><a class="hmenu__link" href="#">Tra cứu xếp hạng thi</a></li><li><a class="hmenu__link" href="#">Đếm ngược ngày thi</a></li></ul></div></div>
+      </div>
+      <div class="topbar__menu" data-hmenu>
+        <button class="topbar__tab topbar__tab--menu" type="button" aria-expanded="false" aria-controls="hmenu-tools">Tiện ích<img class="topbar__chev" src="assets/img/nav2/sb-chevron.svg" width="16" height="16" alt=""></button>
+        <div class="hmenu" id="hmenu-tools" hidden><ul><li><a class="hmenu__link hmenu__link--icon" href="https://english.ltdgnl.io.vn" target="_blank" rel="noopener"><img src="assets/img/nav-quizlet.svg" width="20" height="20" alt="">Quizlet</a></li><li><a class="hmenu__link hmenu__link--icon" href="tieng-viet.html"><img src="assets/img/nav-book.svg" width="20" height="20" alt="">Tiếng Việt</a></li><li><a class="hmenu__link hmenu__link--icon" href="#"><img src="assets/img/nav-video.svg" width="20" height="20" alt="">Phòng live</a></li><li><a class="hmenu__link hmenu__link--icon" href="#"><img src="assets/img/nav-library.svg" width="20" height="20" alt="">Thư viện</a></li><li><a class="hmenu__link hmenu__link--icon" href="#"><img src="assets/img/nav-community.svg" width="20" height="20" alt="">Cộng đồng</a></li></ul></div>
+      </div>
     </nav>
     <div class="topbar__actions">
       <a class="topbar__login" href="index.html#dang-ky" data-guest-only data-login>Đăng nhập</a>
@@ -115,7 +122,7 @@
               <img class="side-link__chev" src="assets/img/nav2/sb-chevron.svg" width="20" height="20" alt="">
             </button>
             <div class="side-sub" id="side-sub-tools" data-side-sub inert>
-              <div class="side-sub__inner"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--side"><li><a class="nav-chip" href="#">[Phòng live]</a></li><li><a class="nav-chip" href="#">[Quizlet]</a></li><li><a class="nav-chip" href="#">[Cộng đồng]</a></li></ul></div>
+              <div class="side-sub__inner"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--side"><li><a class="nav-chip" href="https://english.ltdgnl.io.vn" target="_blank" rel="noopener">Quizlet</a></li><li><a class="nav-chip" href="tieng-viet.html">Tiếng Việt</a></li><li><a class="nav-chip" href="#">Phòng live</a></li><li><a class="nav-chip" href="#">Thư viện</a></li><li><a class="nav-chip" href="#">Cộng đồng</a></li></ul></div>
             </div>
           </li>
         </ul>
@@ -369,7 +376,7 @@
           </li>
           <li>
             <button class="mdrawer__link" type="button" aria-expanded="false" aria-controls="m-sub-tools" data-side-toggle><img src="assets/img/nav2/dr-puzzle.svg" width="20" height="20" alt=""><span>Tiện ích</span><img class="mdrawer__chev" src="assets/img/nav2/dr-chevron.svg" width="16" height="16" alt=""></button>
-            <div class="side-sub" id="m-sub-tools" data-side-sub inert><div class="side-sub__inner"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--drawer"><li><a class="nav-chip" href="#">[Phòng live]</a></li><li><a class="nav-chip" href="#">[Quizlet]</a></li><li><a class="nav-chip" href="#">[Cộng đồng]</a></li></ul></div></div>
+            <div class="side-sub" id="m-sub-tools" data-side-sub inert><div class="side-sub__inner"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--drawer"><li><a class="nav-chip" href="https://english.ltdgnl.io.vn" target="_blank" rel="noopener">Quizlet</a></li><li><a class="nav-chip" href="tieng-viet.html">Tiếng Việt</a></li><li><a class="nav-chip" href="#">Phòng live</a></li><li><a class="nav-chip" href="#">Thư viện</a></li><li><a class="nav-chip" href="#">Cộng đồng</a></li></ul></div></div>
           </li>
     </ul>
     <p class="mdrawer__label">Cùng Empire</p>
@@ -398,7 +405,7 @@
       <h2 class="msheet__title" id="sheet-tools-title">Tiện ích</h2>
       <button class="mclose mclose--sm" type="button" aria-label="Đóng" data-overlay-close><img src="assets/img/nav2/sh-close.svg" width="16" height="16" alt=""></button>
     </div>
-    <div class="msheet__body"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--sheet"><li><a class="nav-chip" href="#">[Phòng live]</a></li><li><a class="nav-chip" href="#">[Quizlet]</a></li><li><a class="nav-chip" href="#">[Cộng đồng]</a></li></ul></div>
+    <div class="msheet__body"><p class="nav-group">Tiện ích học tập</p><ul class="nav-chips nav-chips--sheet"><li><a class="nav-chip" href="https://english.ltdgnl.io.vn" target="_blank" rel="noopener">Quizlet</a></li><li><a class="nav-chip" href="tieng-viet.html">Tiếng Việt</a></li><li><a class="nav-chip" href="#">Phòng live</a></li><li><a class="nav-chip" href="#">Thư viện</a></li><li><a class="nav-chip" href="#">Cộng đồng</a></li></ul></div>
   </div>
 
   <!-- Account dropdown (avatar, logged in) -->

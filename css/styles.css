@@ -1196,3 +1196,48 @@ html[data-auth="member"] [data-guest-only] { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .side-sub, .mdrawer, .msheet, .maccount, .moverlay { transition: none; }
 }
+
+/* ==========================================================================
+   Header dropdowns (Hướng nghiệp, Tiện ích) — same menu as the live site
+   ========================================================================== */
+.topbar__menu { position: relative; }
+.topbar__tab--menu { display: inline-flex; align-items: center; gap: 4px; padding-right: 16px; }
+.topbar__chev { flex: none; width: 16px; height: 16px; transition: transform .3s var(--ease-out); }
+.topbar__tab--menu[aria-expanded="true"] { filter: saturate(1.15); box-shadow: inset 0 0 0 1.5px rgba(249, 166, 25, .55); }
+.topbar__tab--menu[aria-expanded="true"] .topbar__chev { transform: rotate(180deg); }
+.hmenu {
+  position: absolute; z-index: 70; top: calc(100% + 12px); left: 50%; translate: -50% 0;
+  min-width: 232px; padding: 12px; border-radius: 20px; background: var(--white);
+  box-shadow: 0 16px 40px rgba(114, 73, 46, .18), 0 0 0 1px rgba(255, 217, 176, .7);
+  animation: hmenu-in .22s var(--ease-out);
+}
+.hmenu[hidden] { display: none; }
+.hmenu--wide { display: grid; grid-template-columns: repeat(2, minmax(232px, auto)); gap: 4px 12px; }
+.hmenu .nav-group { margin: 4px 12px 8px; }
+.hmenu ul { display: flex; flex-direction: column; gap: 2px; }
+.hmenu__link {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px;
+  font-size: 14px; line-height: 20px; font-weight: 600; color: #4a3a2e; white-space: nowrap;
+  transition: background-color .2s, color .2s;
+}
+.hmenu__link img { flex: none; width: 20px; height: 20px; }
+.hmenu__link:hover, .hmenu__link:focus-visible { background: #fff8f0; color: #c95600; }
+@keyframes hmenu-in { from { opacity: 0; translate: -50% -6px; } }
+@media (prefers-reduced-motion: reduce) { .hmenu { animation: none; } }
+
+/* Header: 7 tabs (live-site menu) — tighten in steps so logo, tabs and actions share one row */
+@media (max-width: 1439px) {
+  .topbar__tabs { gap: 6px; }
+  .topbar__tab { padding: 10px 14px; font-size: 14px; }
+  .topbar__tab--menu { padding-right: 10px; }
+  .topbar__logo, .topbar__actions { width: auto; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .topbar { padding-left: 20px; padding-right: 20px; }
+  .topbar__logo img { width: 140px; height: 24.259px; }
+  .topbar__tabs { gap: 4px; }
+  .topbar__tab { padding: 8px 9px; font-size: 13px; }
+  .topbar__tab--menu { gap: 2px; padding-right: 6px; }
+  .topbar__chev { width: 14px; height: 14px; }
+  .topbar__login { padding: 8px 14px; font-size: 14px; }
+}

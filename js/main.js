@@ -1007,9 +1007,35 @@
     setInterval(render, 1000);
   }
 
+  /* ------------------------------------------------------------------------
+     Header dropdowns (Hướng nghiệp, Tiện ích): one open at a time; outside
+     click, Esc or leaving desktop width closes them.
+     ------------------------------------------------------------------------ */
+  function initHeaderMenus() {
+    const menus = $$('[data-hmenu]');
+    if (!menus.length) return;
+    const parts = menus.map(m => ({ root: m, btn: $('button', m), panel: $('.hmenu', m) }));
+    const close = (except, focusBtn) => parts.forEach(p => {
+      if (p === except || p.btn.getAttribute('aria-expanded') !== 'true') return;
+      p.btn.setAttribute('aria-expanded', 'false');
+      p.panel.hidden = true;
+      if (focusBtn) p.btn.focus();
+    });
+    parts.forEach(p => p.btn.addEventListener('click', () => {
+      const open = p.btn.getAttribute('aria-expanded') !== 'true';
+      close(p);
+      p.btn.setAttribute('aria-expanded', String(open));
+      p.panel.hidden = !open;
+    }));
+    document.addEventListener('click', e => { if (!menus.some(m => m.contains(e.target))) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(null, true); });
+    window.matchMedia('(max-width: 1023px)').addEventListener('change', () => close());
+  }
+
   initHeader();
   initNav();
   initSidebar();
+  initHeaderMenus();
   initSubmenus();
   initMobileNav();
   initPromo();
