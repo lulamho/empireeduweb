@@ -179,3 +179,17 @@
   // No practice session page yet: keep the choices on screen
   form.addEventListener('submit', function (e) { e.preventDefault(); });
 })();
+
+/* Side menu row (tablet/phone): show the current item */
+(function () {
+  var cur = document.querySelector('.tv-side__item.is-active');
+  if (!cur) return;
+  var list = cur.closest('.tv-sidebar');
+  function show() {
+    if (!list || list.scrollWidth <= list.clientWidth + 1) return;
+    var r = cur.getBoundingClientRect(), l = list.getBoundingClientRect();
+    list.scrollLeft += (r.left - l.left) - (l.width - r.width) / 2;
+  }
+  show();
+  window.addEventListener('resize', show);
+})();

@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Trò chơi (tro-choi.html) — Figma 190:4591 · 1440 × 1076
+   Builds on css/tieng-viet.css (tokens, shell, .lt-select).
+   ========================================================================== */
+.tc-dash { padding-top: 32px; padding-bottom: 32px; }
+
+/* Title + topic select (195:1510) */
+.tc-head { display: flex; align-items: center; gap: 16px; min-height: 48px; }
+.tc-head h1 {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--on-brand);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+.tc-topic { flex: 1 1 0; display: block; min-width: 0; max-width: 300px; }
+.tc-topic select { text-overflow: ellipsis; }  /* .lt-select = Figma "Selection - Web": 48px, 1px #e5e5e5 rim, r50, 16px inset, 24px chevron */
+
+/* Games grid (195:1516): 3 × 376, 16px column gap, 20px row gap */
+.tc-games__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+.tc-games__grid > li { display: flex; min-width: 0; }
+
+/* Game card (195:1518): 20/4 padding, 4px bottom lip, tone gradient */
+.tc-game {
+  --tc-50: #e8f0fe; --tc-100: var(--blue-100); --tc-300: #78a5f8; --tc-200: #a5c3fa; --tc-900: var(--blue-900);
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 20px 4px 20px 20px;
+  overflow: hidden;
+  border-bottom: 4px solid var(--tc-200);
+  border-radius: 20px;
+  background: linear-gradient(115.17deg, var(--tc-50) 0%, var(--tc-100) 49%, var(--tc-300) 100%);
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+.tc-game--magenta  { --tc-50: #fcecf8; --tc-100: #fad8f2;            --tc-300: #ef8bd8; --tc-200: #f5b2e5; --tc-900: #501643; }
+.tc-game--orange   { --tc-50: var(--brand-50); --tc-100: var(--orange-100); --tc-300: #fbbd5d; --tc-200: #fcd290; --tc-900: var(--orange-900); }
+.tc-game--volcano  { --tc-50: #fdeee5; --tc-100: #fbddcc;            --tc-300: #f39966; --tc-200: #f7bb99; --tc-900: #521e00; }
+.tc-game--lavender { --tc-50: #f6effe; --tc-100: var(--lavender-100); --tc-300: #cba2fa; --tc-200: #ddc1fc; --tc-900: var(--lavender-900); }
+.tc-game--teal     { --tc-50: #e5f5f7; --tc-100: var(--teal-100);     --tc-300: #66c4cd; --tc-200: #99d7dd; --tc-900: var(--teal-900); }
+.tc-game--green    { --tc-50: #eaf8f1; --tc-100: #d6f0e2;            --tc-300: #84d3a9; --tc-200: #ade2c6; --tc-900: #124027; }
+.tc-game--amber    { --tc-50: #faf1e5; --tc-100: #f4e3cc;            --tc-300: #dfaa66; --tc-200: #eac699; --tc-900: #472800; }
+.tc-game--red      { --tc-50: #fbecea; --tc-100: var(--red-100);      --tc-300: #e98b80; --tc-200: #f1b2ab; --tc-900: var(--red-900); }
+
+.tc-game__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  min-height: 156px;
+}
+.tc-game__text { display: flex; flex-direction: column; gap: 4px; width: 100%; overflow-wrap: break-word; }
+.tc-game__name { margin: 0; color: var(--tc-900); font-size: 20px; font-weight: 700; line-height: 28px; }
+.tc-game__desc { color: var(--ink); font-size: 14px; font-weight: 500; line-height: 20px; }
+.tc-game__play {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+.tc-game__art { flex: none; width: 144px; height: 144px; transition: transform .3s var(--ease-out); }
+
+/* Hover / pressed / focus */
+.tc-game:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .18); }
+.tc-game:hover .tc-game__play { transform: scale(1.1); box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .2); }
+.tc-game:hover .tc-game__art { transform: scale(1.05) rotate(-2deg); }
+.tc-game:active { transform: translateY(1px); box-shadow: 0 2px 6px -4px rgba(0, 0, 0, .2); }
+.tc-game:active .tc-game__play { transform: scale(.94); }
+.tc-game:focus-visible { outline: 3px solid var(--tc-900); outline-offset: 3px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1279px) {
+  .tc-games__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tc-dash { padding-top: 16px; padding-bottom: 24px; }
+  .tc-head { flex-wrap: wrap; gap: 12px; }
+  .tc-head h1 { flex-basis: 100%; font-size: 28px; line-height: 36px; }
+  .tc-topic { flex-basis: 100%; max-width: none; }
+  .tc-games__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 400px) {
+  .tc-game { padding-left: 16px; }
+  .tc-game__body { min-height: 128px; }
+  .tc-game__art { width: 120px; height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-game:hover, .tc-game:hover .tc-game__art, .tc-game:hover .tc-game__play { transform: none; }
+}

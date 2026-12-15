@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trò chơi · Hành trình tiếng Việt · Empire Team</title>
+  <meta name="description" content="Trò chơi tiếng Việt: 12 trò chơi ôn khái niệm theo chuyên đề — Ga tàu đêm, Bắn Bong Bóng, Tiệm chữ, Nối Khái Niệm, Lật Thẻ Ghép Cặp…">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/tieng-viet.css">
+  <link rel="stylesheet" href="css/tro-choi.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tieng-viet.js" defer></script>
+</head>
+<body class="tv">
+  <div class="tv-sky" aria-hidden="true"></div>
+  <a class="tv-skip" href="#tv-main">Bỏ qua điều hướng</a>
+
+  <!-- ===== Top navigation (Liquid Glass) ===== -->
+  <header class="tv-top">
+    <div class="tv-topbar glass">
+      <a class="tv-logo" href="index.html" aria-label="Empire Team · Trang chủ">
+        <img src="assets/img/tv/logo.svg" width="202" height="35" alt="Empire Team">
+      </a>
+
+      <button class="tv-menu-btn" type="button" aria-expanded="false" aria-controls="tv-nav">
+        <span class="tv-menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only">Mở menu điều hướng</span>
+      </button>
+
+      <nav class="tv-nav" id="tv-nav" aria-label="Điều hướng chính">
+        <ul class="tv-nav__list">
+          <li><a class="tv-nav__item" href="index.html"><img src="assets/img/tv/nav-home.svg" width="24" height="24" alt=""><span>Trang chủ</span></a></li>
+          <li><a class="tv-nav__item" href="index.html#khoa-hoc"><img src="assets/img/tv/nav-courses.svg" width="24" height="24" alt=""><span>Khoá học</span></a></li>
+          <li><a class="tv-nav__item" href="#"><img src="assets/img/tv/nav-docs.svg" width="24" height="24" alt=""><span>Tài liệu</span></a></li>
+          <li><a class="tv-nav__item" href="#"><img src="assets/img/tv/nav-practice.svg" width="24" height="24" alt=""><span>Phòng luyện đề</span></a></li>
+          <li><a class="tv-nav__item" href="index.html#thi-thu"><img src="assets/img/tv/nav-arena.svg" width="24" height="24" alt=""><span>Đấu trường thi thử</span></a></li>
+          <li class="tv-dd">
+            <button class="tv-nav__item" type="button" aria-expanded="false" aria-controls="tv-dd-career" data-dd>
+              <img src="assets/img/tv/nav-career.svg" width="24" height="24" alt=""><span>Hướng nghiệp</span>
+              <img class="tv-nav__chev" src="assets/img/tv/nav-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="tv-dd__panel tv-dd__panel--cols glass" id="tv-dd-career">
+              <div class="tv-dd__group">
+                <p class="tv-dd__title" id="tv-dd-career-a">THÔNG TIN TUYỂN SINH</p>
+                <ul aria-labelledby="tv-dd-career-a">
+                  <li><a href="#">Tổng quan</a></li>
+                  <li><a href="#">Trắc nghiệm nghề nghiệp</a></li>
+                  <li><a href="#">Tra cứu điểm chuẩn</a></li>
+                  <li><a href="#">Tổ hợp môn</a></li>
+                  <li><a href="#">Kỳ thi</a></li>
+                  <li><a href="#">Đề án tuyển sinh</a></li>
+                  <li><a href="#">Tư vấn chọn ngành</a></li>
+                  <li><a href="#">Tin tuyển sinh</a></li>
+                  <li><a href="#">Review trường</a></li>
+                  <li><a href="#">Tin tức</a></li>
+                </ul>
+              </div>
+              <div class="tv-dd__group">
+                <p class="tv-dd__title" id="tv-dd-career-b">CÔNG CỤ CHUNG</p>
+                <ul aria-labelledby="tv-dd-career-b">
+                  <li><a href="#">Quy đổi điểm xét tuyển ĐH</a></li>
+                  <li><a href="#">Tra xếp hạng điểm thi THPT</a></li>
+                  <li><a href="#">Tính điểm xét học bạ</a></li>
+                  <li><a href="#">Tính điểm tốt nghiệp THPT</a></li>
+                  <li><a href="#">Demo đăng ký nguyện vọng</a></li>
+                  <li><a href="#">Tra cứu xếp hạng thi</a></li>
+                  <li><a href="#">Đếm ngược ngày thi</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="tv-dd">
+            <button class="tv-nav__item" type="button" aria-expanded="false" aria-controls="tv-dd-utils" data-dd>
+              <span class="tv-ico24" aria-hidden="true"><img class="tv-ico-utils" src="assets/img/tv/nav-utilities.svg" width="20.5" height="20.5" alt=""></span><span>Tiện ích</span>
+              <img class="tv-nav__chev" src="assets/img/tv/nav-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="tv-dd__panel tv-dd__panel--end glass" id="tv-dd-utils">
+              <ul>
+                <li><a href="https://english.ltdgnl.io.vn" target="_blank" rel="noopener">Quizlet <span class="sr-only">(mở trong thẻ mới)</span></a></li>
+                <li><a href="tieng-viet.html" aria-current="page">Tiếng Việt</a></li>
+                <li><a href="#">Phòng live</a></li>
+                <li><a href="#">Thư viện</a></li>
+                <li><a href="#">Cộng đồng</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="tv-body">
+    <!-- ===== Side menu (Liquid Glass) ===== -->
+    <aside class="tv-side">
+      <nav class="tv-sidebar glass glass--side" aria-label="Hành trình tiếng Việt">
+        <ul class="tv-side__list">
+          <li><a class="tv-side__item" href="tieng-viet.html"><span class="tv-ico24" aria-hidden="true"><img class="i-home" src="assets/img/tv/side-home.svg" alt=""><img class="i-home i-on" src="assets/img/tv/side-home-active.svg" alt=""></span><span class="tv-side__label">Trang chủ</span></a></li>
+          <li><a class="tv-side__item" href="chuyen-de.html"><span class="tv-ico24" aria-hidden="true"><img class="i-topics" src="assets/img/tv/side-topics.svg" alt=""><img class="i-topics i-on" src="assets/img/tv/side-topics-active.svg" alt=""></span><span class="tv-side__label">Chuyên đề</span></a></li>
+          <li><a class="tv-side__item" href="luyen-tap.html"><span class="tv-ico24" aria-hidden="true"><img class="i-practice" src="assets/img/tv/side-practice.svg" alt=""><img class="i-practice i-on" src="assets/img/tv/side-practice-active.svg" alt=""></span><span class="tv-side__label">Luyện tập</span></a></li>
+          <li><a class="tv-side__item is-active" href="tro-choi.html" aria-current="page"><span class="tv-ico24" aria-hidden="true"><img class="i-games" src="assets/img/tv/side-games.svg" alt=""><img class="i-games i-on" src="assets/img/tv/side-games-active.svg" alt=""></span><span class="tv-side__label">Trò chơi</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-arena" src="assets/img/tv/side-arena.svg" alt=""><img class="i-arena i-on" src="assets/img/tv/side-arena-active.svg" alt=""></span><span class="tv-side__label">Đấu trường</span><span class="tv-badge-hot">HOT</span></a></li>
+          <li><a class="tv-side__item" href="xep-hang.html"><span class="tv-ico24" aria-hidden="true"><img class="i-ranking" src="assets/img/tv/side-ranking.svg" alt=""><img class="i-ranking i-on" src="assets/img/tv/side-ranking-active.svg" alt=""></span><span class="tv-side__label">Xếp hạng</span></a></li>
+        </ul>
+
+        <div class="tv-profile">
+          <div class="tv-profile__user">
+            <span class="tv-avatar" aria-hidden="true"><img src="assets/img/tv/avatar.svg" width="40" height="40" alt=""><span>A</span></span>
+            <div class="tv-profile__info">
+              <p class="tv-profile__name">Trần Minh Cường</p>
+              <p class="tv-profile__meta">Cấp 2 · 55 / 100 XP</p>
+            </div>
+          </div>
+          <div class="tv-bar" role="progressbar" aria-label="Tiến độ lên cấp 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-valuetext="55 / 100 XP"><span style="width:55%"></span></div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ===== Dashboard ===== -->
+    <main class="tv-dash tc-dash" id="tv-main" tabindex="-1">
+      <header class="tc-head">
+        <h1>Trò chơi</h1>
+        <label class="tc-topic">
+          <span class="sr-only">Chọn chuyên đề cho trò chơi</span>
+          <span class="lt-select"><select name="chuyenDe"><option value="01" selected>Từ và câu</option><option value="02">Tiếng Việt mở rộng</option><option value="03">Văn học dân gian và sân khấu dân gian</option><option value="04">Văn học trung đại Việt Nam</option><option value="05">Văn học Việt Nam hiện đại</option></select><img src="assets/img/tv/lt-select-chevron.svg" width="24" height="24" alt=""></span>
+        </label>
+      </header>
+
+      <section class="tc-games" aria-labelledby="tc-games-title">
+        <h2 class="sr-only" id="tc-games-title">12 trò chơi</h2>
+        <ul class="tc-games__grid">
+          <li>
+            <a class="tc-game tc-game--blue" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Ga tàu đêm</h3>
+                  <p class="tc-game__desc">Đưa khách cầm từ lên đúng toa tàu.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-blue.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-ga-tau-dem.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--magenta" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Bắn Bong Bóng</h3>
+                  <p class="tc-game__desc">Đọc định nghĩa, chạm bong bóng ghi đúng tên.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-magenta.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-ban-bong-bong.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--orange" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Tiệm chữ</h3>
+                  <p class="tc-game__desc">Nghe khách tả, treo đúng biển tên.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-orange.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-tiem-chu.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--volcano" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Thiên Thạch</h3>
+                  <p class="tc-game__desc">Chọn đúng tên trước khi thiên thạch chạm đất.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-volcano.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-thien-thach.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--lavender" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Ban nhạc</h3>
+                  <p class="tc-game__desc">Từ chạy tới vạch hồng: đúng nhóm thì GÕ, sai nhóm thì để trôi.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-lavender.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-ban-nhac.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--teal" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Mưa Khái Niệm</h3>
+                  <p class="tc-game__desc">Đọc định nghĩa trên giọt mưa, gõ tên có dấu.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-teal.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-mua-khai-niem.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--green" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Vườn hoa</h3>
+                  <p class="tc-game__desc">Ghép 2 chậu cùng nhóm thì hoa nở.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-green.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-vuon-hoa.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--amber" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Nối Khái Niệm</h3>
+                  <p class="tc-game__desc">Nối tên với định nghĩa. Nối sai bị trừ 2 giây.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-amber.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-noi-khai-niem.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--lavender" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Lò giả kim</h3>
+                  <p class="tc-game__desc">Chọn đúng các lọ chữ rồi kéo cần. Sai là nổ!</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-lavender.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-lo-gia-kim.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--teal" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Lật Thẻ Ghép Cặp</h3>
+                  <p class="tc-game__desc">Lật 2 thẻ, tìm cặp tên và định nghĩa.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-teal.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-lat-the-ghep-cap.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--red" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Phiên tranh cãi</h3>
+                  <p class="tc-game__desc">Hai người cãi nhau, bạn phân xử ai đúng.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-red.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-phien-tranh-cai.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+          <li>
+            <a class="tc-game tc-game--blue" href="#">
+              <div class="tc-game__body">
+                <div class="tc-game__text">
+                  <h3 class="tc-game__name">Đoán Từ</h3>
+                  <p class="tc-game__desc">Chọn hết từ cùng khái niệm.</p>
+                </div>
+                <img class="tc-game__play" src="assets/img/tv/tc-play-blue.svg" width="40" height="40" alt="">
+              </div>
+              <img class="tc-game__art" src="assets/img/tv/tc-doan-tu.svg" width="144" height="144" alt="">
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

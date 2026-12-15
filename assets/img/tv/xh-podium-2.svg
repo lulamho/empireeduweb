@@ -1,0 +1,11 @@
+<svg width="231.333" height="96" viewBox="0 0 231.333 96" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 15L23.1333 0H208.2L231.333 15H0Z" fill="#EEF3FF"/>
+<path d="M0 15H231.333V96H0V15Z" fill="url(#xh_podium_2)"/>
+<path opacity="0.13" d="M212.406 15H231.333V96H212.406V15Z" fill="#602907"/>
+<defs>
+<linearGradient id="xh_podium_2" x1="0" y1="15" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9BAECF"/>
+<stop offset="1" stop-color="#EEF3FF"/>
+</linearGradient>
+</defs>
+</svg>

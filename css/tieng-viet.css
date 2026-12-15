@@ -1196,7 +1196,6 @@ a.cd-pager__item:not(.is-active):not(.is-disabled):hover { background: var(--bra
 .lt-topic__count { padding: 4px 12px; border-radius: 12px; background: var(--orange-100); color: var(--on-brand); font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap; }
 
 .lt-switch { position: relative; flex: none; }
-.lt-switch__btn { color: var(--on-brand); }
 .lt-switch__btn img { transition: transform .25s var(--ease-out); }
 .lt-switch__btn[aria-expanded="true"] img { transform: rotate(180deg); }
 .lt-switch__menu {
@@ -1247,7 +1246,7 @@ a.cd-pager__item:not(.is-active):not(.is-disabled):hover { background: var(--bra
   background: #fff;
   box-shadow: 0 3px 0 rgba(0, 0, 0, .1);
 }
-.lt-modes { flex: 0 1 736px; display: flex; flex-direction: column; gap: 16px; }
+.lt-modes { flex: 1 1 736px; display: flex; flex-direction: column; gap: 16px; }
 .lt-modes__head { float: left; width: 100%; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .lt-modes__head + * { clear: both; }
 .lt-modes__title { color: var(--ink); font-size: 24px; font-weight: 600; line-height: 32px; }
