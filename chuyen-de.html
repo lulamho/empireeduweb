@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chuyên đề Tiếng Việt · Empire Team</title>
+  <meta name="description" content="38 chuyên đề tiếng Việt cho V-ACT: từ và câu, tiếng Việt mở rộng, văn học dân gian, trung đại và hiện đại.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/tieng-viet.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tieng-viet.js" defer></script>
+</head>
+<body class="tv">
+  <div class="tv-sky" aria-hidden="true"></div>
+  <a class="tv-skip" href="#tv-main">Bỏ qua điều hướng</a>
+
+  <!-- ===== Top navigation (Liquid Glass) ===== -->
+  <header class="tv-top">
+    <div class="tv-topbar glass">
+      <a class="tv-logo" href="index.html" aria-label="Empire Team · Trang chủ">
+        <img src="assets/img/tv/logo.svg" width="202" height="35" alt="Empire Team">
+      </a>
+
+      <button class="tv-menu-btn" type="button" aria-expanded="false" aria-controls="tv-nav">
+        <span class="tv-menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only">Mở menu điều hướng</span>
+      </button>
+
+      <nav class="tv-nav" id="tv-nav" aria-label="Điều hướng chính">
+        <ul class="tv-nav__list">
+          <li><a class="tv-nav__item" href="index.html"><img src="assets/img/tv/nav-home.svg" width="24" height="24" alt=""><span>Trang chủ</span></a></li>
+          <li><a class="tv-nav__item" href="index.html#khoa-hoc"><img src="assets/img/tv/nav-courses.svg" width="24" height="24" alt=""><span>Khoá học</span></a></li>
+          <li><a class="tv-nav__item" href="#"><img src="assets/img/tv/nav-docs.svg" width="24" height="24" alt=""><span>Tài liệu</span></a></li>
+          <li><a class="tv-nav__item" href="#"><img src="assets/img/tv/nav-practice.svg" width="24" height="24" alt=""><span>Phòng luyện đề</span></a></li>
+          <li><a class="tv-nav__item" href="index.html#thi-thu"><img src="assets/img/tv/nav-arena.svg" width="24" height="24" alt=""><span>Đấu trường thi thử</span></a></li>
+          <li class="tv-dd">
+            <button class="tv-nav__item" type="button" aria-expanded="false" aria-controls="tv-dd-career" data-dd>
+              <img src="assets/img/tv/nav-career.svg" width="24" height="24" alt=""><span>Hướng nghiệp</span>
+              <img class="tv-nav__chev" src="assets/img/tv/nav-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="tv-dd__panel tv-dd__panel--cols glass" id="tv-dd-career">
+              <div class="tv-dd__group">
+                <p class="tv-dd__title" id="tv-dd-career-a">THÔNG TIN TUYỂN SINH</p>
+                <ul aria-labelledby="tv-dd-career-a">
+                  <li><a href="#">Tổng quan</a></li>
+                  <li><a href="#">Trắc nghiệm nghề nghiệp</a></li>
+                  <li><a href="#">Tra cứu điểm chuẩn</a></li>
+                  <li><a href="#">Tổ hợp môn</a></li>
+                  <li><a href="#">Kỳ thi</a></li>
+                  <li><a href="#">Đề án tuyển sinh</a></li>
+                  <li><a href="#">Tư vấn chọn ngành</a></li>
+                  <li><a href="#">Tin tuyển sinh</a></li>
+                  <li><a href="#">Review trường</a></li>
+                  <li><a href="#">Tin tức</a></li>
+                </ul>
+              </div>
+              <div class="tv-dd__group">
+                <p class="tv-dd__title" id="tv-dd-career-b">CÔNG CỤ CHUNG</p>
+                <ul aria-labelledby="tv-dd-career-b">
+                  <li><a href="#">Quy đổi điểm xét tuyển ĐH</a></li>
+                  <li><a href="#">Tra xếp hạng điểm thi THPT</a></li>
+                  <li><a href="#">Tính điểm xét học bạ</a></li>
+                  <li><a href="#">Tính điểm tốt nghiệp THPT</a></li>
+                  <li><a href="#">Demo đăng ký nguyện vọng</a></li>
+                  <li><a href="#">Tra cứu xếp hạng thi</a></li>
+                  <li><a href="#">Đếm ngược ngày thi</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="tv-dd">
+            <button class="tv-nav__item" type="button" aria-expanded="false" aria-controls="tv-dd-utils" data-dd>
+              <span class="tv-ico24" aria-hidden="true"><img class="tv-ico-utils" src="assets/img/tv/nav-utilities.svg" width="20.5" height="20.5" alt=""></span><span>Tiện ích</span>
+              <img class="tv-nav__chev" src="assets/img/tv/nav-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="tv-dd__panel tv-dd__panel--end glass" id="tv-dd-utils">
+              <ul>
+                <li><a href="https://english.ltdgnl.io.vn" target="_blank" rel="noopener">Quizlet <span class="sr-only">(mở trong thẻ mới)</span></a></li>
+                <li><a href="tieng-viet.html" aria-current="page">Tiếng Việt</a></li>
+                <li><a href="#">Phòng live</a></li>
+                <li><a href="#">Thư viện</a></li>
+                <li><a href="#">Cộng đồng</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="tv-body">
+    <!-- ===== Side menu (Liquid Glass) ===== -->
+    <aside class="tv-side">
+      <nav class="tv-sidebar glass glass--side" aria-label="Hành trình tiếng Việt">
+        <ul class="tv-side__list">
+          <li><a class="tv-side__item" href="tieng-viet.html"><span class="tv-ico24" aria-hidden="true"><img class="i-home" src="assets/img/tv/side-home.svg" alt=""><img class="i-home i-on" src="assets/img/tv/side-home-active.svg" alt=""></span><span class="tv-side__label">Trang chủ</span></a></li>
+          <li><a class="tv-side__item is-active" href="chuyen-de.html" aria-current="page"><span class="tv-ico24" aria-hidden="true"><img class="i-topics" src="assets/img/tv/side-topics.svg" alt=""><img class="i-topics i-on" src="assets/img/tv/side-topics-active.svg" alt=""></span><span class="tv-side__label">Chuyên đề</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-practice" src="assets/img/tv/side-practice.svg" alt=""><img class="i-practice i-on" src="assets/img/tv/side-practice-active.svg" alt=""></span><span class="tv-side__label">Luyện tập</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-games" src="assets/img/tv/side-games.svg" alt=""><img class="i-games i-on" src="assets/img/tv/side-games-active.svg" alt=""></span><span class="tv-side__label">Trò chơi</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-arena" src="assets/img/tv/side-arena.svg" alt=""><img class="i-arena i-on" src="assets/img/tv/side-arena-active.svg" alt=""></span><span class="tv-side__label">Đấu trường</span><span class="tv-badge-hot">HOT</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-ranking" src="assets/img/tv/side-ranking.svg" alt=""><img class="i-ranking i-on" src="assets/img/tv/side-ranking-active.svg" alt=""></span><span class="tv-side__label">Xếp hạng</span></a></li>
+        </ul>
+
+        <div class="tv-profile">
+          <div class="tv-profile__user">
+            <span class="tv-avatar" aria-hidden="true"><img src="assets/img/tv/avatar.svg" width="40" height="40" alt=""><span>A</span></span>
+            <div class="tv-profile__info">
+              <p class="tv-profile__name">Trần Minh Cường</p>
+              <p class="tv-profile__meta">Cấp 2 · 55 / 100 XP</p>
+            </div>
+          </div>
+          <div class="tv-bar" role="progressbar" aria-label="Tiến độ lên cấp 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-valuetext="55 / 100 XP"><span style="width:55%"></span></div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ===== Dashboard ===== -->
+    <main class="tv-dash cd-dash" id="tv-main" tabindex="-1">
+      <header class="tv-head glass">
+        <div class="tv-head__title">
+          <h1>Chuyên đề Tiếng Việt</h1>
+          <p>38 chuyên đề đang mở  ·  647 thẻ lý thuyết</p>
+        </div>
+        <div class="tv-head__actions">
+          <form class="tv-search" role="search" action="#">
+            <label class="sr-only" for="tv-q">Tra khái niệm</label>
+            <img src="assets/img/tv/search.svg" width="24" height="24" alt="">
+            <input id="tv-q" type="search" name="q" placeholder="Tra khái niệm" autocomplete="off">
+          </form>
+          <a class="btn btn--ghost btn--pill" href="#"><img src="assets/img/tv/star-brand.svg" width="24" height="24" alt=""><span>Sổ thẻ của tôi</span></a>
+        </div>
+      </header>
+
+      <section class="cd-stats" aria-label="Tiến độ học tập">
+        <ul>
+          <li class="cd-stat"><img src="assets/img/tv/cd-stat-total.svg" width="52" height="52" alt=""><p><b>647</b><span>Tổng số thẻ</span></p></li>
+          <li class="cd-stat"><img src="assets/img/tv/cd-stat-learning.svg" width="52" height="52" alt=""><p><b>2</b><span>Đang học</span></p></li>
+          <li class="cd-stat"><img src="assets/img/tv/cd-stat-review.svg" width="52" height="52" alt=""><p><b>10</b><span>Cần ôn</span></p></li>
+          <li class="cd-stat"><img src="assets/img/tv/cd-stat-mastered.svg" width="52" height="52" alt=""><p><b>8</b><span>Đã thuộc</span></p></li>
+          <li class="cd-stat"><img src="assets/img/tv/cd-stat-medal.svg" width="52" height="52" alt=""><p><b>1%</b><span>Tỉ lệ thuộc</span></p></li>
+        </ul>
+      </section>
+
+      <section class="cd-list" aria-labelledby="cd-list-title">
+        <div class="cd-list__head">
+          <h2 id="cd-list-title">Danh sách chuyên đề</h2>
+          <p>1–5 trong 38 chuyên đề</p>
+        </div>
+        <article class="cd-topic is-open" id="cd-01" aria-labelledby="cd-01-title">
+          <div class="cd-topic__head">
+            <span class="cd-topic__art"><img src="assets/img/tv/cd-topic-letter.svg" width="76" height="76" alt=""></span>
+            <div class="cd-topic__info">
+              <p class="cd-topic__tags"><span class="cd-badge cd-badge--orange">V-ACT</span><span>Ngữ văn  ·  Chuyên đề 01</span></p>
+              <h3 class="cd-topic__title" id="cd-01-title">Từ và câu</h3>
+              <p class="cd-topic__sub">8 mục  ·  67 thẻ</p>
+            </div>
+            <div class="cd-topic__progress">
+              <p><span>Đã thuộc</span><b>8/67</b></p>
+              <span class="tv-bar" role="progressbar" aria-label="Đã thuộc — Từ và câu" aria-valuemin="0" aria-valuemax="67" aria-valuenow="8"><span style="width:11.94%"></span></span>
+            </div>
+            <a class="btn btn--filled cd-topic__cta" href="#">Học tiếp</a>
+            <button class="cd-topic__toggle" type="button" aria-expanded="true" aria-controls="cd-01-items" aria-label="Thu gọn danh sách mục — Từ và câu" data-cd-toggle>
+              <img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt="">
+            </button>
+          </div>
+          <div class="cd-topic__body" id="cd-01-items">
+            <h4 class="sr-only">8 mục trong chuyên đề</h4>
+            <ul class="cd-items" style="--rows:4">
+              <li><a class="cd-item" href="#"><span class="cd-item__num">01</span><span class="cd-item__name">Cấu tạo từ</span><span class="cd-item__count">6 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">02</span><span class="cd-item__name">Từ loại qua ngữ cảnh</span><span class="cd-item__count">13 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">03</span><span class="cd-item__name">Nghĩa và phạm vi sử dụng của từ</span><span class="cd-item__count">10 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">04</span><span class="cd-item__name">Cụm từ và thành phần câu</span><span class="cd-item__count">10 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">05</span><span class="cd-item__name">Kiểu câu và cách biến đổi câu</span><span class="cd-item__count">8 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">06</span><span class="cd-item__name">Giao tiếp và thành phần biệt lập</span><span class="cd-item__count">10 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">07</span><span class="cd-item__name">Lỗi về từ, trật tự và thành phần câu</span><span class="cd-item__count">5 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">08</span><span class="cd-item__name">Lỗi mạch lạc, liên kết, logic và mơ hồ</span><span class="cd-item__count">5 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cd-topic" id="cd-02" aria-labelledby="cd-02-title">
+          <div class="cd-topic__head">
+            <span class="cd-topic__art"><img src="assets/img/tv/cd-topic-dict.svg" width="76" height="76" alt=""></span>
+            <div class="cd-topic__info">
+              <p class="cd-topic__tags"><span class="cd-badge cd-badge--teal">V-ACT</span><span>Ngữ văn  ·  Chuyên đề 02</span></p>
+              <h3 class="cd-topic__title" id="cd-02-title">Tiếng Việt mở rộng</h3>
+              <p class="cd-topic__sub">6 mục  ·  51 thẻ</p>
+            </div>
+            <div class="cd-topic__progress">
+              <p><span>Đã thuộc</span><b>0/51</b></p>
+              <span class="tv-bar" role="progressbar" aria-label="Đã thuộc — Tiếng Việt mở rộng" aria-valuemin="0" aria-valuemax="51" aria-valuenow="0"><span style="width:0.0%"></span></span>
+            </div>
+            <a class="btn btn--ghost btn--sm-radius cd-topic__cta" href="#">Bắt đầu</a>
+            <button class="cd-topic__toggle" type="button" aria-expanded="false" aria-controls="cd-02-items" aria-label="Mở danh sách mục — Tiếng Việt mở rộng" data-cd-toggle>
+              <img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt="">
+            </button>
+          </div>
+          <div class="cd-topic__body" id="cd-02-items" hidden>
+            <h4 class="sr-only">6 mục trong chuyên đề</h4>
+            <ul class="cd-items" style="--rows:3">
+              <li><a class="cd-item" href="#"><span class="cd-item__num">01</span><span class="cd-item__name">Câu chủ đề và mô hình đoạn văn</span><span class="cd-item__count">6 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">02</span><span class="cd-item__name">Mạch lạc và liên kết văn bản</span><span class="cd-item__count">11 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">03</span><span class="cd-item__name">Ngôn ngữ giao tiếp và phá vỡ quy tắc</span><span class="cd-item__count">6 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">04</span><span class="cd-item__name">Tu từ từ vựng và ngữ âm</span><span class="cd-item__count">10 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">05</span><span class="cd-item__name">Tu từ cú pháp</span><span class="cd-item__count">8 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">06</span><span class="cd-item__name">Đề tài, chủ đề và giá trị tác phẩm</span><span class="cd-item__count">10 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cd-topic" id="cd-03" aria-labelledby="cd-03-title">
+          <div class="cd-topic__head">
+            <span class="cd-topic__art"><img src="assets/img/tv/cd-topic-mask.svg" width="76" height="76" alt=""></span>
+            <div class="cd-topic__info">
+              <p class="cd-topic__tags"><span class="cd-badge cd-badge--red">V-ACT</span><span>Ngữ văn  ·  Chuyên đề 03</span></p>
+              <h3 class="cd-topic__title" id="cd-03-title">Văn học dân gian và sân khấu dân gian</h3>
+              <p class="cd-topic__sub">4 mục  ·  27 thẻ</p>
+            </div>
+            <div class="cd-topic__progress">
+              <p><span>Đã thuộc</span><b>0/27</b></p>
+              <span class="tv-bar" role="progressbar" aria-label="Đã thuộc — Văn học dân gian và sân khấu dân gian" aria-valuemin="0" aria-valuemax="27" aria-valuenow="0"><span style="width:0.0%"></span></span>
+            </div>
+            <a class="btn btn--ghost btn--sm-radius cd-topic__cta" href="#">Bắt đầu</a>
+            <button class="cd-topic__toggle" type="button" aria-expanded="false" aria-controls="cd-03-items" aria-label="Mở danh sách mục — Văn học dân gian và sân khấu dân gian" data-cd-toggle>
+              <img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt="">
+            </button>
+          </div>
+          <div class="cd-topic__body" id="cd-03-items" hidden>
+            <h4 class="sr-only">4 mục trong chuyên đề</h4>
+            <ul class="cd-items" style="--rows:2">
+              <li><a class="cd-item" href="#"><span class="cd-item__num">01</span><span class="cd-item__name">Văn học dân gian và hệ thống 12 thể loại</span><span class="cd-item__count">8 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">02</span><span class="cd-item__name">Phân biệt các thể loại truyện kể</span><span class="cd-item__count">8 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">03</span><span class="cd-item__name">Ca dao, tục ngữ và thành ngữ</span><span class="cd-item__count">5 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">04</span><span class="cd-item__name">Sân khấu dân gian và truyền thống</span><span class="cd-item__count">6 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cd-topic" id="cd-04" aria-labelledby="cd-04-title">
+          <div class="cd-topic__head">
+            <span class="cd-topic__art"><img src="assets/img/tv/cd-topic-brush.svg" width="76" height="76" alt=""></span>
+            <div class="cd-topic__info">
+              <p class="cd-topic__tags"><span class="cd-badge cd-badge--lavender">V-ACT</span><span>Ngữ văn  ·  Chuyên đề 04</span></p>
+              <h3 class="cd-topic__title" id="cd-04-title">Văn học trung đại Việt Nam</h3>
+              <p class="cd-topic__sub">6 mục  ·  39 thẻ</p>
+            </div>
+            <div class="cd-topic__progress">
+              <p><span>Đã thuộc</span><b>0/39</b></p>
+              <span class="tv-bar" role="progressbar" aria-label="Đã thuộc — Văn học trung đại Việt Nam" aria-valuemin="0" aria-valuemax="39" aria-valuenow="0"><span style="width:0.0%"></span></span>
+            </div>
+            <a class="btn btn--ghost btn--sm-radius cd-topic__cta" href="#">Bắt đầu</a>
+            <button class="cd-topic__toggle" type="button" aria-expanded="false" aria-controls="cd-04-items" aria-label="Mở danh sách mục — Văn học trung đại Việt Nam" data-cd-toggle>
+              <img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt="">
+            </button>
+          </div>
+          <div class="cd-topic__body" id="cd-04-items" hidden>
+            <h4 class="sr-only">6 mục trong chuyên đề</h4>
+            <ul class="cd-items" style="--rows:3">
+              <li><a class="cd-item" href="#"><span class="cd-item__num">01</span><span class="cd-item__name">Bốn giai đoạn từ thế kỉ X đến XIX</span><span class="cd-item__count">5 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">02</span><span class="cd-item__name">Cảm hứng và bút pháp trung đại</span><span class="cd-item__count">5 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">03</span><span class="cd-item__name">Thơ Đường luật qua luật, niêm, vần, đối</span><span class="cd-item__count">8 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">04</span><span class="cd-item__name">Thể loại trung đại và dấu hiệu nhận diện</span><span class="cd-item__count">11 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">05</span><span class="cd-item__name">Nguyễn Trãi</span><span class="cd-item__count">5 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">06</span><span class="cd-item__name">Nguyễn Du</span><span class="cd-item__count">5 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="cd-topic" id="cd-05" aria-labelledby="cd-05-title">
+          <div class="cd-topic__head">
+            <span class="cd-topic__art"><img src="assets/img/tv/cd-topic-typewriter.svg" width="76" height="76" alt=""></span>
+            <div class="cd-topic__info">
+              <p class="cd-topic__tags"><span class="cd-badge cd-badge--blue">V-ACT</span><span>Ngữ văn  ·  Chuyên đề 05</span></p>
+              <h3 class="cd-topic__title" id="cd-05-title">Văn học Việt Nam hiện đại</h3>
+              <p class="cd-topic__sub">10 mục  ·  80 thẻ</p>
+            </div>
+            <div class="cd-topic__progress">
+              <p><span>Đã thuộc</span><b>0/80</b></p>
+              <span class="tv-bar" role="progressbar" aria-label="Đã thuộc — Văn học Việt Nam hiện đại" aria-valuemin="0" aria-valuemax="80" aria-valuenow="0"><span style="width:0.0%"></span></span>
+            </div>
+            <a class="btn btn--ghost btn--sm-radius cd-topic__cta" href="#">Bắt đầu</a>
+            <button class="cd-topic__toggle" type="button" aria-expanded="false" aria-controls="cd-05-items" aria-label="Mở danh sách mục — Văn học Việt Nam hiện đại" data-cd-toggle>
+              <img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt="">
+            </button>
+          </div>
+          <div class="cd-topic__body" id="cd-05-items" hidden>
+            <h4 class="sr-only">10 mục trong chuyên đề</h4>
+            <ul class="cd-items" style="--rows:5">
+              <li><a class="cd-item" href="#"><span class="cd-item__num">01</span><span class="cd-item__name">Bốn giai đoạn văn học hiện đại</span><span class="cd-item__count">4 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">02</span><span class="cd-item__name">Hồ Chí Minh và mục đích sáng tác</span><span class="cd-item__count">4 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">03</span><span class="cd-item__name">Truyện hiện đại</span><span class="cd-item__count">8 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">04</span><span class="cd-item__name">Thơ hiện đại</span><span class="cd-item__count">7 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">05</span><span class="cd-item__name">Kí và các tiểu loại</span><span class="cd-item__count">9 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">06</span><span class="cd-item__name">Kịch hiện đại</span><span class="cd-item__count">10 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">07</span><span class="cd-item__name">Văn bản nghị luận</span><span class="cd-item__count">14 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">08</span><span class="cd-item__name">Văn bản thông tin</span><span class="cd-item__count">7 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">09</span><span class="cd-item__name">Phong cách ngôn ngữ và phương thức biểu đạt</span><span class="cd-item__count">13 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+              <li><a class="cd-item" href="#"><span class="cd-item__num">10</span><span class="cd-item__name">Chọn đáp án trong chùm đọc hiểu</span><span class="cd-item__count">4 thẻ</span><img src="assets/img/tv/cd-item-chevron.svg" width="24" height="24" alt=""></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <nav class="cd-pager" aria-label="Phân trang chuyên đề">
+          <a class="cd-pager__item cd-pager__item--icon is-disabled" aria-disabled="true" aria-label="Trang trước"><img src="assets/img/tv/cd-page-prev.svg" width="20" height="20" alt=""></a>
+          <a class="cd-pager__item is-active" href="chuyen-de.html" aria-current="page">1</a>
+          <a class="cd-pager__item" href="#">2</a>
+          <a class="cd-pager__item" href="#">3</a>
+          <span class="cd-pager__item cd-pager__item--icon" aria-hidden="true"><img src="assets/img/tv/cd-page-more.svg" width="20" height="20" alt=""></span>
+          <a class="cd-pager__item" href="#">10</a>
+          <a class="cd-pager__item cd-pager__item--icon" href="#" aria-label="Trang sau"><img src="assets/img/tv/cd-page-next.svg" width="20" height="20" alt=""></a>
+        </nav>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

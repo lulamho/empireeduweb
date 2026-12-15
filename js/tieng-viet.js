@@ -77,3 +77,30 @@
   var search = document.querySelector('.tv-search');
   if (search) search.addEventListener('submit', function (e) { e.preventDefault(); });
 })();
+
+/* Chuyên đề: open / close the list of items in each topic */
+(function () {
+  var toggles = document.querySelectorAll('[data-cd-toggle]');
+  if (!toggles.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(toggles, function (btn) {
+    var body = document.getElementById(btn.getAttribute('aria-controls'));
+    var card = btn.closest('.cd-topic');
+    var title = card.querySelector('.cd-topic__title').textContent;
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', (open ? 'Thu gọn' : 'Mở') + ' danh sách mục — ' + title);
+      card.classList.toggle('is-open', open);
+      body.hidden = !open;
+      if (open && !reduce) {
+        body.classList.remove('is-entering');
+        void body.offsetWidth;
+        body.classList.add('is-entering');
+      }
+    });
+  });
+  // Opening chuyen-de.html#cd-03 expands that topic
+  var target = location.hash && document.querySelector(location.hash + '.cd-topic');
+  if (target && !target.classList.contains('is-open')) target.querySelector('[data-cd-toggle]').click();
+})();
