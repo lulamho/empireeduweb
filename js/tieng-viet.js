@@ -104,3 +104,78 @@
   var target = location.hash && document.querySelector(location.hash + '.cd-topic');
   if (target && !target.classList.contains('is-open')) target.querySelector('[data-cd-toggle]').click();
 })();
+
+/* Luyện tập: topic switcher, chosen-mode badge, presets from ?cd= / ?mode= */
+(function () {
+  var form = document.querySelector('[data-lt-form]');
+  if (!form) return;
+  var badge = document.querySelector('[data-lt-mode]');
+  var radios = form.querySelectorAll('input[name="mode"]');
+  var nameEl = document.querySelector('[data-lt-name]');
+  var countEl = document.querySelector('[data-lt-count]');
+  var artEl = document.querySelector('[data-lt-art]');
+  var sw = document.querySelector('[data-lt-switch]');
+  var btn = sw.querySelector('button');
+  var menu = sw.querySelector('[role="listbox"]');
+  var opts = Array.prototype.slice.call(menu.querySelectorAll('[role="option"]'));
+  var focusIdx = 0;
+
+  function modeLabel(input) { return input.closest('.lt-mode').querySelector('.lt-mode__name').textContent; }
+  function syncMode() {
+    var on = form.querySelector('input[name="mode"]:checked');
+    if (on) badge.textContent = modeLabel(on);
+  }
+  Array.prototype.forEach.call(radios, function (r) { r.addEventListener('change', syncMode); });
+
+  function choose(opt) {
+    opts.forEach(function (o) { o.setAttribute('aria-selected', String(o === opt)); });
+    nameEl.textContent = opt.dataset.name;
+    countEl.textContent = opt.dataset.count + ' thẻ';
+    artEl.src = opt.dataset.art;
+    menu.setAttribute('aria-activedescendant', opt.id);
+  }
+  function setFocus(i) {
+    focusIdx = (i + opts.length) % opts.length;
+    opts.forEach(function (o, k) { o.classList.toggle('is-focus', k === focusIdx); });
+    menu.setAttribute('aria-activedescendant', opts[focusIdx].id);
+    opts[focusIdx].scrollIntoView({ block: 'nearest' });
+  }
+  function open() {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    var sel = opts.findIndex(function (o) { return o.getAttribute('aria-selected') === 'true'; });
+    setFocus(sel < 0 ? 0 : sel);
+    menu.focus();
+  }
+  function close(refocus) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (refocus) btn.focus();
+  }
+  btn.addEventListener('click', function () { if (menu.hidden) open(); else close(true); });
+  opts.forEach(function (o, k) {
+    o.addEventListener('click', function () { choose(o); close(true); });
+    o.addEventListener('mousemove', function () { if (k !== focusIdx) setFocus(k); });
+  });
+  menu.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setFocus(focusIdx + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setFocus(focusIdx - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); setFocus(0); }
+    else if (e.key === 'End') { e.preventDefault(); setFocus(opts.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(opts[focusIdx]); close(true); }
+    else if (e.key === 'Escape' || e.key === 'Tab') { close(e.key === 'Escape'); }
+  });
+  document.addEventListener('click', function (e) { if (!sw.contains(e.target)) close(false); });
+
+  // Presets: luyen-tap.html?cd=03&mode=trac-nghiem
+  var params = new URLSearchParams(location.search);
+  var cd = params.get('cd');
+  if (cd) { var o = menu.querySelector('[data-cd="' + cd.replace(/[^0-9]/g, '') + '"]'); if (o) choose(o); }
+  var mode = params.get('mode');
+  if (mode) { var r = form.querySelector('input[name="mode"][value="' + mode.replace(/[^a-z-]/g, '') + '"]'); if (r) r.checked = true; }
+  syncMode();
+
+  // No practice session page yet: keep the choices on screen
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+})();

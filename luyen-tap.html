@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luyện tập · Hành trình tiếng Việt · Empire Team</title>
+  <meta name="description" content="Luyện tập tiếng Việt: chọn chuyên đề và cách học — thẻ lật, trắc nghiệm, gõ khái niệm, bài tập, thử thách.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/tieng-viet.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/tieng-viet.js" defer></script>
+</head>
+<body class="tv">
+  <div class="tv-sky" aria-hidden="true"></div>
+  <a class="tv-skip" href="#tv-main">Bỏ qua điều hướng</a>
+
+  <!-- ===== Top navigation (Liquid Glass) ===== -->
+  <header class="tv-top">
+    <div class="tv-topbar glass">
+      <a class="tv-logo" href="index.html" aria-label="Empire Team · Trang chủ">
+        <img src="assets/img/tv/logo.svg" width="202" height="35" alt="Empire Team">
+      </a>
+
+      <button class="tv-menu-btn" type="button" aria-expanded="false" aria-controls="tv-nav">
+        <span class="tv-menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only">Mở menu điều hướng</span>
+      </button>
+
+      <nav class="tv-nav" id="tv-nav" aria-label="Điều hướng chính">
+        <ul class="tv-nav__list">
+          <li><a class="tv-nav__item" href="index.html"><img src="assets/img/tv/nav-home.svg" width="24" height="24" alt=""><span>Trang chủ</span></a></li>
+          <li><a class="tv-nav__item" href="index.html#khoa-hoc"><img src="assets/img/tv/nav-courses.svg" width="24" height="24" alt=""><span>Khoá học</span></a></li>
+          <li><a class="tv-nav__item" href="#"><img src="assets/img/tv/nav-docs.svg" width="24" height="24" alt=""><span>Tài liệu</span></a></li>
+          <li><a class="tv-nav__item" href="#"><img src="assets/img/tv/nav-practice.svg" width="24" height="24" alt=""><span>Phòng luyện đề</span></a></li>
+          <li><a class="tv-nav__item" href="index.html#thi-thu"><img src="assets/img/tv/nav-arena.svg" width="24" height="24" alt=""><span>Đấu trường thi thử</span></a></li>
+          <li class="tv-dd">
+            <button class="tv-nav__item" type="button" aria-expanded="false" aria-controls="tv-dd-career" data-dd>
+              <img src="assets/img/tv/nav-career.svg" width="24" height="24" alt=""><span>Hướng nghiệp</span>
+              <img class="tv-nav__chev" src="assets/img/tv/nav-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="tv-dd__panel tv-dd__panel--cols glass" id="tv-dd-career">
+              <div class="tv-dd__group">
+                <p class="tv-dd__title" id="tv-dd-career-a">THÔNG TIN TUYỂN SINH</p>
+                <ul aria-labelledby="tv-dd-career-a">
+                  <li><a href="#">Tổng quan</a></li>
+                  <li><a href="#">Trắc nghiệm nghề nghiệp</a></li>
+                  <li><a href="#">Tra cứu điểm chuẩn</a></li>
+                  <li><a href="#">Tổ hợp môn</a></li>
+                  <li><a href="#">Kỳ thi</a></li>
+                  <li><a href="#">Đề án tuyển sinh</a></li>
+                  <li><a href="#">Tư vấn chọn ngành</a></li>
+                  <li><a href="#">Tin tuyển sinh</a></li>
+                  <li><a href="#">Review trường</a></li>
+                  <li><a href="#">Tin tức</a></li>
+                </ul>
+              </div>
+              <div class="tv-dd__group">
+                <p class="tv-dd__title" id="tv-dd-career-b">CÔNG CỤ CHUNG</p>
+                <ul aria-labelledby="tv-dd-career-b">
+                  <li><a href="#">Quy đổi điểm xét tuyển ĐH</a></li>
+                  <li><a href="#">Tra xếp hạng điểm thi THPT</a></li>
+                  <li><a href="#">Tính điểm xét học bạ</a></li>
+                  <li><a href="#">Tính điểm tốt nghiệp THPT</a></li>
+                  <li><a href="#">Demo đăng ký nguyện vọng</a></li>
+                  <li><a href="#">Tra cứu xếp hạng thi</a></li>
+                  <li><a href="#">Đếm ngược ngày thi</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="tv-dd">
+            <button class="tv-nav__item" type="button" aria-expanded="false" aria-controls="tv-dd-utils" data-dd>
+              <span class="tv-ico24" aria-hidden="true"><img class="tv-ico-utils" src="assets/img/tv/nav-utilities.svg" width="20.5" height="20.5" alt=""></span><span>Tiện ích</span>
+              <img class="tv-nav__chev" src="assets/img/tv/nav-chevron.svg" width="16" height="16" alt="">
+            </button>
+            <div class="tv-dd__panel tv-dd__panel--end glass" id="tv-dd-utils">
+              <ul>
+                <li><a href="https://english.ltdgnl.io.vn" target="_blank" rel="noopener">Quizlet <span class="sr-only">(mở trong thẻ mới)</span></a></li>
+                <li><a href="tieng-viet.html" aria-current="page">Tiếng Việt</a></li>
+                <li><a href="#">Phòng live</a></li>
+                <li><a href="#">Thư viện</a></li>
+                <li><a href="#">Cộng đồng</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="tv-body">
+    <!-- ===== Side menu (Liquid Glass) ===== -->
+    <aside class="tv-side">
+      <nav class="tv-sidebar glass glass--side" aria-label="Hành trình tiếng Việt">
+        <ul class="tv-side__list">
+          <li><a class="tv-side__item" href="tieng-viet.html"><span class="tv-ico24" aria-hidden="true"><img class="i-home" src="assets/img/tv/side-home.svg" alt=""><img class="i-home i-on" src="assets/img/tv/side-home-active.svg" alt=""></span><span class="tv-side__label">Trang chủ</span></a></li>
+          <li><a class="tv-side__item" href="chuyen-de.html"><span class="tv-ico24" aria-hidden="true"><img class="i-topics" src="assets/img/tv/side-topics.svg" alt=""><img class="i-topics i-on" src="assets/img/tv/side-topics-active.svg" alt=""></span><span class="tv-side__label">Chuyên đề</span></a></li>
+          <li><a class="tv-side__item is-active" href="luyen-tap.html" aria-current="page"><span class="tv-ico24" aria-hidden="true"><img class="i-practice" src="assets/img/tv/side-practice.svg" alt=""><img class="i-practice i-on" src="assets/img/tv/side-practice-active.svg" alt=""></span><span class="tv-side__label">Luyện tập</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-games" src="assets/img/tv/side-games.svg" alt=""><img class="i-games i-on" src="assets/img/tv/side-games-active.svg" alt=""></span><span class="tv-side__label">Trò chơi</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-arena" src="assets/img/tv/side-arena.svg" alt=""><img class="i-arena i-on" src="assets/img/tv/side-arena-active.svg" alt=""></span><span class="tv-side__label">Đấu trường</span><span class="tv-badge-hot">HOT</span></a></li>
+          <li><a class="tv-side__item" href="#"><span class="tv-ico24" aria-hidden="true"><img class="i-ranking" src="assets/img/tv/side-ranking.svg" alt=""><img class="i-ranking i-on" src="assets/img/tv/side-ranking-active.svg" alt=""></span><span class="tv-side__label">Xếp hạng</span></a></li>
+        </ul>
+
+        <div class="tv-profile">
+          <div class="tv-profile__user">
+            <span class="tv-avatar" aria-hidden="true"><img src="assets/img/tv/avatar.svg" width="40" height="40" alt=""><span>A</span></span>
+            <div class="tv-profile__info">
+              <p class="tv-profile__name">Trần Minh Cường</p>
+              <p class="tv-profile__meta">Cấp 2 · 55 / 100 XP</p>
+            </div>
+          </div>
+          <div class="tv-bar" role="progressbar" aria-label="Tiến độ lên cấp 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-valuetext="55 / 100 XP"><span style="width:55%"></span></div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ===== Dashboard ===== -->
+    <main class="tv-dash lt-dash" id="tv-main" tabindex="-1">
+      <header class="tv-head glass">
+        <div class="tv-head__title">
+          <h1>Luyện tập</h1>
+          <p>Chọn chuyên đề và cách học để bắt đầu nhé!</p>
+        </div>
+        <div class="tv-head__actions">
+          <form class="tv-search" role="search" action="#">
+            <label class="sr-only" for="tv-q">Tra khái niệm</label>
+            <img src="assets/img/tv/search.svg" width="24" height="24" alt="">
+            <input id="tv-q" type="search" name="q" placeholder="Tra khái niệm" autocomplete="off">
+          </form>
+          <a class="btn btn--ghost btn--pill" href="#"><img src="assets/img/tv/star-brand.svg" width="24" height="24" alt=""><span>Sổ thẻ của tôi</span></a>
+        </div>
+      </header>
+
+      <section class="lt-topic" aria-labelledby="lt-topic-kicker" data-lt-topic>
+        <img class="lt-topic__art" src="assets/img/tv/lt-topic-letter.svg" width="84" height="84" alt="" data-lt-art>
+        <div class="lt-topic__info">
+          <p class="lt-topic__kicker" id="lt-topic-kicker">Chuyên đề đang học</p>
+          <p class="lt-topic__row"><strong data-lt-name>Từ và câu</strong><span class="lt-topic__count" data-lt-count>67 thẻ</span></p>
+        </div>
+        <div class="lt-switch" data-lt-switch>
+          <button class="btn btn--ghost btn--sm-radius lt-switch__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lt-topics">
+            <span>Đổi chuyên đề</span><img src="assets/img/tv/chevron-down.svg" width="24" height="24" alt="">
+          </button>
+          <ul class="lt-switch__menu" id="lt-topics" role="listbox" aria-label="Chọn chuyên đề" aria-activedescendant="lt-opt-01" tabindex="-1" hidden>
+              <li role="option" id="lt-opt-01" aria-selected="true" tabindex="-1" data-cd="01" data-name="Từ và câu" data-count="67" data-art="assets/img/tv/lt-topic-letter.svg"><img src="assets/img/tv/lt-topic-letter.svg" width="36" height="36" alt=""><span class="lt-switch__name">Từ và câu</span><span class="lt-switch__count">67 thẻ</span></li>
+              <li role="option" id="lt-opt-02" aria-selected="false" tabindex="-1" data-cd="02" data-name="Tiếng Việt mở rộng" data-count="51" data-art="assets/img/tv/cd-topic-dict.svg"><img src="assets/img/tv/cd-topic-dict.svg" width="36" height="36" alt=""><span class="lt-switch__name">Tiếng Việt mở rộng</span><span class="lt-switch__count">51 thẻ</span></li>
+              <li role="option" id="lt-opt-03" aria-selected="false" tabindex="-1" data-cd="03" data-name="Văn học dân gian và sân khấu dân gian" data-count="27" data-art="assets/img/tv/cd-topic-mask.svg"><img src="assets/img/tv/cd-topic-mask.svg" width="36" height="36" alt=""><span class="lt-switch__name">Văn học dân gian và sân khấu dân gian</span><span class="lt-switch__count">27 thẻ</span></li>
+              <li role="option" id="lt-opt-04" aria-selected="false" tabindex="-1" data-cd="04" data-name="Văn học trung đại Việt Nam" data-count="39" data-art="assets/img/tv/cd-topic-brush.svg"><img src="assets/img/tv/cd-topic-brush.svg" width="36" height="36" alt=""><span class="lt-switch__name">Văn học trung đại Việt Nam</span><span class="lt-switch__count">39 thẻ</span></li>
+              <li role="option" id="lt-opt-05" aria-selected="false" tabindex="-1" data-cd="05" data-name="Văn học Việt Nam hiện đại" data-count="80" data-art="assets/img/tv/cd-topic-typewriter.svg"><img src="assets/img/tv/cd-topic-typewriter.svg" width="36" height="36" alt=""><span class="lt-switch__name">Văn học Việt Nam hiện đại</span><span class="lt-switch__count">80 thẻ</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <form class="lt-row" action="#" data-lt-form>
+        <fieldset class="lt-modes">
+          <legend class="lt-modes__head"><span class="lt-modes__title">Chọn cách học</span><span class="lt-modes__sub">Chọn một cách học cho lượt luyện tập này.</span></legend>
+          <div class="lt-modes__grid">
+          <label class="lt-mode lt-mode--orange">
+            <input class="sr-only" type="radio" name="mode" value="the-lat" checked>
+            <span class="lt-mode__top"><span class="lt-mode__name">Thẻ lật</span><span class="lt-mode__radio" aria-hidden="true"></span></span>
+            <span class="lt-mode__desc">Lật thẻ để ôn từng khái niệm.</span>
+            <span class="lt-mode__foot"><span class="lt-xp">+5 XP</span><img src="assets/img/tv/cd-stat-total.svg" width="56" height="56" alt=""></span>
+          </label>
+          <label class="lt-mode lt-mode--teal">
+            <input class="sr-only" type="radio" name="mode" value="trac-nghiem">
+            <span class="lt-mode__top"><span class="lt-mode__name">Trắc nghiệm</span><span class="lt-mode__radio" aria-hidden="true"></span></span>
+            <span class="lt-mode__desc">Chọn 1 trong 4 đáp án.</span>
+            <span class="lt-mode__foot"><span class="lt-xp">+5 XP</span><img src="assets/img/tv/cd-stat-mastered.svg" width="56" height="56" alt=""></span>
+          </label>
+          <label class="lt-mode lt-mode--blue">
+            <input class="sr-only" type="radio" name="mode" value="go-khai-niem">
+            <span class="lt-mode__top"><span class="lt-mode__name">Gõ khái niệm</span><span class="lt-mode__radio" aria-hidden="true"></span></span>
+            <span class="lt-mode__desc">Đọc định nghĩa và gõ khái niệm.</span>
+            <span class="lt-mode__foot"><span class="lt-xp">+5 XP</span><img src="assets/img/tv/cd-topic-typewriter.svg" width="56" height="56" alt=""></span>
+          </label>
+          <label class="lt-mode lt-mode--lavender">
+            <input class="sr-only" type="radio" name="mode" value="bai-tap">
+            <span class="lt-mode__top"><span class="lt-mode__name">Bài tập</span><span class="lt-mode__radio" aria-hidden="true"></span></span>
+            <span class="lt-mode__desc">Làm câu hỏi thi theo chuyên đề.</span>
+            <span class="lt-mode__foot"><span class="lt-xp">+5 XP</span><img src="assets/img/tv/cd-stat-learning.svg" width="56" height="56" alt=""></span>
+          </label>
+          <label class="lt-mode lt-mode--red">
+            <input class="sr-only" type="radio" name="mode" value="thu-thach">
+            <span class="lt-mode__top"><span class="lt-mode__name">Thử thách</span><span class="lt-mode__radio" aria-hidden="true"></span></span>
+            <span class="lt-mode__desc">Ôn ngẫu nhiên các thẻ đến hạn.</span>
+            <span class="lt-mode__foot"><span class="lt-xp">+5 XP</span><img src="assets/img/tv/cd-stat-medal.svg" width="56" height="56" alt=""></span>
+          </label>
+          </div>
+        </fieldset>
+
+        <section class="lt-setup" aria-labelledby="lt-setup-title">
+          <div class="lt-setup__head">
+            <h2 id="lt-setup-title">Thiết lập lượt học</h2>
+            <span class="lt-setup__mode" data-lt-mode aria-live="polite">Thẻ lật</span>
+          </div>
+          <label class="lt-field">
+            <span class="lt-field__label">Số thẻ</span>
+            <span class="lt-select"><select name="soThe"><option value="5">5</option><option value="10" selected>10</option><option value="20">20</option><option value="50">Tối đa 50</option></select><img src="assets/img/tv/lt-select-chevron.svg" width="24" height="24" alt=""></span>
+          </label>
+          <label class="lt-field">
+            <span class="lt-field__label">Thứ tự</span>
+            <span class="lt-select"><select name="thuTu"><option value="SEQUENTIAL" selected>Theo thứ tự trong chuyên đề</option><option value="RANDOM">Ngẫu nhiên</option></select><img src="assets/img/tv/lt-select-chevron.svg" width="24" height="24" alt=""></span>
+          </label>
+          <label class="lt-field">
+            <span class="lt-field__label">Loại thẻ</span>
+            <span class="lt-select"><select name="the"><option value="ALL" selected>Tất cả</option><option value="NOT_KNOWN">Chưa thuộc</option><option value="KNOWN">Đã thuộc, cần ôn lại</option></select><img src="assets/img/tv/lt-select-chevron.svg" width="24" height="24" alt=""></span>
+          </label>
+          <button class="btn lt-start" type="submit">Bắt đầu học</button>
+        </section>
+      </form>
+    </main>
+  </div>
+</body>
+</html>
