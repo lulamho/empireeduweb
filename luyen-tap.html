@@ -212,5 +212,52 @@
       </form>
     </main>
   </div>
+
+  <!-- Thẻ lật · Chọn kiểu học (219:2147) -->
+  <dialog class="lt-pick" aria-labelledby="lt-pick-title" aria-describedby="lt-pick-sub" data-lt-pick>
+    <form class="lt-pick__form" action="the-lat.html" data-lt-pick-form>
+      <div class="lt-pick__head">
+        <div class="lt-pick__title">
+          <h2 id="lt-pick-title">Bạn muốn học chuyên đề này thế nào?</h2>
+          <p id="lt-pick-sub" data-lt-pick-sub>Từ và câu · 67 thẻ · Tất cả trong chuyên đề</p>
+        </div>
+        <button class="lt-pick__x" type="button" data-lt-pick-close aria-label="Đóng"><img src="assets/img/tv/tl-dialog-close.svg" width="24" height="24" alt=""></button>
+      </div>
+      <fieldset class="lt-pick__list">
+        <legend class="sr-only">Kiểu học</legend>
+        <label class="lt-kieu">
+          <input class="sr-only" type="radio" name="kieu" value="xem" checked>
+          <img src="assets/img/tv/tl-kieu-xem.svg" width="64" height="64" alt="">
+          <span class="lt-kieu__text">
+            <span class="lt-kieu__top"><span class="lt-kieu__name">Duyệt xem</span><span class="lt-kieu__n lt-kieu__n--brand" data-lt-n="xem">67 thẻ</span></span>
+            <span class="lt-kieu__desc">Lướt qua tất cả <span data-lt-n-all>67</span> thẻ để làm quen. Không cần đánh dấu và không thay đổi tiến trình.</span>
+          </span>
+          <span class="lt-mode__radio" aria-hidden="true"></span>
+        </label>
+        <label class="lt-kieu">
+          <input class="sr-only" type="radio" name="kieu" value="nho">
+          <img src="assets/img/tv/tl-kieu-nho.svg" width="64" height="64" alt="">
+          <span class="lt-kieu__text">
+            <span class="lt-kieu__top"><span class="lt-kieu__name">Đã nhớ / Chưa nhớ</span><span class="lt-kieu__n lt-kieu__n--positive" data-lt-n="nho">10 thẻ</span></span>
+            <span class="lt-kieu__desc">Lật từng thẻ rồi tự đánh dấu Đã nhớ hoặc Chưa nhớ.</span>
+          </span>
+          <span class="lt-mode__radio" aria-hidden="true"></span>
+        </label>
+        <label class="lt-kieu">
+          <input class="sr-only" type="radio" name="kieu" value="lap">
+          <img src="assets/img/tv/tl-kieu-lap.svg" width="64" height="64" alt="">
+          <span class="lt-kieu__text">
+            <span class="lt-kieu__top"><span class="lt-kieu__name">Lặp lại ngắt quãng</span><span class="lt-kieu__n lt-kieu__n--warning" data-lt-n="lap">10 thẻ đến hạn</span></span>
+            <span class="lt-kieu__desc">Ôn những thẻ đến hạn theo lịch để ghi nhớ lâu hơn.</span>
+          </span>
+          <span class="lt-mode__radio" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+      <div class="lt-pick__actions">
+        <button class="btn btn--ghost btn--sm-radius lt-pick__cancel" type="button" data-lt-pick-close>Huỷ</button>
+        <button class="btn lt-start lt-pick__go" type="submit">Bắt đầu học</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

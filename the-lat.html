@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thẻ lật · Luyện tập · Hành trình tiếng Việt · Empire Team</title>
+  <meta name="description" content="Thẻ lật: duyệt xem, tự đánh dấu Đã nhớ / Chưa nhớ hoặc ôn theo lặp lại ngắt quãng.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/tieng-viet.css">
+  <link rel="stylesheet" href="css/the-lat.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/the-lat-data.js" defer></script>
+  <script src="js/the-lat.js" defer></script>
+</head>
+<body class="tl-page" data-kieu="xem">
+  <main class="tl" id="tv-main">
+    <!-- Điều hướng (220:3136) -->
+    <header class="tl-nav">
+      <button class="tl-close" type="button" data-tl-close aria-label="Thoát lượt học">
+        <img src="assets/img/tv/tl-close.svg" width="22" height="22" alt="">
+      </button>
+      <h1 class="tl-nav__title">Thẻ lật · <span data-tl-topic>Từ và câu</span></h1>
+      <p class="tl-nav__mode" data-tl-mode>Duyệt xem</p>
+    </header>
+
+    <!-- Tiến trình (220:3143) -->
+    <div class="tl-progress">
+      <div class="tl-bar" role="progressbar" aria-label="Tiến độ lượt học" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-tl-bar><span></span></div>
+      <p class="tl-progress__label" data-tl-count>1 / 67</p>
+    </div>
+
+    <!-- Bộ thẻ (220:3147) -->
+    <section class="tl-deck" aria-label="Bộ thẻ" data-tl-deck>
+      <ul class="tl-tally tl-only-rate" data-tl-tally aria-label="Kết quả đánh dấu">
+        <li class="tl-chip tl-chip--error">Chưa nhớ <b data-tl-unknown>0</b></li>
+        <li class="tl-chip tl-chip--warning tl-only-lap">Đến hạn ôn</li>
+        <li class="tl-chip tl-chip--positive">Đã nhớ <b data-tl-known>0</b></li>
+      </ul>
+
+      <div class="tl-card" data-tl-card>
+        <div class="tl-card__inner">
+          <article class="tl-face tl-face--front" data-tl-front aria-label="Mặt trước"></article>
+          <article class="tl-face tl-face--back" data-tl-back aria-label="Mặt sau" inert></article>
+        </div>
+      </div>
+
+      <!-- Duyệt xem: Trước / Sau (220:3176) -->
+      <div class="tl-move tl-only-xem">
+        <button class="btn btn--ghost btn--sm-radius tl-move__prev" type="button" data-tl-prev>
+          <img src="assets/img/tv/tl-arrow-back.svg" width="24" height="24" alt=""><span>Trước</span>
+        </button>
+        <button class="btn btn--filled tl-move__next" type="button" data-tl-next>
+          <span>Sau</span><img src="assets/img/tv/tl-arrow-forward.svg" width="24" height="24" alt="">
+        </button>
+      </div>
+      <p class="tl-foot tl-only-xem tl-kbd-only"><kbd class="tl-key">←</kbd><kbd class="tl-key">→</kbd><span>Chuyển thẻ</span><span aria-hidden="true">·</span><span>Chỉ duyệt xem, không chấm điểm</span></p>
+
+      <!-- Công cụ (220:4368) -->
+      <div class="tl-tools tl-only-rate" role="toolbar" aria-label="Công cụ">
+        <button class="tl-tool" type="button" data-tl-undo disabled>
+          <img class="tl-tool__on" src="assets/img/tv/tl-undo.svg" width="20" height="20" alt=""><img class="tl-tool__off" src="assets/img/tv/tl-undo-off.svg" width="20" height="20" alt=""><span>Hoàn tác</span>
+        </button>
+        <button class="tl-tool" type="button" data-tl-shuffle>
+          <img src="assets/img/tv/tl-shuffle.svg" width="20" height="20" alt=""><span>Xáo trộn</span>
+        </button>
+        <button class="tl-tool" type="button" data-tl-auto aria-pressed="false">
+          <img src="assets/img/tv/tl-play.svg" width="20" height="20" alt=""><span>Tự chạy</span>
+        </button>
+        <button class="tl-tool" type="button" data-tl-full aria-pressed="false">
+          <img src="assets/img/tv/tl-expand.svg" width="20" height="20" alt=""><span>Toàn màn</span>
+        </button>
+        <button class="tl-tool tl-kbd-only" type="button" data-tl-keys aria-haspopup="dialog">
+          <img src="assets/img/tv/tl-keyboard.svg" width="20" height="20" alt=""><span>Phím tắt</span>
+        </button>
+      </div>
+
+      <!-- Đánh dấu (220:4389) -->
+      <div class="tl-rate tl-only-rate">
+        <button class="tl-rate__btn tl-rate__btn--no" type="button" data-tl-rate="0">
+          <span class="tl-rate__title">←&nbsp;&nbsp;Chưa nhớ</span>
+          <span class="tl-rate__hint tl-only-lap">Ôn lại sau 1 ngày</span>
+        </button>
+        <button class="tl-rate__btn tl-rate__btn--yes" type="button" data-tl-rate="1">
+          <span class="tl-rate__title">Đã nhớ&nbsp;&nbsp;→</span>
+          <span class="tl-rate__hint tl-only-lap">Ôn lại sau 3 ngày</span>
+        </button>
+      </div>
+      <p class="tl-note tl-only-rate">Đánh dấu để sang thẻ tiếp theo. Nếu bấm nhầm, bạn có thể hoàn tác.</p>
+    </section>
+
+    <!-- Kết thúc lượt học -->
+    <section class="tl-done" data-tl-done aria-labelledby="tl-done-title" tabindex="-1" hidden>
+      <img class="tl-done__art" src="assets/img/tv/cd-stat-mastered.svg" width="96" height="96" alt="">
+      <h2 id="tl-done-title" data-tl-done-title>Xong 67 thẻ!</h2>
+      <p class="tl-done__sub" data-tl-done-sub>Từ và câu</p>
+      <ul class="tl-tally tl-only-rate" aria-label="Kết quả đánh dấu">
+        <li class="tl-chip tl-chip--error">Chưa nhớ <b data-tl-unknown>0</b></li>
+        <li class="tl-chip tl-chip--positive">Đã nhớ <b data-tl-known>0</b></li>
+      </ul>
+      <div class="tl-done__actions">
+        <button class="btn btn--ghost btn--sm-radius" type="button" data-tl-restart>Lật lại từ đầu</button>
+        <button class="btn btn--filled" type="button" data-tl-retry hidden>Ôn lại thẻ chưa nhớ</button>
+        <a class="btn btn--filled" href="luyen-tap.html" data-tl-home>Về Luyện tập</a>
+      </div>
+    </section>
+
+    <p class="sr-only" aria-live="polite" data-tl-live></p>
+  </main>
+
+  <!-- Thoát lượt học (221:3193) -->
+  <dialog class="tl-dialog tl-dialog--exit" aria-labelledby="tl-exit-title" aria-describedby="tl-exit-desc" data-tl-exit>
+    <h2 id="tl-exit-title">Thoát lượt học?</h2>
+    <p id="tl-exit-desc">Các thẻ đã đánh dấu đã được lưu. Khi quay lại, bạn sẽ bắt đầu từ thẻ đầu tiên.</p>
+    <div class="tl-dialog__actions">
+      <a class="btn btn--ghost tl-dialog__btn tl-dialog__btn--ghost" href="luyen-tap.html">Thoát</a>
+      <button class="btn btn--filled tl-dialog__btn" type="button" data-tl-stay autofocus>Học tiếp</button>
+    </div>
+  </dialog>
+
+  <!-- Phím tắt (221:3211) -->
+  <dialog class="tl-dialog tl-dialog--keys" aria-labelledby="tl-keys-title" data-tl-keysdlg>
+    <div class="tl-dialog__head">
+      <h2 id="tl-keys-title">Phím tắt</h2>
+      <button class="tl-x" type="button" data-tl-dlg-close aria-label="Đóng"><img src="assets/img/tv/tl-dialog-close.svg" width="24" height="24" alt=""></button>
+    </div>
+    <dl class="tl-keylist">
+      <div><dt>Lật thẻ</dt><dd><kbd class="tl-key tl-key--brand">Space</kbd></dd></div>
+      <div><dt>Đánh dấu Chưa nhớ</dt><dd><kbd class="tl-key tl-key--brand">←</kbd></dd></div>
+      <div><dt>Đánh dấu Đã nhớ</dt><dd><kbd class="tl-key tl-key--brand">→</kbd></dd></div>
+      <div><dt>Hoàn tác thẻ vừa đánh dấu</dt><dd><kbd class="tl-key tl-key--brand">Z</kbd></dd></div>
+    </dl>
+    <p class="tl-dialog__tip">Vuốt trái để đánh dấu Chưa nhớ, vuốt phải để đánh dấu Đã nhớ.</p>
+  </dialog>
+</body>
+</html>

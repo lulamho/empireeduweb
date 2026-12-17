@@ -176,8 +176,51 @@
   if (mode) { var r = form.querySelector('input[name="mode"][value="' + mode.replace(/[^a-z-]/g, '') + '"]'); if (r) r.checked = true; }
   syncMode();
 
-  // No practice session page yet: keep the choices on screen
-  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  // Bắt đầu học: Thẻ lật asks how to study (Duyệt xem / Đã nhớ – Chưa nhớ / Lặp lại ngắt quãng).
+  // The other modes have no session page yet, so their choices stay on screen.
+  var pick = document.querySelector('[data-lt-pick]');
+  var pickForm = pick && pick.querySelector('[data-lt-pick-form]');
+  function topicOpt() { return opts.filter(function (o) { return o.getAttribute('aria-selected') === 'true'; })[0] || opts[0]; }
+  function fillPick() {
+    var o = topicOpt(), cdId = o.dataset.cd, total = +o.dataset.count;
+    var soThe = +form.elements.soThe.value, loai = form.elements.the.value;
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem('tv-the-lat')) || {}; } catch (e) { /* private mode */ }
+    var marks = saved.marks || {}, due = saved.due || {}, known = 0, later = 0, now = Date.now();
+    Object.keys(marks).forEach(function (k) { if (k.indexOf(cdId + ':') === 0 && marks[k] === 1) known++; });
+    Object.keys(due).forEach(function (k) { if (k.indexOf(cdId + ':') === 0 && due[k] > now) later++; });
+    var pool = loai === 'KNOWN' ? known : loai === 'NOT_KNOWN' ? total - known : total;
+    if (!pool) pool = total;
+    var loaiText = { ALL: 'Tất cả trong chuyên đề', NOT_KNOWN: 'Thẻ chưa thuộc', KNOWN: 'Thẻ đã thuộc' }[loai];
+    pick.querySelector('[data-lt-pick-sub]').textContent = o.dataset.name + '  ·  ' + total + ' thẻ  ·  ' + loaiText;
+    pick.querySelector('[data-lt-n-all]').textContent = total;
+    pick.querySelector('[data-lt-n="xem"]').textContent = total + ' thẻ';
+    pick.querySelector('[data-lt-n="nho"]').textContent = Math.min(pool, soThe) + ' thẻ';
+    pick.querySelector('[data-lt-n="lap"]').textContent = Math.min(total - later, soThe) + ' thẻ đến hạn';
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var on = form.querySelector('input[name="mode"]:checked');
+    if (!pick || !on || on.value !== 'the-lat') return;
+    fillPick();
+    if (pick.showModal) pick.showModal(); else pick.setAttribute('open', '');
+  });
+  if (pick) {
+    var closePick = function () { if (pick.close) pick.close(); else pick.removeAttribute('open'); };
+    Array.prototype.forEach.call(pick.querySelectorAll('[data-lt-pick-close]'), function (b) { b.addEventListener('click', closePick); });
+    pick.addEventListener('click', function (e) { if (e.target === pick) closePick(); });   // backdrop
+    pickForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = new URLSearchParams({
+        cd: topicOpt().dataset.cd,
+        kieu: pickForm.querySelector('input[name="kieu"]:checked').value,
+        soThe: form.elements.soThe.value,
+        thuTu: form.elements.thuTu.value,
+        the: form.elements.the.value
+      });
+      location.href = 'the-lat.html?' + p.toString();
+    });
+  }
 })();
 
 /* Side menu row (tablet/phone): show the current item */

@@ -1,0 +1,47 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="1006" viewBox="0 0 1440 1006" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Background &#194;&#183; B&#195;&#172;nh minh cam" clip-path="url(#clip0_0_112)">
+<rect width="1440" height="1006" fill="white"/>
+<rect id="B&#225;&#186;&#167;u tr&#225;&#187;&#157;i &#226;&#128;&#162; Cam Empire" width="1440" height="500" fill="url(#paint0_linear_0_112)"/>
+<g id="V&#225;&#186;&#167;ng s&#195;&#161;ng 1">
+<ellipse cx="720" cy="536" rx="560" ry="500" fill="white" fill-opacity="0.092"/>
+<mask id="stroke0_0_112" fill="white">
+<path d="M1280 536C1280 812.142 1029.28 1036 720 1036C410.721 1036 160 812.142 160 536C160 259.858 410.721 36 720 36C1029.28 36 1280 259.858 1280 536Z"/>
+</mask>
+<ellipse cx="720" cy="536" rx="560" ry="500" stroke-width="5" stroke="white" stroke-opacity="0.18" mask="url(#stroke0_0_112)"/>
+</g>
+<g id="V&#225;&#186;&#167;ng s&#195;&#161;ng 2">
+<ellipse cx="720" cy="536" rx="524" ry="400" fill="white" fill-opacity="0.092"/>
+<mask id="stroke1_0_112" fill="white">
+<path d="M1244 536C1244 756.914 1009.4 936 720 936C430.603 936 196 756.914 196 536C196 315.086 430.603 136 720 136C1009.4 136 1244 315.086 1244 536Z"/>
+</mask>
+<ellipse cx="720" cy="536" rx="524" ry="400" stroke-width="5" stroke="white" stroke-opacity="0.3" mask="url(#stroke1_0_112)"/>
+</g>
+<g id="V&#225;&#186;&#167;ng s&#195;&#161;ng 3">
+<ellipse cx="720" cy="536" rx="392" ry="300" fill="white" fill-opacity="0.092"/>
+<mask id="stroke2_0_112" fill="white">
+<path d="M1112 536C1112 701.685 936.496 836 720 836C503.504 836 328 701.685 328 536C328 370.315 503.504 236 720 236C936.496 236 1112 370.315 1112 536Z"/>
+</mask>
+<ellipse cx="720" cy="536" rx="392" ry="300" stroke-width="5" stroke="white" stroke-opacity="0.3" mask="url(#stroke2_0_112)"/>
+</g>
+<g id="V&#225;&#186;&#167;ng s&#195;&#161;ng 4">
+<ellipse cx="720" cy="536" rx="260" ry="200" fill="white" fill-opacity="0.092"/>
+<mask id="stroke3_0_112" fill="white">
+<path d="M980 536C980 646.457 863.594 736 720 736C576.406 736 460 646.457 460 536C460 425.543 576.406 336 720 336C863.594 336 980 425.543 980 536Z"/>
+</mask>
+<ellipse cx="720" cy="536" rx="260" ry="200" stroke-width="5" stroke="white" stroke-opacity="0.3" mask="url(#stroke3_0_112)"/>
+</g>
+<path id="M&#195;&#162;y 1" d="M0 192C49.3333 190.667 90.6667 210.667 124 252C175.333 229.333 229.333 241.333 286 288C376.667 242.667 461 253 539 319C653 268.333 766.667 268 880 318C942.667 263.333 1022.67 252 1120 284C1161.33 240.667 1221 230 1299 252C1343 216 1390 200 1440 204V1006H0V192Z" fill="white" fill-opacity="0.14"/>
+<path id="M&#195;&#162;y 2" d="M0 249C66.6667 239.667 118.333 256.667 155 300C227 270 302 291.667 380 365C472.667 314.333 574.667 314.667 686 366C799.333 308.667 906.333 306.333 1007 359C1082.33 307.667 1166.67 291.333 1260 310C1313.33 267.333 1373.33 248.667 1440 254V1006H0V249Z" fill="white" fill-opacity="0.24"/>
+<path id="M&#195;&#162;y 3" d="M0 305C77.3333 295.667 151 321.333 221 382C326.333 365.333 415.333 393.667 488 467C630.667 371 772.667 371.667 914 469C993.333 397 1094.67 369.333 1218 386C1290 326 1364 302 1440 314V1006H0V305Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_112" x1="720" y1="0" x2="720" y2="500" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F99D0D"/>
+<stop offset="0.53" stop-color="#FFC965"/>
+<stop offset="1" stop-color="#FFF5C8"/>
+</linearGradient>
+<clipPath id="clip0_0_112">
+<rect width="1440" height="1006" fill="white"/>
+</clipPath>
+</defs>
+</svg>
