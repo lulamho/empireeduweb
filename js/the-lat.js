@@ -127,7 +127,11 @@
   $$('a[href="luyen-tap.html"]').forEach(function (a) { a.href = 'luyen-tap.html?cd=' + cd + '&mode=the-lat'; });
 
   /* ---------- Session ---------- */
+  // ?ids=0,4,7 → study exactly those cards (Trắc nghiệm "Ôn lại thẻ sai")
+  var ids = (q.get('ids') || '').split(',').filter(function (v) { return /^\d+$/.test(v); }).map(Number)
+    .filter(function (n, k, arr) { return all[n] && arr.indexOf(n) === k; });
   function buildDeck() {
+    if (ids.length) return ids.map(function (n) { return all[n]; });
     var pool = all.slice();
     if (kieu === 'nho' && loai !== 'ALL') {
       var f = pool.filter(function (c) { return (store.marks[c.key] === 1) === (loai === 'KNOWN'); });

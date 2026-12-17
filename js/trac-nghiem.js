@@ -80,11 +80,12 @@
   document.title = 'Trắc nghiệm · ' + topic.name + ' · Empire Team';
 
   /* ---------- Session ---------- */
-  var questions, i, answered, tally;
+  var questions, i, answered, tally, results, startedAt;
 
   function start() {
     questions = buildQuestions();
-    i = 0; tally = { yes: 0, no: 0, skip: 0 };
+    i = 0; tally = { yes: 0, no: 0, skip: 0 }; results = [];
+    startedAt = Date.now();
     document.body.classList.remove('is-done');
     resultEl.hidden = true; quiz.hidden = false;
     if (!questions.length) { finish(); return; }
@@ -92,9 +93,7 @@
   }
 
   function counts() {
-    ['yes', 'no', 'skip'].forEach(function (k) {
-      $$('[data-tn-' + k + ']').forEach(function (b) { b.textContent = tally[k]; });
-    });
+    ['yes', 'no', 'skip'].forEach(function (k) { $('[data-tn-' + k + ']').textContent = tally[k]; });
   }
   function bump(k) {
     var chip = $('.tn-tally [data-tn-' + k + ']').parentNode;
@@ -130,6 +129,7 @@
     }).join('');
     setFeedback('idle', 'cd-stat-total.svg', 'Chọn một đáp án', 'Chọn câu trả lời để xem giải thích hoặc bỏ qua nếu bạn chưa chắc.');
     controls.classList.remove('is-answered');
+    quiz.scrollTop = 0;
     nextBtn.disabled = true;
     nextBtn.textContent = i === questions.length - 1 ? 'Xem kết quả' : 'Câu tiếp';
     progress(); counts();
@@ -166,10 +166,14 @@
     }
     if (kind !== 'skip') { store.marks[c.key] = kind === 'yes' ? 1 : 0; save(); }
     tally[kind]++;
+    results[i] = kind;
     counts(); bump(kind);
     controls.classList.add('is-answered');
     nextBtn.disabled = false;
     nextBtn.focus({ preventScroll: true });
+    // Long answers: bring the explanation into view inside the scrolling question area
+    var fbBox = fb.getBoundingClientRect(), qBox = quiz.getBoundingClientRect();
+    if (fbBox.bottom > qBox.bottom) quiz.scrollTo({ top: quiz.scrollTop + fbBox.bottom - qBox.bottom + 24, behavior: 'smooth' });
     live.textContent = fbTitle.textContent + '. ' + fbBody.textContent;
   }
   function mark(b, cls, sign, word) {
@@ -188,16 +192,33 @@
     render(true);
   }
 
+  function duration(ms) {
+    var t = Math.max(1, Math.round(ms / 1000)), m = Math.floor(t / 60), sec = t % 60;
+    return m ? m + ' phút' + (sec ? ' ' + sec + ' giây' : '') : sec + ' giây';
+  }
   function finish() {
     document.body.classList.add('is-done');
     quiz.hidden = true; resultEl.hidden = false;
-    var n = questions.length;
+    var n = questions.length, missed = questions.filter(function (Q, k) { return results[k] !== 'yes'; });
+    var perfect = n > 0 && !missed.length;
+    $('[data-tn-result-art]').src = A + (perfect ? 'tn-check.svg' : 'tn-medal.svg');
     $('[data-tn-result-sub]').textContent = n
-      ? 'Trắc nghiệm  ·  ' + topic.name + '  ·  ' + n + ' câu hỏi'
+      ? 'Trắc nghiệm · ' + topic.name
       : 'Chưa có câu hỏi phù hợp trong “' + topic.name + '”.';
-    counts();
+    // Sai counts every question not answered right (wrong or skipped)
+    $('[data-tn-r-yes]').textContent = tally.yes;
+    $('[data-tn-r-no]').textContent = n - tally.yes;
+    $('[data-tn-r-rate]').textContent = (n ? Math.round(tally.yes / n * 100) : 0) + '%';
+    $('[data-tn-r-time]').textContent = duration(Date.now() - startedAt);
+    var review = $('[data-tn-review]');
+    review.hidden = !missed.length;
+    $('[data-tn-review-list]').innerHTML = missed.map(function (Q) { return '<li>' + esc(Q.card.name) + '</li>'; }).join('');
+    var cta = $('[data-tn-review-cta]');
+    cta.textContent = 'Ôn lại ' + missed.length + ' thẻ sai bằng thẻ lật';
+    cta.href = 'the-lat.html?' + new URLSearchParams({ cd: cd, kieu: 'nho', ids: missed.map(function (Q) { return Q.card.idx; }).join(',') }).toString();
     resultEl.focus({ preventScroll: true });
-    live.textContent = 'Hoàn thành lượt luyện tập! ' + tally.yes + ' đúng, ' + tally.no + ' sai, ' + tally.skip + ' bỏ qua.';
+    window.scrollTo(0, 0);
+    live.textContent = 'Hoàn thành lượt học! ' + tally.yes + ' trên ' + n + ' câu đúng.';
   }
 
   /* ---------- Events ---------- */

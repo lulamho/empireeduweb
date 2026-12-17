@@ -3,13 +3,41 @@
    Reuses the Thẻ lật session shell from css/the-lat.css (.tl-page sky, .tl column,
    .tl-nav, .tl-progress, .tl-dialog, .tl-key) and the tokens/buttons in tieng-viet.css.
    ========================================================================== */
-.tn { gap: 24px; }
-/* Kết quả: the frame shows only the result card */
+/* Session (252:3540): one screen tall, 32/32/24 padding, 16 gap. Nav, progress and the
+   controls stay put; only the question area scrolls, so the buttons are always in reach. */
+.tn {
+  justify-content: flex-start;
+  gap: 16px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding: 32px 32px 24px;
+  overflow: hidden;
+}
+.tn .tl-nav, .tn .tl-progress { flex: none; }
+/* Kết quả: the frame shows only the result card, centred, page scrolls if needed */
+.tn-page.is-done .tn { justify-content: center; height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
 .tn-page.is-done .tl-nav,
-.tn-page.is-done .tl-progress { display: none; }
+.tn-page.is-done .tl-progress,
+.tn-page.is-done .tn-controls { display: none; }
 
-/* ---------- Bài tập (257:3837): max 920, 20 gap ---------- */
-.tn-quiz { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 920px; }
+/* ---------- Bài tập (257:3837): scroll area, max 968 with 4/24/24 padding (920 content) ---------- */
+.tn-quiz {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 968px;
+  min-height: 0;
+  padding: 4px 24px 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, .18) transparent;
+}
+.tn-quiz > * { flex: none; }
 .tn-quiz[hidden], .tn-result[hidden] { display: none; }
 
 /* Mục + Đúng / Sai / Bỏ qua */
@@ -146,7 +174,7 @@
 .tn-feedback[data-state="skip"] .tn-feedback__title { color: var(--lavender-900); }
 
 /* ---------- Điều khiển (257:3912) ---------- */
-.tn-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tn-controls { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 920px; padding-top: 4px; }
 .tn-skip { flex: 1 1 0; min-width: 130px; max-width: 200px; }
 .tn-next { flex: 1 1 0; min-width: 130px; max-width: 400px; }
 .tn-controls.is-answered { justify-content: flex-end; }
@@ -162,14 +190,14 @@
   filter: none;
 }
 
-/* ---------- Kết quả lượt học (257:8180): max 740, 32 padding, 5px base ---------- */
+/* ---------- Kết quả lượt học (257:8180 · 263:5687): max 900, 32 padding, 20 gap, 5px base ---------- */
 .tn-result {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
   width: 100%;
-  max-width: 740px;
+  max-width: 900px;
   padding: 31px 31px 28px;
   border: 1px solid #fcd290;
   border-bottom-width: 5px;
@@ -181,38 +209,67 @@
 }
 .tn-result:focus { outline: none; }
 @keyframes tn-rise { from { opacity: 0; transform: translateY(16px); } }
-.tn-result__art { width: 152px; height: 152px; }
-.tn-result__text { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.tn-result__art { width: 120px; height: 120px; }
+.tn-result__text { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
 .tn-result h2 { color: var(--on-brand); font-size: 32px; font-weight: 600; line-height: 40px; letter-spacing: -.2px; }
-.tn-result__text p { color: var(--ink-600); font-size: 16px; font-weight: 600; line-height: 24px; white-space: pre-wrap; }
-.tn-stats { display: flex; gap: 16px; width: 100%; }
+.tn-result__text p { color: var(--ink-600); font-size: 16px; font-weight: 600; line-height: 24px; }
+/* Điểm kinh nghiệm: Orange/100 pill */
+.tn-result__text .tn-xp { padding: 4px 16px; border-radius: 100px; background: #fde1b4; color: #694205; font-weight: 700; }
+
+/* 4 tiles, 124 tall, 1px rim one step darker than the fill */
+.tn-stats { display: flex; gap: 12px; width: 100%; }
 .tn-stat {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
   min-width: 0;
-  padding: 16px;
+  min-height: 124px;
+  padding: 15px;
+  border: 1px solid;
   border-radius: 16px;
   font-weight: 600;
 }
-.tn-stat b { font-size: 32px; font-weight: 600; line-height: 40px; letter-spacing: -.2px; font-variant-numeric: tabular-nums; }
+.tn-stat img { width: 24px; height: 24px; }
+.tn-stat b { font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -.12px; font-variant-numeric: tabular-nums; }
 .tn-stat span { font-size: 16px; line-height: 24px; }
-.tn-stat--yes  { background: #e5f5f7; color: var(--teal-900); }
-.tn-stat--no   { background: #fbecea;          color: var(--red-900); }
-.tn-stat--skip { background: #f6effe;          color: var(--lavender-900); }
-.tn-result__actions { display: flex; gap: 16px; width: 100%; }
+.tn-stat--yes  { border-color: #ccebee; background: #e5f5f7; color: var(--teal-900); }
+.tn-stat--no   { border-color: #f8d8d5; background: #fbecea; color: var(--red-900); }
+.tn-stat--rate { padding: 15px 11px; border-color: #eee0fd; background: #f6effe; color: var(--lavender-900); }
+.tn-stat--time { padding: 15px 11px; border-color: #fde1b4; background: var(--brand-50); color: #694205; }
+
+/* Ôn thẻ sai (262:5527): heading, chips, Ôn lại CTA */
+.tn-review { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; padding: 8px 0; }
+.tn-review[hidden] { display: none; }
+.tn-review h3 { color: var(--ink); font-size: 20px; font-weight: 600; line-height: 28px; letter-spacing: -.12px; }
+.tn-review__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tn-review__list li {
+  padding: 7px 11px;
+  border: 1px solid #fcd290;
+  border-radius: 12px;
+  background: var(--brand-50);
+  color: var(--on-brand);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.tn-review__cta { width: 100%; max-width: 656px; }
+
+.tn-result__actions { display: flex; gap: 16px; width: 100%; max-width: 656px; }
 .tn-result__actions .btn { flex: 1 1 0; min-width: 130px; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1023px) {
-  .tn { gap: 20px; }
+  .tn { gap: 16px; padding: 24px 24px 20px; }
+  .tn-quiz { padding: 4px 16px 20px; }
 }
 
 /* ---------- Phone ---------- */
 @media (max-width: 640px) {
-  .tn { gap: 16px; }
-  .tn-quiz { gap: 16px; }
+  .tn { gap: 12px; padding: 16px 12px 12px; }
+  .tn-quiz { gap: 16px; padding: 4px 4px 16px; }
   .tn-head { gap: 8px; }
   .tn-tally { gap: 6px; margin-left: 0; }
   .tn-chip { gap: 6px; padding: 6px 12px; font-size: 13px; line-height: 18px; }
@@ -234,15 +291,19 @@
   .tn-controls { gap: 12px; }
   .tn-skip, .tn-next { min-width: 0; }
   .tn-controls.is-answered .tn-next { max-width: none; }
-  .tn-result { gap: 20px; padding: 27px 19px 24px; }
-  .tn-result__art { width: 120px; height: 120px; }
+  .tn-result { gap: 16px; padding: 23px 15px 20px; }
+  .tn-result__art { width: 96px; height: 96px; }
   .tn-result h2 { font-size: 26px; line-height: 32px; }
   .tn-result__text p { font-size: 14px; line-height: 20px; }
-  .tn-stats { gap: 8px; }
-  .tn-stat { padding: 12px 8px; }
-  .tn-stat b { font-size: 28px; line-height: 36px; }
+  .tn-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tn-stat, .tn-stat--rate, .tn-stat--time { min-height: 104px; padding: 11px 8px; }
+  .tn-stat b { font-size: 22px; line-height: 28px; }
   .tn-stat span { font-size: 14px; line-height: 20px; }
-  .tn-result__actions { flex-direction: column-reverse; gap: 12px; }
+  .tn-review { gap: 12px; padding: 4px 0; }
+  .tn-review h3 { font-size: 18px; line-height: 26px; }
+  .tn-review__list li { padding: 5px 9px; font-size: 14px; line-height: 20px; }
+  .tn-result__actions { gap: 12px; }
+  .tn-result__actions .btn { min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
