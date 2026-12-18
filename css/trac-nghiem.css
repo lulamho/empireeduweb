@@ -355,11 +355,13 @@
 .tn-flip__card:active { transform: translateY(1px); }
 .tn-flip__body { display: flex; flex: 1 1 0; flex-direction: column; gap: 4px; min-width: 0; }
 .tn-flip__name { font-size: 20px; font-weight: 600; line-height: 28px; letter-spacing: -.12px; }
+.tn-flip__title { display: none; font-size: 14px; font-weight: 600; line-height: 20px; }
 .tn-flip__def { display: none; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 24px; }
 .tn-flip__act { flex: none; font-size: 16px; font-weight: 600; line-height: 24px; white-space: pre; }
 /* Mặt sau: Teal/50 with a Teal/300 rim */
 .tn-flip__card[aria-pressed="true"] { border-color: #99d7dd; background: #e5f5f7; color: var(--teal-900); animation: tn-turn .3s var(--ease-out); }
-.tn-flip__card[aria-pressed="true"] .tn-flip__name { font-size: 14px; line-height: 20px; letter-spacing: 0; }
+.tn-flip__card[aria-pressed="true"] .tn-flip__name { display: none; }
+.tn-flip__card[aria-pressed="true"] .tn-flip__title,
 .tn-flip__card[aria-pressed="true"] .tn-flip__def { display: block; }
 @keyframes tn-turn { from { transform: perspective(800px) rotateX(-14deg); } }
 .tn-flip__back { width: 100%; }
@@ -379,3 +381,21 @@
 @media (prefers-reduced-motion: reduce) {
   .tn-flip, .tn-flip__card[aria-pressed="true"] { animation: none; }
 }
+
+/* Bài tập: a passage to read before the question (poems, extracts) */
+.tn-passage {
+  padding: 15px 19px;
+  border: 1px solid #fde1b4;
+  border-radius: 16px;
+  background: var(--brand-50);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 26px;
+  white-space: pre-line;
+}
+.tn-passage[hidden] { display: none; }
+@media (max-width: 640px) {
+  .tn-passage { padding: 11px 13px; font-size: 15px; line-height: 24px; }
+}
+.tn-stats[hidden], .tn-xp[hidden], .tn-result__actions .btn[hidden] { display: none; }

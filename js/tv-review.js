@@ -14,13 +14,15 @@
     return c.def + (ex ? ' Ví dụ: ' + ex + '.' : '');
   }
 
-  // cards: [{ name, def, ex }] · resultEl: the screen to hide and come back to
+  // cards: [{ name, def, ex }] (Thẻ lật style), or [{ front, answer, why }] (Bài tập)
+  // resultEl: the screen to hide and come back to
   function show(cards, resultEl, openerBtn) {
     from = resultEl; opener = openerBtn || null;
     list.innerHTML = cards.map(function (c) {
       return '<li><button class="tn-flip__card" type="button" aria-pressed="false">' +
-        '<span class="tn-flip__body"><span class="tn-flip__name">' + esc(c.name) + '</span>' +
-        '<span class="tn-flip__def">' + esc(back(c)) + '</span></span>' +
+        '<span class="tn-flip__body"><span class="tn-flip__name">' + esc(c.front || c.name) + '</span>' +
+        '<span class="tn-flip__title">' + esc(c.answer || c.name) + '</span>' +
+        '<span class="tn-flip__def">' + esc(c.why || back(c)) + '</span></span>' +
         '<span class="tn-flip__act" aria-hidden="true">Lật thẻ  ↻</span></button></li>';
     }).join('');
     from.hidden = true; panel.hidden = false;
