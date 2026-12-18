@@ -83,3 +83,10 @@
 @media (prefers-reduced-motion: reduce) {
   .gk-field[data-state="wrong"] .gk-input { animation: none; }
 }
+
+/* Thử thách (thu-thach.html): one card at a time; Chọn nghĩa keeps Trắc nghiệm's 320 Câu tiếp */
+.tn-card[hidden] { display: none; }
+.tt-page .tn-controls.is-choice.is-answered .tn-next { max-width: 320px; }
+@media (max-width: 640px) {
+  .tt-page .tn-controls.is-choice.is-answered .tn-next { max-width: none; }
+}

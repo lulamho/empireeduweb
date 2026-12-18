@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thử thách · Luyện tập · Hành trình tiếng Việt · Empire Team</title>
+  <meta name="description" content="Thử thách: ôn trộn các thẻ đến hạn, xen kẽ gõ khái niệm và chọn định nghĩa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="css/tieng-viet.css">
+  <link rel="stylesheet" href="css/the-lat.css">
+  <link rel="stylesheet" href="css/trac-nghiem.css?v=4">
+  <link rel="stylesheet" href="css/go-khai-niem.css?v=2">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/the-lat-data.js" defer></script>
+  <script src="js/tv-review.js?v=3" defer></script>
+  <script src="js/thu-thach.js" defer></script>
+</head>
+<body class="tl-page tn-page gk-page tt-page">
+  <main class="tl tn gk" id="tv-main">
+    <!-- Điều hướng (285:9218) -->
+    <header class="tl-nav">
+      <button class="tl-close" type="button" data-gk-close aria-label="Thoát lượt học">
+        <img src="assets/img/tv/tl-close.svg" width="22" height="22" alt="">
+      </button>
+      <h1 class="tl-nav__title">Thử thách · <span data-gk-topic>Từ và câu</span></h1>
+    </header>
+
+    <!-- Tiến trình -->
+    <div class="tl-progress">
+      <div class="tl-bar" role="progressbar" aria-label="Tiến độ lượt học" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-gk-bar><span></span></div>
+      <p class="tl-progress__label" data-gk-count>Câu 1 / 10</p>
+    </div>
+
+    <!-- Bài tập (276:5681): scrolls; the controls below stay put -->
+    <section class="tn-quiz" aria-label="Câu hỏi" data-gk-quiz>
+      <div class="tn-head">
+        <p class="tn-section" data-gk-section>Từ loại qua ngữ cảnh</p>
+        <ul class="tn-tally" aria-label="Kết quả hiện tại">
+          <li class="tn-chip tn-chip--yes">Đúng <b data-gk-yes>0</b></li>
+          <li class="tn-chip tn-chip--no">Sai <b data-gk-no>0</b></li>
+          <li class="tn-chip tn-chip--skip">Bỏ qua <b data-gk-skip>0</b></li>
+        </ul>
+      </div>
+
+      <!-- Gõ khái niệm (285:9218…9458) -->
+      <form class="tn-card gk-card" novalidate data-gk-card>
+        <!-- Định nghĩa (276:5714) -->
+        <div class="gk-def">
+          <img src="assets/img/tv/cd-topic-typewriter.svg" width="112" height="112" alt="">
+          <p class="gk-def__label" id="gk-ask">Xem định nghĩa — gõ tên khái niệm</p>
+          <h2 class="gk-def__prompt" id="gk-prompt" data-gk-prompt>Một hình vị, một tiếng hoặc nhiều tiếng.</h2>
+          <p class="gk-hint" id="gk-hint" data-gk-hint>Gợi ý: 5 chữ cái, bắt đầu bằng “T”</p>
+        </div>
+
+        <!-- Câu trả lời (275:5555) -->
+        <div class="gk-field" data-state="typing" data-gk-field>
+          <label class="gk-field__label" for="gk-input">Câu trả lời của bạn</label>
+          <input class="gk-input" id="gk-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
+                 placeholder="Gõ tên khái niệm…" aria-describedby="gk-prompt gk-hint gk-msg" data-gk-input>
+          <p class="gk-field__msg" id="gk-msg" data-gk-msg></p>
+        </div>
+
+        <!-- Phản hồi (276:5783) -->
+        <div class="tn-feedback" data-state="tip" data-gk-feedback>
+          <img src="assets/img/tv/cd-topic-brush.svg" width="56" height="56" alt="" data-gk-fb-art>
+          <div class="tn-feedback__text">
+            <p class="tn-feedback__title" data-gk-fb-title>Mẹo làm bài</p>
+            <p class="tn-feedback__body" data-gk-fb-body>Gõ tên khái niệm có dấu, sau đó nhấn Enter hoặc chọn “Kiểm tra”.</p>
+          </div>
+        </div>
+      </form>
+
+      <!-- Chọn nghĩa (285:9506…9761) -->
+      <div class="tn-card" data-tt-choice hidden>
+        <div class="tn-ask">
+          <img src="assets/img/tv/cd-topic-dict.svg" width="76" height="76" alt="">
+          <div class="tn-ask__text">
+            <p class="tn-ask__label" id="tn-ask-label">Chọn định nghĩa đúng</p>
+            <h2 class="tn-ask__term" id="tn-term" data-tt-term>Động từ</h2>
+          </div>
+        </div>
+        <div class="tn-options" role="group" aria-labelledby="tn-ask-label tn-term" data-tt-options></div>
+        <div class="tn-feedback" data-state="idle" data-tt-feedback>
+          <img src="assets/img/tv/cd-stat-total.svg" width="52" height="52" alt="" data-tt-fb-art>
+          <div class="tn-feedback__text">
+            <p class="tn-feedback__title" data-tt-fb-title>Chọn một đáp án</p>
+            <p class="tn-feedback__body" data-tt-fb-body>Chọn câu trả lời để xem giải thích hoặc bỏ qua nếu bạn chưa chắc.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Điều khiển -->
+    <div class="tn-controls" data-gk-controls>
+      <button class="btn btn--ghost btn--sm-radius tn-skip" type="button" data-gk-skip-btn>Bỏ qua</button>
+      <button class="btn btn--filled tn-next" type="button" data-gk-next disabled>Kiểm tra</button>
+    </div>
+
+    <!-- Kết quả (285:10406 Cần ôn lại · 285:10462 Đúng toàn bộ) -->
+    <section class="tn-result" aria-labelledby="gk-result-title" tabindex="-1" data-gk-result hidden>
+      <img class="tn-result__art" src="assets/img/tv/tn-medal.svg?v=2" width="120" height="120" alt="" data-gk-result-art>
+      <div class="tn-result__text">
+        <h2 id="gk-result-title">Hoàn thành thử thách!</h2>
+        <p data-gk-result-sub>Thử thách · Từ và câu</p>
+        <p class="tn-xp" data-gk-xp>+5 XP</p>
+      </div>
+      <ul class="tn-stats" data-gk-stats>
+        <li class="tn-stat tn-stat--yes"><img src="assets/img/tv/tn-stat-correct.svg" width="24" height="24" alt=""><b data-gk-r-yes>0</b><span>Đúng</span></li>
+        <li class="tn-stat tn-stat--no"><img src="assets/img/tv/tn-stat-wrong.svg" width="24" height="24" alt=""><b data-gk-r-no>0</b><span>Sai</span></li>
+        <li class="tn-stat tn-stat--rate"><img src="assets/img/tv/tn-stat-rate.svg" width="24" height="24" alt=""><b data-gk-r-rate>0%</b><span>Tỉ lệ đúng</span></li>
+        <li class="tn-stat tn-stat--time"><img src="assets/img/tv/tn-stat-time.svg" width="24" height="24" alt=""><b data-gk-r-time>0 giây</b><span>Thời gian</span></li>
+      </ul>
+      <div class="tn-review" data-gk-review>
+        <h3>Câu cần ôn lại</h3>
+        <ul class="tn-review__list" data-gk-review-list></ul>
+        <button class="btn btn--filled tn-review__cta" type="button" data-gk-review-cta>Ôn lại bằng thẻ lật</button>
+      </div>
+      <div class="tn-result__actions">
+        <button class="btn btn--ghost btn--sm-radius" type="button" data-gk-again>Làm lượt mới</button>
+        <a class="btn btn--ghost btn--sm-radius" href="luyen-tap.html" data-gk-home>Đổi chuyên đề</a>
+      </div>
+    </section>
+
+    <!-- Ôn tập / Lật thẻ (285:10503) -->
+    <section class="tn-flip" aria-labelledby="tv-review-title" tabindex="-1" data-tv-review hidden>
+      <div class="tn-flip__head">
+        <img src="assets/img/tv/cd-stat-total.svg" width="72" height="72" alt="">
+        <div>
+          <h2 id="tv-review-title">Ôn lại thử thách</h2>
+          <p>Chạm vào từng thẻ để xem đáp án. Chạm lần nữa để lật lại.</p>
+        </div>
+      </div>
+      <ul class="tn-flip__list" data-tv-review-list></ul>
+      <button class="btn btn--filled tn-flip__back" type="button" data-tv-review-back>Về kết quả</button>
+    </section>
+
+    <p class="sr-only" aria-live="polite" data-gk-live></p>
+  </main>
+
+  <!-- Thoát lượt học? (285:10560) -->
+  <dialog class="tl-dialog tl-dialog--exit" aria-labelledby="gk-exit-title" aria-describedby="gk-exit-desc" data-gk-exit>
+    <h2 id="gk-exit-title">Thoát lượt học?</h2>
+    <p id="gk-exit-desc">Các thẻ đã đánh dấu đã được lưu. Khi quay lại, bạn sẽ bắt đầu từ thẻ đầu tiên.</p>
+    <div class="tl-dialog__actions">
+      <a class="btn btn--ghost tl-dialog__btn tl-dialog__btn--ghost" href="luyen-tap.html" data-gk-home>Thoát</a>
+      <button class="btn btn--filled tl-dialog__btn" type="button" data-gk-stay autofocus>Học tiếp</button>
+    </div>
+  </dialog>
+</body>
+</html>

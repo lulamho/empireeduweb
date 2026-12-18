@@ -177,7 +177,7 @@
   syncMode();
 
   // Bắt đầu học: Thẻ lật asks how to study (Duyệt xem / Đã nhớ – Chưa nhớ / Lặp lại ngắt quãng).
-  // Trắc nghiệm, Gõ khái niệm and Bài tập open their session pages; Thử thách has none yet.
+  // Trắc nghiệm, Gõ khái niệm, Bài tập and Thử thách open their session pages.
   var pick = document.querySelector('[data-lt-pick]');
   var pickForm = pick && pick.querySelector('[data-lt-pick-form]');
   function topicOpt() { return opts.filter(function (o) { return o.getAttribute('aria-selected') === 'true'; })[0] || opts[0]; }
@@ -201,7 +201,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var on = form.querySelector('input[name="mode"]:checked');
-    var direct = { 'trac-nghiem': 'trac-nghiem.html', 'go-khai-niem': 'go-khai-niem.html', 'bai-tap': 'bai-tap.html' };
+    var direct = { 'trac-nghiem': 'trac-nghiem.html', 'go-khai-niem': 'go-khai-niem.html', 'bai-tap': 'bai-tap.html', 'thu-thach': 'thu-thach.html' };
     if (on && direct[on.value]) {   // these start straight away
       location.href = direct[on.value] + '?' + new URLSearchParams({
         cd: topicOpt().dataset.cd, soThe: form.elements.soThe.value, thuTu: form.elements.thuTu.value, the: form.elements.the.value

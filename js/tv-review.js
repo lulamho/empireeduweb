@@ -11,7 +11,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
   function back(c) {
     var ex = (c.ex || '').split('; ').filter(Boolean).join('; ');
-    return c.def + (ex ? ' Ví dụ: ' + ex + '.' : '');
+    return c.def + (ex ? ' Ví dụ: ' + ex + (/[.!?…]$/.test(ex) ? '' : '.') : '');
   }
 
   // cards: [{ name, def, ex }] (Thẻ lật style), or [{ front, answer, why }] (Bài tập)
