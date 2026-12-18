@@ -1,0 +1,85 @@
+/* Gõ khái niệm (go-khai-niem.html) · Figma 272:5540 and the 276:* states.
+   Session shell, tally, feedback, controls, results and Ôn lại thẻ sai come from
+   the-lat.css + trac-nghiem.css; this file adds the definition, hint and answer field. */
+
+/* Câu hỏi (276:5695): 32 padding, 24 gap */
+.gk-card { padding: 31px 31px 28px; }
+
+/* Định nghĩa (276:5714): 112 art, label, 32/40 prompt, hint pill */
+.gk-def { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.gk-def > img { width: 112px; height: 112px; }
+.gk-def__label { color: #b16f09; font-size: 14px; font-weight: 600; line-height: 20px; text-transform: uppercase; }
+.gk-def__prompt {
+  max-width: 780px;
+  color: var(--on-brand);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -.2px;
+  text-wrap: balance;
+}
+.gk-hint {
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: var(--brand-50);
+  color: #694205;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* Câu trả lời (275:5555): label, r4 field, 12px message */
+.gk-field { display: flex; flex-direction: column; }
+.gk-field__label { padding: 2px 12px; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 20px; }
+.gk-input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--brand);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  caret-color: var(--brand);
+  outline: none;
+  transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+.gk-input::placeholder { color: var(--ink-500); opacity: 1; }
+.gk-input:focus-visible { box-shadow: 0 0 0 3px rgba(249, 157, 13, .2); }
+.gk-field__msg { display: none; padding: 2px 12px; color: #db3e2c; font-size: 12px; line-height: 16px; }
+/* States: Active (đúng) · Error (sai) · Disabled (bỏ qua) */
+.gk-field[data-state="correct"] .gk-input { border-color: #66c4cd; background: #e5f5f7; }
+.gk-field[data-state="wrong"] .gk-input { border-color: #e98b80; background: #fbecea; }
+.gk-field[data-state="wrong"] .gk-field__msg { display: block; }
+.gk-field[data-state="skip"] .gk-input { border-color: #cba2fa; background: #f6effe; }
+.gk-field[data-state="skip"] .gk-input::placeholder { color: #a3a3a3; }
+.gk-field:not([data-state="typing"]) .gk-input { box-shadow: none; cursor: default; }
+.gk-field[data-state="wrong"] .gk-input { animation: tn-shake .4s var(--ease-out); }
+
+/* Phản hồi (276:5783): 96 tall, 16/20 padding, 56 art; the tip before answering is lavender */
+.gk-card .tn-feedback { min-height: 96px; padding: 16px 20px; }
+.gk-card .tn-feedback > img { width: 56px; height: 56px; }
+.gk-card .tn-feedback[data-state="tip"] { background: #f6effe; }
+.gk-card .tn-feedback[data-state="tip"] .tn-feedback__title { color: var(--lavender-900); }
+
+/* Điều khiển after answering: Câu tiếp keeps its 400 width (276:5985) */
+.gk .tn-controls.is-answered .tn-next { max-width: 400px; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  .gk-card { padding: 19px 15px 16px; }
+  .gk-def { gap: 8px; }
+  .gk-def > img { width: 80px; height: 80px; }
+  .gk-def__label { font-size: 12px; line-height: 16px; }
+  .gk-def__prompt { font-size: 22px; line-height: 30px; }
+  .gk-hint { padding: 6px 12px; font-size: 14px; line-height: 20px; }
+  .gk-card .tn-feedback { gap: 12px; min-height: 0; padding: 12px; }
+  .gk-card .tn-feedback > img { width: 44px; height: 44px; }
+  .gk .tn-controls.is-answered .tn-next { max-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gk-field[data-state="wrong"] .gk-input { animation: none; }
+}

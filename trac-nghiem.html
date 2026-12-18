@@ -10,10 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
   <link rel="stylesheet" href="css/tieng-viet.css">
   <link rel="stylesheet" href="css/the-lat.css">
-  <link rel="stylesheet" href="css/trac-nghiem.css">
+  <link rel="stylesheet" href="css/trac-nghiem.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
   <script src="js/the-lat-data.js" defer></script>
-  <script src="js/trac-nghiem.js" defer></script>
+  <script src="js/tv-review.js" defer></script>
+  <script src="js/trac-nghiem.js?v=3" defer></script>
 </head>
 <body class="tl-page tn-page">
   <main class="tl tn" id="tv-main">
@@ -71,7 +72,7 @@
 
     <!-- Kết quả lượt học (257:8180 · 263:5687 Đúng toàn bộ) -->
     <section class="tn-result" aria-labelledby="tn-result-title" tabindex="-1" data-tn-result hidden>
-      <img class="tn-result__art" src="assets/img/tv/tn-medal.svg" width="120" height="120" alt="" data-tn-result-art>
+      <img class="tn-result__art" src="assets/img/tv/tn-medal.svg?v=2" width="120" height="120" alt="" data-tn-result-art>
       <div class="tn-result__text">
         <h2 id="tn-result-title">Hoàn thành lượt học!</h2>
         <p data-tn-result-sub>Trắc nghiệm · Từ và câu</p>
@@ -87,12 +88,25 @@
       <div class="tn-review" data-tn-review>
         <h3>Thẻ trả lời chưa đúng</h3>
         <ul class="tn-review__list" data-tn-review-list></ul>
-        <a class="btn btn--filled tn-review__cta" href="the-lat.html" data-tn-review-cta>Ôn lại thẻ sai bằng thẻ lật</a>
+        <button class="btn btn--filled tn-review__cta" type="button" data-tn-review-cta>Ôn lại thẻ sai bằng thẻ lật</button>
       </div>
       <div class="tn-result__actions">
         <button class="btn btn--ghost btn--sm-radius" type="button" data-tn-again>Làm lượt mới</button>
         <a class="btn btn--ghost btn--sm-radius" href="luyen-tap.html" data-tn-home>Đổi chuyên đề</a>
       </div>
+    </section>
+
+    <!-- Ôn thẻ sai bằng thẻ lật (263:5505) -->
+    <section class="tn-flip" aria-labelledby="tv-review-title" tabindex="-1" data-tv-review hidden>
+      <div class="tn-flip__head">
+        <img src="assets/img/tv/cd-stat-total.svg" width="72" height="72" alt="">
+        <div>
+          <h2 id="tv-review-title">Ôn lại thẻ sai</h2>
+          <p>Chạm vào từng thẻ để xem đáp án. Chạm lần nữa để lật lại.</p>
+        </div>
+      </div>
+      <ul class="tn-flip__list" data-tv-review-list></ul>
+      <button class="btn btn--filled tn-flip__back" type="button" data-tv-review-back>Về kết quả</button>
     </section>
 
     <p class="sr-only" aria-live="polite" data-tn-live></p>

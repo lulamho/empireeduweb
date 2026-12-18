@@ -177,7 +177,7 @@
   syncMode();
 
   // Bắt đầu học: Thẻ lật asks how to study (Duyệt xem / Đã nhớ – Chưa nhớ / Lặp lại ngắt quãng).
-  // Trắc nghiệm opens trac-nghiem.html; the other modes have no session page yet.
+  // Trắc nghiệm and Gõ khái niệm open their session pages; the other modes have none yet.
   var pick = document.querySelector('[data-lt-pick]');
   var pickForm = pick && pick.querySelector('[data-lt-pick-form]');
   function topicOpt() { return opts.filter(function (o) { return o.getAttribute('aria-selected') === 'true'; })[0] || opts[0]; }
@@ -201,8 +201,9 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var on = form.querySelector('input[name="mode"]:checked');
-    if (on && on.value === 'trac-nghiem') {   // Trắc nghiệm starts straight away
-      location.href = 'trac-nghiem.html?' + new URLSearchParams({
+    var direct = { 'trac-nghiem': 'trac-nghiem.html', 'go-khai-niem': 'go-khai-niem.html' };
+    if (on && direct[on.value]) {   // these start straight away
+      location.href = direct[on.value] + '?' + new URLSearchParams({
         cd: topicOpt().dataset.cd, soThe: form.elements.soThe.value, thuTu: form.elements.thuTu.value, the: form.elements.the.value
       }).toString();
       return;

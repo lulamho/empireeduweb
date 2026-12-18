@@ -310,3 +310,72 @@
   .tn-card.is-enter, .tn-option.is-pop, .tn-option.is-shake, .tn-chip.is-bump, .tn-result { animation: none; }
   .tn-option, .tn-feedback { transition: none; }
 }
+
+/* ---------- Ôn lại thẻ sai (263:5505 · 276:11361): flip the missed cards in place ----------
+   Shared by Trắc nghiệm and Gõ khái niệm (js/tv-review.js). */
+.tn-flip {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  padding: 31px 31px 28px;
+  border: 1px solid #fcd290;
+  border-bottom-width: 5px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 5px 8px rgba(0, 0, 0, .1);
+  animation: tn-rise .45s var(--ease-out);
+}
+.tn-flip[hidden] { display: none; }
+.tn-flip:focus { outline: none; }
+.tn-flip__head { display: flex; align-items: center; gap: 16px; }
+.tn-flip__head > img { flex: none; width: 72px; height: 72px; }
+.tn-flip__head h2 { color: var(--on-brand); font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -.12px; }
+.tn-flip__head p { color: var(--ink-600); font-size: 16px; line-height: 24px; }
+.tn-flip__list { display: flex; flex-direction: column; gap: 16px; }
+.tn-flip__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 92px;
+  padding: 15px 19px 13px;
+  border: 1px solid #fcd290;
+  border-bottom-width: 3px;
+  border-radius: 16px;
+  background: var(--brand-50);
+  color: #694205;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out), transform .15s var(--ease-out);
+}
+.tn-flip__card:hover { border-color: #fbbd5d; }
+.tn-flip__card:active { transform: translateY(1px); }
+.tn-flip__body { display: flex; flex: 1 1 0; flex-direction: column; gap: 4px; min-width: 0; }
+.tn-flip__name { font-size: 20px; font-weight: 600; line-height: 28px; letter-spacing: -.12px; }
+.tn-flip__def { display: none; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 24px; }
+.tn-flip__act { flex: none; font-size: 16px; font-weight: 600; line-height: 24px; white-space: pre; }
+/* Mặt sau: Teal/50 with a Teal/300 rim */
+.tn-flip__card[aria-pressed="true"] { border-color: #99d7dd; background: #e5f5f7; color: var(--teal-900); animation: tn-turn .3s var(--ease-out); }
+.tn-flip__card[aria-pressed="true"] .tn-flip__name { font-size: 14px; line-height: 20px; letter-spacing: 0; }
+.tn-flip__card[aria-pressed="true"] .tn-flip__def { display: block; }
+@keyframes tn-turn { from { transform: perspective(800px) rotateX(-14deg); } }
+.tn-flip__back { width: 100%; }
+
+@media (max-width: 640px) {
+  .tn-flip { gap: 12px; padding: 23px 15px 20px; }
+  .tn-flip__head { gap: 12px; }
+  .tn-flip__head > img { width: 56px; height: 56px; }
+  .tn-flip__head h2 { font-size: 20px; line-height: 28px; }
+  .tn-flip__head p { font-size: 14px; line-height: 20px; }
+  .tn-flip__list { gap: 10px; }
+  .tn-flip__card { gap: 12px; min-height: 72px; padding: 11px 15px 9px; }
+  .tn-flip__name { font-size: 17px; line-height: 24px; }
+  .tn-flip__def { font-size: 15px; line-height: 22px; }
+  .tn-flip__act { font-size: 14px; line-height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-flip, .tn-flip__card[aria-pressed="true"] { animation: none; }
+}

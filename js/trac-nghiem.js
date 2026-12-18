@@ -80,7 +80,7 @@
   document.title = 'Trắc nghiệm · ' + topic.name + ' · Empire Team';
 
   /* ---------- Session ---------- */
-  var questions, i, answered, tally, results, startedAt;
+  var questions, i, answered, tally, results, startedAt, reviewCards = [];
 
   function start() {
     questions = buildQuestions();
@@ -201,7 +201,7 @@
     quiz.hidden = true; resultEl.hidden = false;
     var n = questions.length, missed = questions.filter(function (Q, k) { return results[k] !== 'yes'; });
     var perfect = n > 0 && !missed.length;
-    $('[data-tn-result-art]').src = A + (perfect ? 'tn-check.svg' : 'tn-medal.svg');
+    $('[data-tn-result-art]').src = A + (perfect ? 'tn-check.svg' : 'tn-medal.svg?v=2');
     $('[data-tn-result-sub]').textContent = n
       ? 'Trắc nghiệm · ' + topic.name
       : 'Chưa có câu hỏi phù hợp trong “' + topic.name + '”.';
@@ -213,9 +213,8 @@
     var review = $('[data-tn-review]');
     review.hidden = !missed.length;
     $('[data-tn-review-list]').innerHTML = missed.map(function (Q) { return '<li>' + esc(Q.card.name) + '</li>'; }).join('');
-    var cta = $('[data-tn-review-cta]');
-    cta.textContent = 'Ôn lại ' + missed.length + ' thẻ sai bằng thẻ lật';
-    cta.href = 'the-lat.html?' + new URLSearchParams({ cd: cd, kieu: 'nho', ids: missed.map(function (Q) { return Q.card.idx; }).join(',') }).toString();
+    reviewCards = missed.map(function (Q) { return Q.card; });
+    $('[data-tn-review-cta]').textContent = 'Ôn lại ' + missed.length + ' thẻ sai bằng thẻ lật';
     resultEl.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     live.textContent = 'Hoàn thành lượt học! ' + tally.yes + ' trên ' + n + ' câu đúng.';
@@ -229,6 +228,10 @@
   skipBtn.addEventListener('click', function () { reveal(null); });
   nextBtn.addEventListener('click', next);
   $('[data-tn-again]').addEventListener('click', start);
+  // Ôn lại thẻ sai: flip the missed cards right here (263:5505)
+  $('[data-tn-review-cta]').addEventListener('click', function () {
+    if (window.TVReview) window.TVReview.show(reviewCards, resultEl, this);
+  });
 
   function openExit() { if (exitDlg.showModal) exitDlg.showModal(); else exitDlg.setAttribute('open', ''); }
   exitDlg.addEventListener('click', function (e) { if (e.target === exitDlg) exitDlg.close(); });   // backdrop
