@@ -1,7 +1,7 @@
 /* Phòng luyện đề · THPT (phong-luyen-de.html)
    URL: phong-luyen-de.html?mon=toan&nhom=c1
-   Subjects › groups (chương / bộ đề) › exams. Desktop picks from the sidebar tree, phones from a
-   bottom sheet. Filters: question type, status, search; sort; "Xem thêm" pages by 20.
+   Subjects › groups (chương / bộ đề) › exams. Desktop: subject tabs + group sidebar, search and sort.
+   Phones: bottom-sheet picker + question-type chips. "Xem thêm" pages by 20.
    The exam bank and the learner's progress below are demo data — replace with the API. */
 (function () {
   var root = document.querySelector('.pld');
@@ -11,27 +11,28 @@
 
   /* ---------- Demo data ---------- */
   function chapters(list) {
-    return list.map(function (name, k) {
-      return { id: 'c' + (k + 1), short: 'Chương ' + (k + 1), name: name, count: 30, kind: 'chapter' };
+    return list.map(function (c, k) {
+      return { id: 'c' + (k + 1), short: 'Chương ' + (k + 1), name: c[0], topic: c[1], count: 30, kind: 'chapter' };
     });
   }
   function sets(on, sch) {
-    var g = [{ id: 'on-tap', short: 'Ôn tập THPT 2026', name: 'Ôn tập THPT 2026', count: on, kind: 'set' }];
-    if (sch) g.push({ id: 'truong-so', short: 'Trường, Sở 2026', name: 'Trường, Sở 2026', count: sch, kind: 'set' });
+    var g = [{ id: 'on-tap', short: 'Ôn tập THPT 2026', name: 'Ôn tập THPT 2026', topic: 'Cấu trúc mới', count: on, kind: 'set' }];
+    if (sch) g.push({ id: 'truong-so', short: 'Trường & Sở 2026', name: 'Trường & Sở 2026', topic: 'Tổng hợp toàn quốc', count: sch, kind: 'set' });
     return g;
   }
   var SUBJECTS = [
     { id: 'toan', name: 'Toán học', short: 'Toán học', icon: 'sub-toan.svg', tint: '#faf1e5', count: 395,
       branches: [
         { label: 'Chuyên đề theo chương', groups: chapters([
-          'Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số',
-          'Vectơ và hệ trục tọa độ trong không gian',
-          'Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm',
-          'Nguyên hàm và tích phân',
-          'Phương pháp tọa độ trong không gian',
-          'Xác suất có điều kiện'
+          ['Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số', 'Ứng dụng đạo hàm'],
+          ['Vectơ và hệ trục tọa độ trong không gian', 'Vectơ & Tọa độ Oxyz'],
+          ['Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm', 'Thống kê mẫu ghép nhóm'],
+          ['Nguyên hàm và tích phân', 'Nguyên hàm & Tích phân'],
+          ['Phương pháp tọa độ trong không gian', 'Mặt phẳng, đường thẳng, mặt cầu'],
+          ['Xác suất có điều kiện', 'Xác suất có điều kiện']
         ]) },
-        { label: 'Bộ đề chuẩn cấu trúc', groups: sets(51, 164) }
+        { label: 'Bộ đề chuẩn cấu trúc', groups: sets(51, 164) },
+        { label: 'Bộ đề học kì 1 · 2', groups: [{ id: 'cuoi-ki-1', short: 'Cuối kì 1', name: 'Cuối kì 1', topic: 'Toán 12', count: 2, kind: 'set' }] }
       ] },
     { id: 'anh', name: 'Tiếng Anh', short: 'Tiếng Anh', icon: 'sub-anh.svg', tint: '#f6effe', count: 80, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(30, 50) }] },
     { id: 'ly', name: 'Vật lí', short: 'Vật lí', icon: 'sub-ly.svg', tint: '#faf1e5', count: 123, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(43, 80) }] },
@@ -46,11 +47,14 @@
   var PROGRESS = {
     'toan/c1/1': { state: 'done', last: 7.5, best: 8.25 },
     'toan/c1/2': { state: 'done', last: 6, best: 6 },
-    'toan/c1/3': { state: 'doing', left: 24 },
-    'toan/c1/11': { state: 'done', last: 7, best: 7.75 },
-    'toan/c1/12': { state: 'done', last: 5.5, best: 6.5 },
-    'toan/c1/21': { state: 'done', last: 8, best: 8 },
-    'toan/c1/22': { state: 'done', last: 6.75, best: 7.25 }
+    'toan/c1/3': { state: 'doing', left: 24, at: 7, of: 12 },
+    'toan/c1/11': { state: 'done', last: 7, best: 8.25 },
+    'toan/c1/12': { state: 'done', last: 7.25, best: 8 },
+    'toan/c1/21': { state: 'done', last: 8, best: 8.25 },
+    'toan/c1/22': { state: 'done', last: 6.75, best: 8 },
+    'toan/c2/1': { state: 'done', last: 7, best: 7 },
+    'toan/on-tap/1': { state: 'done', last: 6.75, best: 7.25 },
+    'toan/on-tap/2': { state: 'done', last: 7.5, best: 7.5 }
   };
   var TYPES = [
     { id: 'all', label: 'Tất cả dạng' },
@@ -59,8 +63,14 @@
     { id: 'short', label: 'Trả lời ngắn' },
     { id: 'full', label: 'Đủ 3 phần' }
   ];
-  var TYPE_LONG = { mc: 'trắc nghiệm nhiều lựa chọn', tf: 'đúng/sai', short: 'trả lời ngắn', full: 'đề đầy đủ 3 phần' };
+  var TYPE_LONG = { mc: 'nhiều lựa chọn', tf: 'đúng/sai', short: 'trả lời ngắn', full: 'đề đầy đủ 3 phần' };
 
+  // Done / in-progress totals of a group, for the sidebar bars
+  function tally(s, g) {
+    var pre = s.id + '/' + g.id + '/', t = { done: 0, doing: 0 };
+    Object.keys(PROGRESS).forEach(function (k) { if (k.indexOf(pre) === 0) t[PROGRESS[k].state]++; });
+    return t;
+  }
   function exams(subject, group) {
     var out = [];
     for (var n = 1; n <= group.count; n++) {
@@ -86,18 +96,20 @@
   function groupsOf(s) { return s.branches.reduce(function (a, b) { return a.concat(b.groups); }, []); }
   function findGroup(s, id) { return groupsOf(s).filter(function (g) { return g.id === id; })[0]; }
   function branchOf(s, g) { return s.branches.filter(function (b) { return b.groups.indexOf(g) > -1; })[0]; }
-  function groupTitle(g) { return g.kind === 'chapter' ? g.short + '. ' + g.name : g.name; }
+  function groupTitle(g) { return g.kind === 'chapter' ? g.short + ': ' + g.name : g.name; }
+  function typeLabel(id) { return TYPES.filter(function (t) { return t.id === id; })[0].label; }
+  function unit() { return group.kind === 'chapter' ? 'chương' : 'bộ đề'; }
   function arrow() { return '<img class="pld-btn__arrow" src="' + IMG + 'ic-arrow-white.svg" width="24" height="24" alt="">'; }
 
   /* ---------- State ---------- */
   var q = new URLSearchParams(location.search);
   var subject = findSubject(q.get('mon')) || SUBJECTS[0];
   var group = findGroup(subject, q.get('nhom')) || groupsOf(subject)[0];
-  var list = [], filter = { type: 'all', status: 'all', q: '', sort: 'order' }, shown = 10, PAGE = 10, MORE = 20;
+  var list = [], filter = { type: 'all', q: '', sort: 'order' }, shown = 10, PAGE = 10, MORE = 20;
   var loadTimer;
 
   var els = {
-    subjects: $('[data-pld-subjects]'), group: $('[data-pld-group]'), types: $('[data-pld-types]'),
+    subjects: $('[data-pld-subjects]'), side: $('[data-pld-side]'), group: $('[data-pld-group]'), types: $('[data-pld-types]'),
     search: $('[data-pld-search]'), sort: $('[data-pld-sort]'), rows: $('[data-pld-rows]'),
     listTitle: $('[data-pld-list-title]'), listCount: $('[data-pld-list-count]'),
     empty: $('[data-pld-empty]'), emptySub: $('[data-pld-empty-sub]'), more: $('[data-pld-more]'), moreLabel: $('[data-pld-more-label]'),
@@ -105,33 +117,47 @@
     sheet: $('[data-pld-sheet]'), tiles: $('[data-pld-tiles]'), sheetGroups: $('[data-pld-sheet-groups]')
   };
 
-  /* ---------- Sidebar (desktop) ---------- */
-  function treeHTML(s, cls) {
-    return s.branches.map(function (b) {
-      var total = b.groups.reduce(function (a, g) { return a + g.count; }, 0);
-      return '<p class="pld-label ' + (cls || '') + '">' + esc(b.label) + ' · ' + total + '</p>' +
-        '<ul class="pld-tree">' + b.groups.map(function (g) {
-          var on = s === subject && g === group;
-          var label = cls ? (g.kind === 'chapter' ? 'Ch.' + g.id.slice(1) + ' · ' + g.name : g.name) : g.short;
-          return '<li><button class="pld-tree__item' + (on ? ' is-active' : '') + '" type="button" data-subject="' + s.id + '" data-group="' + g.id + '"' +
-            (on ? ' aria-current="true"' : '') + '><span>' + esc(label) + '</span><b>' + g.count + '</b></button></li>';
-        }).join('') + '</ul>';
-    }).join('');
+  /* ---------- Subject tabs + group sidebar (desktop) ---------- */
+  function total(b) { return b.groups.reduce(function (a, g) { return a + g.count; }, 0); }
+  function bar(done, doing, n, cls) {
+    return '<span class="pld-prog' + (cls || '') + '" aria-hidden="true"><i style="width:' + done / n * 100 + '%"></i>' +
+      (doing ? '<i class="is-doing" style="width:' + doing / n * 100 + '%"></i>' : '') + '</span>';
   }
-  function renderSide() {
+  function renderTabs() {
     els.subjects.innerHTML = SUBJECTS.map(function (s) {
       var on = s === subject;
-      return '<li>' +
-        '<button class="pld-subject' + (on ? ' is-active' : '') + '" type="button" aria-expanded="' + on + '" data-subject="' + s.id + '" style="--tint:' + s.tint + '">' +
-          '<span class="pld-subject__ic"><img src="' + IMG + s.icon + '" width="22" height="22" alt=""></span>' +
-          '<span class="pld-subject__name">' + esc(s.name) + '</span><span class="pld-count">' + s.count + '</span></button>' +
-        (on ? '<div class="pld-branch">' + treeHTML(s) + '</div>' : '') +
-        '</li>';
+      return '<button class="pld-tab' + (on ? ' is-active' : '') + '" type="button"' + (on ? ' aria-current="true"' : '') + ' data-subject="' + s.id + '">' +
+        esc(s.name) + '<span>' + s.count + '</span></button>';
+    }).join('');
+    // Narrow desktops: keep the chosen tab in view
+    var cur = $('.is-active', els.subjects), box = els.subjects;
+    if (cur.offsetLeft - box.offsetLeft + cur.offsetWidth > box.clientWidth) box.scrollLeft = cur.offsetLeft - box.offsetLeft - 40;
+  }
+  function renderSide() {
+    els.side.innerHTML = subject.branches.map(function (b) {
+      return '<div class="pld-side__group"><p class="pld-side__label">' + esc(b.label) + ' <span>' + total(b) + '</span></p><ul>' +
+        b.groups.map(function (g) {
+          var on = g === group, t = tally(subject, g);
+          return '<li><button class="pld-item' + (on ? ' is-active' : '') + '" type="button"' + (on ? ' aria-current="true"' : '') + ' data-group="' + g.id + '">' +
+            '<span class="pld-item__row"><b>' + esc(g.short) + '</b><span>' + t.done + '/' + g.count + '<span class="sr-only"> đề đã làm</span></span></span>' +
+            '<span class="pld-item__topic">' + esc(g.topic) + '</span>' + bar(t.done, t.doing, g.count) + '</button></li>';
+        }).join('') + '</ul></div>';
     }).join('');
   }
 
   /* ---------- Bottom sheet (phones) ---------- */
   var sheetSubject = subject;
+  function treeHTML(s) {
+    return s.branches.map(function (b) {
+      return '<p class="pld-label pld-label--flush">' + esc(b.label) + ' · ' + total(b) + '</p>' +
+        '<ul class="pld-tree">' + b.groups.map(function (g) {
+          var on = s === subject && g === group;
+          var label = g.kind === 'chapter' ? 'Ch.' + g.id.slice(1) + ' · ' + g.name : g.name;
+          return '<li><button class="pld-tree__item' + (on ? ' is-active' : '') + '" type="button" data-subject="' + s.id + '" data-group="' + g.id + '"' +
+            (on ? ' aria-current="true"' : '') + '><span>' + esc(label) + '</span><b>' + g.count + '</b></button></li>';
+        }).join('') + '</ul>';
+    }).join('');
+  }
   function renderSheet() {
     els.tiles.innerHTML = SUBJECTS.map(function (s) {
       var on = s === sheetSubject;
@@ -139,7 +165,7 @@
         '<span class="pld-subject__ic"><img src="' + IMG + s.icon + '" width="22" height="22" alt=""></span>' +
         '<span class="pld-tile__name">' + esc(s.short) + '</span><span class="pld-tile__count">' + s.count + '</span></button>';
     }).join('');
-    els.sheetGroups.innerHTML = treeHTML(sheetSubject, 'pld-label--flush');
+    els.sheetGroups.innerHTML = treeHTML(sheetSubject);
   }
   function openSheet() {
     sheetSubject = subject; renderSheet();
@@ -151,11 +177,11 @@
 
   /* ---------- Group card ---------- */
   function counts() {
-    var c = { done: 0, doing: null, firstTodo: null, best: null };
+    var c = { done: 0, doing: 0, sum: 0, resume: null, firstTodo: null };
     list.forEach(function (e) {
-      if (e.p.state === 'done') { c.done++; if (c.best === null || e.p.best > c.best) c.best = e.p.best; }
-      else if (e.p.state === 'doing' && !c.doing) c.doing = e;
-      else if (e.p.state === 'todo' && !c.firstTodo) c.firstTodo = e;
+      if (e.p.state === 'done') { c.done++; c.sum += e.p.best; }
+      else if (e.p.state === 'doing') { c.doing++; c.resume = c.resume || e; }
+      else if (!c.firstTodo) c.firstTodo = e;
     });
     return c;
   }
@@ -167,30 +193,26 @@
     })).join(' · ');
   }
   function renderGroup() {
-    var c = counts(), n = list.length, title = groupTitle(group);
-    var fresh = !c.done && !c.doing;
-    els.group.classList.toggle('is-fresh', fresh);
-    if (fresh) {
-      var first = list[0];
-      els.group.innerHTML =
-        '<h3 class="pld-group__title"><span class="pld-group__full">' + esc(title) + '</span><span class="pld-group__short">' + esc(group.name) + '</span></h3>' +
-        '<p class="pld-group__meta">' + esc(makeup()) + '</p>' +
-        '<div class="pld-group__start"><p>Bạn chưa làm đề nào trong ' + (group.kind === 'chapter' ? 'chương' : 'bộ đề') + ' này. Bắt đầu với ' +
-          TYPE_LONG[first.type].replace('trắc nghiệm', 'đề trắc nghiệm') + ', ' + first.minutes + ' phút.</p>' +
-          '<a class="pld-btn" href="#">Bắt đầu · ' + first.name + '</a></div>';
-      return;
-    }
-    var next = c.doing || c.firstTodo, pct = n ? c.done / n * 100 : 0;
+    var c = counts(), n = list.length, fresh = !c.done && !c.doing;
+    var next = c.resume || c.firstTodo;
+    var cta = next
+      ? '<a class="pld-btn" href="#">' + (fresh ? 'Bắt đầu' : 'Làm tiếp') + ' · ' + next.name + '</a>' +
+        '<p>' + (c.resume ? 'Đang làm ' + next.p.at + '/' + next.p.of + ' câu · Còn ' + next.p.left + ' phút' : next.minutes + ' phút · ' + typeLabel(next.type)) + '</p>'
+      : '<a class="pld-btn pld-btn--ghost" href="#">Xem kết quả</a>';
+    var foot = fresh
+      ? '<p class="pld-group__hint">Bạn chưa làm đề nào trong ' + unit() + ' này. Bắt đầu với đề ' +
+          (next.type === 'mc' ? 'trắc nghiệm ' : '') + TYPE_LONG[next.type].replace(/^đề /, '') + ', ' + next.minutes + ' phút.</p>'
+      : '<div class="pld-group__progress">' +
+          '<p class="pld-group__legend"><span>Tiến độ bộ đề</span><b>' + c.done + ' đã xong' + (c.doing ? ' · ' + c.doing + ' đang làm' : '') + ' / ' + n + ' đề</b></p>' +
+          bar(c.done, c.doing, n, ' pld-prog--lg') + '<b class="pld-group__ratio">' + c.done + '/' + n + '</b></div>' +
+        '<dl class="pld-group__stats"><div><dt>Điểm TB</dt><dd>' + (c.done ? (c.sum / c.done).toFixed(1).replace('.', ',') + ' / 10' : '–') + '</dd></div>' +
+          '<div><dt>Đang làm</dt><dd>' + c.doing + ' đề</dd></div></dl>';
     els.group.innerHTML =
-      '<span class="pld-group__ic"><img src="' + IMG + 'ic-folder-white.svg" width="22" height="22" alt=""></span>' +
-      '<div class="pld-group__info">' +
-        '<h3 class="pld-group__title"><span class="pld-group__full">' + esc(title) + '</span><span class="pld-group__short">' + esc(group.name) + '</span></h3>' +
-        '<p class="pld-group__meta">' + esc(makeup()) + '</p>' +
-        '<div class="pld-group__progress"><span class="pld-group__bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + c.done + '"><span style="width:' + pct + '%"></span></span>' +
-          '<b>' + c.done + '/' + n + '<span class="pld-group__unit"> đề đã làm</span></b></div>' +
-      '</div>' +
-      (next ? '<a class="pld-btn pld-group__go" href="#">Làm tiếp · ' + next.name + '</a>'
-            : '<a class="pld-btn pld-btn--ghost pld-group__go" href="#">Xem kết quả</a>');
+      '<div class="pld-group__top"><div class="pld-group__info">' +
+        '<h3 class="pld-group__title"><span class="pld-group__full">' + esc(groupTitle(group)) + '</span><span class="pld-group__short">' + esc(group.name) + '</span></h3>' +
+        '<p class="pld-group__meta">' + esc(makeup()) + '</p></div>' +
+        '<div class="pld-group__cta">' + cta + '</div></div>' +
+      '<div class="pld-group__foot">' + foot + '</div>';
   }
 
   /* ---------- Filters ---------- */
@@ -204,15 +226,13 @@
       return '<button class="pld-chip' + (on ? ' is-active' : '') + '" type="button" aria-pressed="' + on + '" data-type="' + t.id + '">' +
         esc(t.label) + '<span class="pld-chip__n">' + by[t.id] + '</span></button>';
     }).join('');
-    els.search.placeholder = 'Tìm đề trong ' + (group.kind === 'chapter' ? 'chương' : 'bộ đề') + ' này…';
   }
   function filtered() {
     var needle = fold(filter.q.trim());
     var out = list.filter(function (e) {
       if (filter.type !== 'all' && e.type !== filter.type) return false;
-      if (filter.status !== 'all' && e.p.state !== filter.status) return false;
       if (needle) {
-        var hay = fold(e.name + ' ' + TYPES.filter(function (t) { return t.id === e.type; })[0].label);
+        var hay = fold(e.name + ' ' + typeLabel(e.type));
         if (hay.indexOf(needle) < 0 && String(e.n) !== needle) return false;
       }
       return true;
@@ -245,7 +265,7 @@
     return '<li class="pld-row" data-state="' + st + '">' +
       '<span class="pld-row__no" aria-hidden="' + (st !== 'done') + '">' + no + '</span>' +
       '<div class="pld-row__info"><p class="pld-row__name">' + e.name + '</p>' +
-        '<p class="pld-row__meta"><span class="pld-tag">' + esc(TYPES.filter(function (t) { return t.id === e.type; })[0].label) + '</span>' +
+        '<p class="pld-row__meta"><span class="pld-tag">' + esc(typeLabel(e.type)) + '</span>' +
         '<span class="pld-meta pld-meta--parts"><img src="' + IMG + 'ic-quiz.svg" width="13" height="13" alt="">' + e.parts + ' phần</span>' +
         '<span class="pld-meta"><img src="' + IMG + 'ic-clock.svg" width="13" height="13" alt="">' + e.minutes + ' phút</span></p>' +
         '<p class="pld-row__mstatus">' + mstatus + '</p></div>' +
@@ -261,16 +281,14 @@
   }
   function renderList() {
     var rows = filtered(), n = rows.length, show = Math.min(shown, n);
-    var t = TYPES.filter(function (x) { return x.id === filter.type; })[0];
-    els.listTitle.textContent = t.label + ' · ' + n + ' đề';
+    els.listTitle.textContent = 'Danh sách đề · ' + n + ' đề phù hợp';
     els.listCount.textContent = 'Hiển thị ' + show + ' / ' + n;
     els.rows.innerHTML = rows.slice(0, show).map(rowHTML).join('');
     els.empty.hidden = n > 0;
     if (!n) {
       var bits = [];
       if (filter.q.trim()) bits.push('“' + filter.q.trim() + '”');
-      if (filter.type !== 'all') bits.push(t.label);
-      if (filter.status !== 'all') bits.push($('[data-pld-status="' + filter.status + '"]').textContent);
+      if (filter.type !== 'all') bits.push(typeLabel(filter.type));
       els.emptySub.textContent = bits.join(' · ') + ' — ' + group.short + ' có ' + list.length + ' đề';
     }
     var left = n - show;
@@ -286,10 +304,12 @@
   function select(s, g, opts) {
     subject = s; group = g || groupsOf(s)[0];
     list = exams(subject, group);
-    filter.type = 'all'; filter.status = 'all'; filter.q = ''; shown = PAGE;
+    filter.type = 'all'; filter.q = ''; shown = PAGE;
     els.search.value = '';
-    $$('[data-pld-status]').forEach(function (b) { var on = b.dataset.pldStatus === 'all'; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
-    renderSide(); syncPicker(); renderGroup(); renderTypes();
+    var inTabs = els.subjects.contains(document.activeElement), inSide = els.side.contains(document.activeElement);
+    renderTabs(); renderSide(); syncPicker(); renderGroup(); renderTypes();
+    // Re-rendering replaces the pressed button; hand keyboard focus to its successor
+    if (inTabs || inSide) $('.is-active', inTabs ? els.subjects : els.side).focus({ preventScroll: true });
     var u = new URL(location.href); u.searchParams.set('mon', subject.id); u.searchParams.set('nhom', group.id);
     history.replaceState(null, '', u);
     clearTimeout(loadTimer);
@@ -301,12 +321,12 @@
 
   /* ---------- Events ---------- */
   els.subjects.addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (!b) return;
-    var s = findSubject(b.dataset.subject);
-    if (b.classList.contains('pld-subject')) { if (s !== subject) select(s); return; }
-    var g = findGroup(s, b.dataset.group);
-    if (g && g !== group) select(s, g);
+    var b = e.target.closest('[data-subject]');
+    if (b && b.dataset.subject !== subject.id) select(findSubject(b.dataset.subject));
+  });
+  els.side.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-group]');
+    if (b && b.dataset.group !== group.id) select(subject, findGroup(subject, b.dataset.group));
   });
   els.types.addEventListener('click', function (e) {
     var b = e.target.closest('[data-type]');
@@ -314,13 +334,6 @@
     filter.type = b.dataset.type; shown = PAGE;
     $$('[data-type]', els.types).forEach(function (x) { var on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); });
     renderList();
-  });
-  $$('[data-pld-status]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      filter.status = b.dataset.pldStatus; shown = PAGE;
-      $$('[data-pld-status]').forEach(function (x) { var on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); });
-      renderList();
-    });
   });
   els.search.addEventListener('input', function () { filter.q = els.search.value; shown = PAGE; renderList(); });
   els.sort.addEventListener('change', function () { filter.sort = els.sort.value; renderList(); });
@@ -331,8 +344,7 @@
     if (row) { var a = row.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
   });
   $('[data-pld-clear]').addEventListener('click', function () {
-    filter.type = 'all'; filter.status = 'all'; filter.q = ''; shown = PAGE; els.search.value = '';
-    $$('[data-pld-status]').forEach(function (x) { var on = x.dataset.pldStatus === 'all'; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); });
+    filter.type = 'all'; filter.q = ''; shown = PAGE; els.search.value = '';
     renderTypes(); renderList();
   });
 
@@ -348,8 +360,59 @@
       els.picker.focus();
     }
   });
-  // The sheet only makes sense on phones; close it if the screen grows
-  matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) closeSheet(); });
+  // The sheet and type chips are phone-only, search is desktop-only: drop what the new layout can't show
+  matchMedia('(min-width: 1024px)').addEventListener('change', function (m) {
+    if (m.matches) closeSheet();
+    filter.type = 'all'; filter.q = ''; els.search.value = ''; shown = PAGE;
+    renderTypes(); renderList();
+  });
+
+  /* ---------- Room tabs: ‹ › and dots move the row one room at a time, in a loop ---------- */
+  (function () {
+    var row = $('[data-pld-rooms]'), box = $('[data-pld-dots]');
+    if (!row || !box) return;
+    var rooms = $$('.pld-room', row), n = rooms.length, lead = 0, settle = null; // settle() ends the running slide
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+    var dots = rooms.map(function (r, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', 'Chuyển đến ' + $('b', r).textContent);
+      b.addEventListener('click', function () { move(i - lead); });
+      return box.appendChild(b);
+    });
+    function paint() { dots.forEach(function (d, i) { d.classList.toggle('is-active', i === lead); if (i === lead) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); }
+    function ghost(r) { var c = r.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; return c; }
+    // d > 0: next rooms slide in from the right; d < 0: from the left
+    function move(d) {
+      if (settle) settle();
+      if (!d) return;
+      var k = Math.abs(d), now = $$('.pld-room', row), step = now[1].offsetLeft - now[0].offsetLeft, extra;
+      lead = (lead + d + n) % n; paint();
+      if (d > 0) extra = now.slice(0, k).map(function (r) { return row.appendChild(ghost(r)); });
+      else {
+        extra = now.slice(-k).map(ghost); // stand-ins for the rooms leaving on the right
+        now.slice(-k).reverse().forEach(function (r) { row.insertBefore(r, row.firstChild); });
+        extra.forEach(function (g) { row.appendChild(g); });
+      }
+      var anims = [], timer;
+      settle = function () {
+        settle = null; clearTimeout(timer);
+        extra.forEach(function (g) { g.remove(); });
+        if (d > 0) now.slice(0, k).forEach(function (r) { row.appendChild(r); });
+        anims.forEach(function (a) { a.cancel(); });
+        row.classList.remove('is-moving');
+      };
+      if (still.matches || !row.animate) { settle(); return; }
+      row.classList.add('is-moving');
+      var from = d > 0 ? 0 : -k * step, to = d > 0 ? -k * step : 0;
+      anims = $$('.pld-room', row).map(function (r) {
+        return r.animate([{ transform: 'translateX(' + from + 'px)' }, { transform: 'translateX(' + to + 'px)' }], { duration: 600, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'both' });
+      });
+      timer = setTimeout(settle, 600);
+    }
+    $('[data-pld-prev]').addEventListener('click', function () { move(-1); });
+    $('[data-pld-next]').addEventListener('click', function () { move(1); });
+    paint();
+  })();
 
   /* ---------- Desktop account menu in the top bar ---------- */
   var acct = $('[data-tb-account]');
