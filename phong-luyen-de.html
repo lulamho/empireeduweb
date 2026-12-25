@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/phong-luyen-de.css?v=2">
+  <link rel="stylesheet" href="css/phong-luyen-de.css?v=3">
   <script>
     document.documentElement.classList.add('js');
     // Demo auth state (replace with your real session check): ?auth=member|guest or the last state saved by the demo login
@@ -155,7 +155,7 @@
       </div>
     </aside>
 
-  <main class="pld" id="main">
+  <main class="pld" id="main" data-room="thpt">
     <!-- Khách: Phòng luyện đề chỉ mở sau khi đăng nhập -->
     <section class="pld-gate" data-guest-only aria-labelledby="pld-gate-title">
       <div class="pld-gate__card">
@@ -167,67 +167,34 @@
     </section>
 
     <div data-member-only>
-      <!-- 01 · Đầu trang (12345:59861) -->
+      <!-- 01 · Đầu trang (12402:16524) -->
       <section class="pld-hero" aria-labelledby="pld-title">
         <img class="pld-hero__ellipse" src="assets/img/pld/hero-ellipse.svg" width="360" height="360" alt="">
         <div class="pld-hero__decor" aria-hidden="true">
           <img class="pld-deco pld-deco--pencil" src="assets/img/pld/ill-pencil.svg" width="44" height="88" alt="">
-          <img class="pld-deco pld-deco--grad" src="assets/img/pld/ill-grad.svg" width="138" height="129.375" alt="">
-          <img class="pld-deco pld-deco--trophy" src="assets/img/pld/ill-trophy.svg" width="66" height="84.857" alt="">
+          <img class="pld-deco pld-deco--grad" src="assets/img/pld/ill-grad.svg" width="102.4" height="96" alt="">
+          <img class="pld-deco pld-deco--trophy" src="assets/img/pld/ill-trophy.svg" width="49.8" height="64" alt="">
           <img class="pld-deco pld-deco--s1" src="assets/img/pld/sparkle-1.svg" width="26" height="26" alt="">
           <img class="pld-deco pld-deco--s2" src="assets/img/pld/sparkle-2.svg" width="22" height="22" alt="">
           <img class="pld-deco pld-deco--s3" src="assets/img/pld/sparkle-3.svg" width="21" height="21" alt="">
           <img class="pld-deco pld-deco--s4" src="assets/img/pld/sparkle-4.svg" width="28" height="28" alt="">
         </div>
         <div class="pld-wrap pld-hero__inner">
-          <div class="pld-hero__top">
-            <h1 class="pld-hero__title" id="pld-title">Phòng luyện đề</h1>
-            <a class="pld-results" href="#">
-              <span class="pld-results__ic"><img src="assets/img/pld/ic-trophy.svg" width="20" height="20" alt=""></span>
-              <span class="pld-results__text"><b>Kết quả của tôi</b><small data-pld-summary>Đã làm 6 đề · cao nhất 8,25</small></span>
-              <img class="pld-results__go" src="assets/img/pld/ic-arrow-sm.svg" width="16" height="16" alt="">
-            </a>
-          </div>
-          <nav class="pld-rooms" id="pld-rooms" aria-label="Phòng luyện đề" data-pld-rooms>
-            <a class="pld-room pld-room--vact" href="#">
-              <span class="pld-room__ic" aria-hidden="true">V</span>
-              <span class="pld-room__text"><b><span class="pld-room__pre">Phòng </span>V-ACT</b><small>318 đề<span class="pld-room__done"> · đã làm 1</span></small></span>
-              <span class="pld-room__bar" aria-hidden="true"><span style="width:11px"></span></span>
-            </a>
-            <a class="pld-room pld-room--hsa" href="#">
-              <span class="pld-room__ic" aria-hidden="true">H</span>
-              <span class="pld-room__text"><b><span class="pld-room__pre">Phòng </span>HSA</b><small>44 đề<span class="pld-room__done"> · đã làm 0</span></small></span>
-              <span class="pld-room__bar" aria-hidden="true"><span style="width:1px"></span></span>
-            </a>
-            <a class="pld-room pld-room--hsa" href="#">
-              <span class="pld-room__ic" aria-hidden="true">H</span>
-              <span class="pld-room__text"><b><span class="pld-room__pre">Phòng </span>HSA 2</b><small>44 đề<span class="pld-room__done"> · đã làm 0</span></small></span>
-              <span class="pld-room__bar" aria-hidden="true"><span style="width:1px"></span></span>
-            </a>
-            <a class="pld-room is-active" href="#phong-thpt" aria-current="page">
-              <span class="pld-room__ic" aria-hidden="true"><img src="assets/img/pld/ic-book-white.svg" width="20" height="20" alt=""></span>
-              <span class="pld-room__text"><b><span class="pld-room__pre">Phòng </span>THPT</b><small>1052 đề<span class="pld-room__done" data-pld-room-done> · đã làm 6</span></small></span>
-              <span class="pld-room__bar" aria-hidden="true"><span style="width:1px"></span></span>
-            </a>
-          </nav>
-          <!-- Chuyển phòng (12402:16576) -->
-          <div class="pld-slide" data-pld-slide>
-            <button class="promo__arrow" type="button" aria-label="Phòng trước" aria-controls="pld-rooms" data-pld-prev>‹</button>
-            <div class="dots" data-pld-dots></div>
-            <button class="promo__arrow" type="button" aria-label="Phòng sau" aria-controls="pld-rooms" data-pld-next>›</button>
-          </div>
+          <h1 class="pld-hero__title" id="pld-title">Phòng luyện đề</h1>
+          <!-- Phòng: js/phong-luyen-de.js -->
+          <nav class="pld-rooms" aria-label="Chọn phòng" data-pld-rooms></nav>
         </div>
       </section>
 
-      <!-- 02 · Nội dung phòng THPT (12404:16141) -->
-      <section class="pld-room-body" id="phong-thpt" aria-labelledby="pld-room-title">
+      <!-- 02 · Nội dung phòng (THPT 12404:16141 · HSA 12410:16499) -->
+      <section class="pld-room-body" aria-labelledby="pld-room-title">
         <div class="pld-wrap">
           <header class="pld-room-head">
-            <div class="pld-room-head__row"><h2 id="pld-room-title">Phòng luyện đề THPT</h2><span class="pld-room-head__n">1.052 đề</span></div>
-            <p>Ôn thi tốt nghiệp THPT · 9 môn · chuyên đề theo chương và bộ đề chuẩn cấu trúc</p>
+            <div class="pld-room-head__row"><h2 id="pld-room-title" data-pld-room-title>Phòng luyện đề THPT</h2><span class="pld-room-head__n" data-pld-room-count></span></div>
+            <p data-pld-room-sub></p>
           </header>
 
-          <!-- Tab môn học (desktop) -->
+          <!-- Tab môn học / nhóm luyện -->
           <nav class="pld-tabs" aria-label="Môn học" data-pld-subjects></nav>
 
           <div class="pld-layout">
@@ -235,66 +202,54 @@
             <nav class="pld-side" aria-label="Nhóm đề" data-pld-side></nav>
 
             <div class="pld-main">
-              <!-- Di động: nút mở bảng chọn Môn › Nhóm -->
+              <!-- Di động: nút mở bảng chọn nhóm đề -->
               <button class="pld-picker" type="button" aria-haspopup="dialog" aria-controls="pld-sheet" data-pld-picker>
-                <span class="pld-picker__text"><small data-pld-picker-sub>Toán học · Chuyên đề theo chương</small><b data-pld-picker-title>Chương 1 · 30 đề</b></span>
+                <span class="pld-picker__text"><small data-pld-picker-sub></small><b data-pld-picker-title></b></span>
                 <img src="assets/img/pld/ic-chevron-down.svg" width="20" height="20" alt="">
               </button>
 
-              <!-- Thẻ nhóm -->
+              <!-- Thẻ tóm tắt nhóm -->
               <article class="pld-group" data-pld-group aria-live="polite"></article>
 
-              <!-- Di động: dạng câu hỏi -->
-              <div class="pld-chips" role="group" aria-label="Dạng câu hỏi" data-pld-types></div>
-
-              <!-- Ô tìm kiếm (desktop) -->
               <label class="pld-search">
-                <img src="assets/img/pld/ic-search.svg" width="18" height="18" alt="">
+                <i class="pld-ic pld-ic--search" aria-hidden="true"></i>
                 <span class="sr-only">Tìm đề</span>
                 <input type="search" placeholder="Tìm đề (vd: Đề 02)" autocomplete="off" data-pld-search>
               </label>
 
               <!-- Danh sách đề -->
-              <section class="pld-list" aria-labelledby="pld-list-title" data-pld-list>
-                <header class="pld-list__head">
-                  <h3 id="pld-list-title" data-pld-list-title>Danh sách đề · 30 đề phù hợp</h3>
-                  <div class="pld-list__tools">
-                    <p data-pld-list-count>Hiển thị 10 / 30</p>
-                    <label class="pld-sort">
-                      <span>Sắp xếp:</span>
-                      <select data-pld-sort>
-                        <option value="order">Theo thứ tự đề</option>
-                        <option value="todo">Chưa làm trước</option>
-                        <option value="best">Điểm cao nhất</option>
-                      </select>
-                      <img src="assets/img/pld/ic-chevron-down.svg" width="14" height="14" alt="">
-                    </label>
-                  </div>
-                </header>
+              <section class="pld-list" aria-label="Danh sách đề" data-pld-list>
+                <div class="pld-list__head">
+                  <div class="pld-menu" data-pld-menu="status"></div>
+                  <div class="pld-menu" data-pld-menu="sort"></div>
+                </div>
                 <ol class="pld-rows" data-pld-rows></ol>
                 <div class="pld-empty" data-pld-empty hidden>
-                  <span class="pld-empty__ic"><img src="assets/img/pld/ic-search-empty.svg" width="26" height="26" alt=""></span>
+                  <span class="pld-empty__ic"><i class="pld-ic pld-ic--search" aria-hidden="true"></i></span>
                   <p class="pld-empty__title">Không có đề nào khớp bộ lọc</p>
                   <p class="pld-empty__sub" data-pld-empty-sub></p>
                   <button class="pld-btn pld-btn--ghost" type="button" data-pld-clear>Xoá bộ lọc</button>
                 </div>
-                <button class="pld-more" type="button" data-pld-more hidden><span data-pld-more-label>Xem thêm 20 đề</span><img src="assets/img/pld/ic-chevron-down.svg" width="14" height="14" alt=""></button>
+                <!-- Phân trang (12410:16411) -->
+                <footer class="pld-pager" data-pld-pager>
+                  <p role="status" data-pld-range></p>
+                  <nav class="pld-pages" aria-label="Phân trang" data-pld-pages></nav>
+                  <div class="pld-menu pld-menu--up pld-menu--box" data-pld-menu="size"></div>
+                </footer>
               </section>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Di động: bảng chọn Môn › Nhóm (12351:15352) -->
+      <!-- Di động: bảng chọn nhóm đề (12417:16865) -->
       <dialog class="pld-sheet" id="pld-sheet" aria-labelledby="pld-sheet-title" data-pld-sheet>
         <div class="pld-sheet__panel">
           <span class="pld-sheet__grip" aria-hidden="true"></span>
           <div class="pld-sheet__head">
-            <h2 id="pld-sheet-title">Chọn môn và nhóm đề</h2>
-            <button class="pld-sheet__close" type="button" aria-label="Đóng" data-pld-sheet-close><img src="assets/img/pld/ic-close.svg" width="24" height="24" alt=""></button>
+            <h2 id="pld-sheet-title" data-pld-sheet-title></h2>
+            <button class="pld-sheet__close" type="button" data-pld-sheet-close>Đóng</button>
           </div>
-          <p class="pld-label pld-label--flush">Môn học</p>
-          <div class="pld-tiles" role="group" aria-label="Môn học" data-pld-tiles></div>
           <div class="pld-sheet__groups" data-pld-sheet-groups></div>
         </div>
       </dialog>
@@ -439,7 +394,7 @@
   <!-- nav:mobile:end -->
 
   <script src="js/main.js" defer></script>
-  <script src="js/phong-luyen-de.js?v=2" defer></script>
+  <script src="js/phong-luyen-de.js?v=3" defer></script>
 </body>
 </html>
 

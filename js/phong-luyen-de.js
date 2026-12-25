@@ -1,7 +1,7 @@
-/* Phòng luyện đề · THPT (phong-luyen-de.html)
-   URL: phong-luyen-de.html?mon=toan&nhom=c1
-   Subjects › groups (chương / bộ đề) › exams. Desktop: subject tabs + group sidebar, search and sort.
-   Phones: bottom-sheet picker + question-type chips. "Xem thêm" pages by 20.
+/* Phòng luyện đề (phong-luyen-de.html)
+   URL: phong-luyen-de.html?phong=thpt|hsa&mon=toan&nhom=c1
+   Rooms › subjects (tabs) › groups (sidebar, or a bottom sheet on phones) › exams.
+   A room sets data-room on .pld, which picks its colours in css/phong-luyen-de.css.
    The exam bank and the learner's progress below are demo data — replace with the API. */
 (function () {
   var root = document.querySelector('.pld');
@@ -10,76 +10,102 @@
   var IMG = 'assets/img/pld/';
 
   /* ---------- Demo data ---------- */
+  // Room tabs. `open` rooms have content below; the others have no page yet.
+  var TABS = [
+    { id: 'vact', name: 'V-ACT', count: 28, letter: 'V', done: 7 },
+    { id: 'hsa', name: 'HSA', count: 12, letter: 'H', done: 1, open: true },
+    { id: 'thpt', name: 'THPT', count: 64, done: 1, open: true },
+    { id: 'vact-2', name: 'V-ACT', count: 28, letter: 'V', done: 7 },
+    { id: 'hsa-2', name: 'HSA', count: 12, letter: 'H', done: 1 },
+    { id: 'thpt-2', name: 'THPT 2', count: 44, done: 1 }
+  ];
   function chapters(list) {
     return list.map(function (c, k) {
-      return { id: 'c' + (k + 1), short: 'Chương ' + (k + 1), name: c[0], topic: c[1], count: 30, kind: 'chapter' };
+      return { id: 'c' + (k + 1), short: 'Chương ' + (k + 1), title: 'Chương ' + (k + 1) + '. ' + c[0], topic: c[0], count: c[1] };
     });
   }
+  function group(id, name, count, topic) { return { id: id, short: name, title: name, topic: topic, count: count }; }
   function sets(on, sch) {
-    var g = [{ id: 'on-tap', short: 'Ôn tập THPT 2026', name: 'Ôn tập THPT 2026', topic: 'Cấu trúc mới', count: on, kind: 'set' }];
-    if (sch) g.push({ id: 'truong-so', short: 'Trường & Sở 2026', name: 'Trường & Sở 2026', topic: 'Tổng hợp toàn quốc', count: sch, kind: 'set' });
-    return g;
+    var g = [group('on-tap', 'Bộ đề ôn tập THPT 2026', on)];
+    if (sch) g.push(group('truong-so', 'Bộ đề trường, Sở 2026', sch));
+    return [{ label: 'Bộ đề chuẩn cấu trúc THPT', groups: g }];
   }
-  var SUBJECTS = [
-    { id: 'toan', name: 'Toán học', short: 'Toán học', icon: 'sub-toan.svg', tint: '#faf1e5', count: 395,
-      branches: [
-        { label: 'Chuyên đề theo chương', groups: chapters([
-          ['Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số', 'Ứng dụng đạo hàm'],
-          ['Vectơ và hệ trục tọa độ trong không gian', 'Vectơ & Tọa độ Oxyz'],
-          ['Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm', 'Thống kê mẫu ghép nhóm'],
-          ['Nguyên hàm và tích phân', 'Nguyên hàm & Tích phân'],
-          ['Phương pháp tọa độ trong không gian', 'Mặt phẳng, đường thẳng, mặt cầu'],
-          ['Xác suất có điều kiện', 'Xác suất có điều kiện']
-        ]) },
-        { label: 'Bộ đề chuẩn cấu trúc', groups: sets(51, 164) },
-        { label: 'Bộ đề học kì 1 · 2', groups: [{ id: 'cuoi-ki-1', short: 'Cuối kì 1', name: 'Cuối kì 1', topic: 'Toán 12', count: 2, kind: 'set' }] }
-      ] },
-    { id: 'anh', name: 'Tiếng Anh', short: 'Tiếng Anh', icon: 'sub-anh.svg', tint: '#f6effe', count: 80, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(30, 50) }] },
-    { id: 'ly', name: 'Vật lí', short: 'Vật lí', icon: 'sub-ly.svg', tint: '#faf1e5', count: 123, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(43, 80) }] },
-    { id: 'hoa', name: 'Hóa học', short: 'Hóa học', icon: 'sub-hoa.svg', tint: '#e8f0fe', count: 54, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(20, 34) }] },
-    { id: 'sinh', name: 'Sinh học', short: 'Sinh học', icon: 'sub-sinh.svg', tint: '#eaf8f1', count: 67, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(25, 42) }] },
-    { id: 'su', name: 'Lịch sử', short: 'Lịch sử', icon: 'sub-su.svg', tint: '#fbecea', count: 104, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(36, 68) }] },
-    { id: 'dia', name: 'Địa lí', short: 'Địa lí', icon: 'sub-dia.svg', tint: '#e5f5f7', count: 108, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(38, 70) }] },
-    { id: 'gdkt', name: 'GDKT & Pháp luật', short: 'GDKT & PL', icon: 'sub-gdkt.svg', tint: '#fcecf8', count: 99, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(35, 64) }] },
-    { id: 'tin', name: 'Tin học', short: 'Tin học', icon: 'sub-tin.svg', tint: '#e8f0fe', count: 2, branches: [{ label: 'Bộ đề chuẩn cấu trúc', groups: sets(2, 0) }] }
-  ];
-  // The learner's results, by "subject/group/exam number"
-  var PROGRESS = {
-    'toan/c1/1': { state: 'done', last: 7.5, best: 8.25 },
-    'toan/c1/2': { state: 'done', last: 6, best: 6 },
-    'toan/c1/3': { state: 'doing', left: 24, at: 7, of: 12 },
-    'toan/c1/11': { state: 'done', last: 7, best: 8.25 },
-    'toan/c1/12': { state: 'done', last: 7.25, best: 8 },
-    'toan/c1/21': { state: 'done', last: 8, best: 8.25 },
-    'toan/c1/22': { state: 'done', last: 6.75, best: 8 },
-    'toan/c2/1': { state: 'done', last: 7, best: 7 },
-    'toan/on-tap/1': { state: 'done', last: 6.75, best: 7.25 },
-    'toan/on-tap/2': { state: 'done', last: 7.5, best: 7.5 }
+  var ROOMS = {
+    thpt: {
+      title: 'Phòng luyện đề THPT', count: 64, pick: 'Chọn nhóm đề', tabsLabel: 'Môn học', first: 'toan',
+      sub: 'Ôn thi tốt nghiệp THPT · 9 môn · chuyên đề theo chương và bộ đề chuẩn cấu trúc',
+      full: { type: 'full3', parts: 3, minutes: 180 },
+      subjects: [
+        { id: 'toan', name: 'Toán học', count: 46, branches: [
+          { label: 'Chuyên đề theo chương', groups: chapters([
+            ['Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số', 32],
+            ['Vectơ và hệ trục tọa độ trong không gian', 1],
+            ['Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm', 1],
+            ['Nguyên hàm và tích phân', 2],
+            ['Phương pháp tọa độ trong không gian', 2],
+            ['Xác suất có điều kiện', 2]
+          ]) }
+        ].concat(sets(3, 2), [{ label: 'Bộ đề học kì 1', groups: [group('cuoi-ki-1', 'Bộ đề thi cuối kì 1', 1)] }]) },
+        { id: 'anh', name: 'Tiếng Anh', count: 4, branches: sets(2, 2) },
+        { id: 'ly', name: 'Vật lí', count: 3, branches: sets(2, 1) },
+        { id: 'hoa', name: 'Hóa học', count: 2, branches: sets(1, 1) },
+        { id: 'sinh', name: 'Sinh học', count: 2, branches: sets(1, 1) },
+        { id: 'su', name: 'Lịch sử', count: 2, branches: sets(1, 1) },
+        { id: 'dia', name: 'Địa lí', count: 2, branches: sets(1, 1) },
+        { id: 'gdkt', name: 'GD Kinh tế & Pháp luật', count: 2, branches: sets(1, 1) },
+        { id: 'tin', name: 'Tin học', count: 1, branches: sets(1, 0) }
+      ]
+    },
+    hsa: {
+      title: 'Phòng luyện đề HSA', count: 12, pick: 'Chọn thư mục', tabsLabel: 'Nhóm luyện', first: 'kho',
+      sub: 'Đánh giá năng lực ĐHQG Hà Nội · 2 nhóm luyện · đề đủ 8 phần, 195 phút',
+      full: { type: 'full8', parts: 8, minutes: 195 },
+      subjects: [
+        { id: 'page', name: 'Đề thi thử Page', count: 4, branches: [
+          { label: 'Đề thi thử Page', groups: [group('thi-thu', 'Đề thi thử Page', 4, 'Đủ 8 phần · 195 phút')] }
+        ] },
+        { id: 'kho', name: 'Kho đề luyện tập', count: 8, branches: [
+          { label: 'Kho đề luyện tập', groups: [
+            group('tu-luyen', '2K8 - Đề tự luyện', 4, 'Đủ 8 phần · 195 phút'),
+            group('thuc-chien', '2K8 - Đề thực chiến HSA (Sách Rồng)', 4, 'Đủ 8 phần · 195 phút')
+          ] }
+        ] }
+      ]
+    }
   };
-  var TYPES = [
-    { id: 'all', label: 'Tất cả dạng' },
-    { id: 'mc', label: 'Nhiều lựa chọn' },
-    { id: 'tf', label: 'Đúng/Sai' },
-    { id: 'short', label: 'Trả lời ngắn' },
-    { id: 'full', label: 'Đủ 3 phần' }
-  ];
-  var TYPE_LONG = { mc: 'nhiều lựa chọn', tf: 'đúng/sai', short: 'trả lời ngắn', full: 'đề đầy đủ 3 phần' };
+  var TYPES = { mc: 'Nhiều lựa chọn', tf: 'Đúng/Sai', short: 'Trả lời ngắn', full3: 'Đủ 3 phần', full8: 'Đủ 8 phần' };
 
+  // Exam names by "room/subject/group"; groups not listed get "Đề 01", "Đề 02"…
+  var NAMED = {
+    'thpt/toan/c1': (function () {
+      var out = [['[QA] THPT · 10:41'], ['[QA] THPT · 10:30'], ['[QA] THPT · 10:18']];
+      function add(type, label, nums) {
+        nums.forEach(function (n) { out.push(['TOÁN 12 – CHƯƠNG 1. ỨNG DỤNG ĐẠO HÀM – ' + label + ' – ĐỀ ' + pad(n), type, type === 'tf' ? 45 : 60]); });
+      }
+      add('short', 'TRẢ LỜI NGẮN', [3, 1, 2]); add('tf', 'ĐÚNG/SAI', [1, 2]); add('mc', 'NHIỀU LỰA CHỌN', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+      add('short', 'TRẢ LỜI NGẮN', [4, 5, 6, 7, 8, 9, 10]); add('tf', 'ĐÚNG/SAI', [3, 4, 5, 6, 7, 8, 9]);
+      return out;
+    })(),
+    'hsa/kho/tu-luyen': [['[QA] HSA 2027 · 25/11 08:58'], ['[QA] HSA 2027 · 25/11 08:55'], ['ĐỀ TỰ LUYỆN HSA SỐ 27'], ['ĐỀ TỰ LUYỆN HSA SỐ 26']]
+  };
+  // The learner's results, by "room/subject/group" then exam number
+  var RESULTS = { 1: { state: 'done', last: 7.5, best: 8.25 }, 2: { state: 'done', last: 6, best: 6 }, 3: { state: 'doing', left: 24 } };
+  var PROGRESS = { 'thpt/toan/c1': RESULTS, 'hsa/kho/tu-luyen': RESULTS };
+
+  function keyOf(s, g) { return roomId + '/' + s.id + '/' + g.id; }
   // Done / in-progress totals of a group, for the sidebar bars
   function tally(s, g) {
-    var pre = s.id + '/' + g.id + '/', t = { done: 0, doing: 0 };
-    Object.keys(PROGRESS).forEach(function (k) { if (k.indexOf(pre) === 0) t[PROGRESS[k].state]++; });
+    var p = PROGRESS[keyOf(s, g)] || {}, t = { done: 0, doing: 0 };
+    Object.keys(p).forEach(function (k) { t[p[k].state]++; });
     return t;
   }
-  function exams(subject, group) {
-    var out = [];
-    for (var n = 1; n <= group.count; n++) {
-      // A chương has 10 of each part type; a bộ đề has full exams
-      var type = group.kind === 'chapter' ? (n <= 10 ? 'mc' : n <= 20 ? 'tf' : 'short') : 'full';
+  function exams(s, g) {
+    var names = NAMED[keyOf(s, g)] || [], p = PROGRESS[keyOf(s, g)] || {}, out = [];
+    for (var n = 1; n <= g.count; n++) {
+      var e = names[n - 1] || ['Đề ' + pad(n)];
       out.push({
-        n: n, name: 'Đề ' + pad(n), type: type,
-        parts: type === 'full' ? 3 : 1, minutes: type === 'full' ? 90 : 60,
-        p: PROGRESS[subject.id + '/' + group.id + '/' + n] || { state: 'todo' }
+        n: n, name: e[0], type: e[1] || room.full.type, parts: e[1] ? 1 : room.full.parts, minutes: e[2] || room.full.minutes,
+        p: p[n] || { state: 'todo' }
       });
     }
     return out;
@@ -91,328 +117,274 @@
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function score(v) { return (v % 1 ? String(v) : v.toFixed(1)).replace('.', ','); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function fold(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase(); }
-  function findSubject(id) { return SUBJECTS.filter(function (s) { return s.id === id; })[0]; }
+  function fold(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
+  function byId(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
   function groupsOf(s) { return s.branches.reduce(function (a, b) { return a.concat(b.groups); }, []); }
-  function findGroup(s, id) { return groupsOf(s).filter(function (g) { return g.id === id; })[0]; }
   function branchOf(s, g) { return s.branches.filter(function (b) { return b.groups.indexOf(g) > -1; })[0]; }
-  function groupTitle(g) { return g.kind === 'chapter' ? g.short + ': ' + g.name : g.name; }
-  function typeLabel(id) { return TYPES.filter(function (t) { return t.id === id; })[0].label; }
-  function unit() { return group.kind === 'chapter' ? 'chương' : 'bộ đề'; }
-  function arrow() { return '<img class="pld-btn__arrow" src="' + IMG + 'ic-arrow-white.svg" width="24" height="24" alt="">'; }
+  function icon(name) { return '<i class="pld-ic pld-ic--' + name + '" aria-hidden="true"></i>'; }
 
   /* ---------- State ---------- */
-  var q = new URLSearchParams(location.search);
-  var subject = findSubject(q.get('mon')) || SUBJECTS[0];
-  var group = findGroup(subject, q.get('nhom')) || groupsOf(subject)[0];
-  var list = [], filter = { type: 'all', q: '', sort: 'order' }, shown = 10, PAGE = 10, MORE = 20;
-  var loadTimer;
+  var roomId, room, subject, grp, list = [], loadTimer;
+  var view = { status: 'all', sort: 'order', size: 10, q: '', page: 1 };
 
   var els = {
-    subjects: $('[data-pld-subjects]'), side: $('[data-pld-side]'), group: $('[data-pld-group]'), types: $('[data-pld-types]'),
-    search: $('[data-pld-search]'), sort: $('[data-pld-sort]'), rows: $('[data-pld-rows]'),
-    listTitle: $('[data-pld-list-title]'), listCount: $('[data-pld-list-count]'),
-    empty: $('[data-pld-empty]'), emptySub: $('[data-pld-empty-sub]'), more: $('[data-pld-more]'), moreLabel: $('[data-pld-more-label]'),
+    rooms: $('[data-pld-rooms]'), title: $('[data-pld-room-title]'), count: $('[data-pld-room-count]'), sub: $('[data-pld-room-sub]'),
+    subjects: $('[data-pld-subjects]'), side: $('[data-pld-side]'), group: $('[data-pld-group]'), search: $('[data-pld-search]'),
+    list: $('[data-pld-list]'), rows: $('[data-pld-rows]'), empty: $('[data-pld-empty]'), emptySub: $('[data-pld-empty-sub]'),
+    pager: $('[data-pld-pager]'), range: $('[data-pld-range]'), pages: $('[data-pld-pages]'),
     picker: $('[data-pld-picker]'), pickerSub: $('[data-pld-picker-sub]'), pickerTitle: $('[data-pld-picker-title]'),
-    sheet: $('[data-pld-sheet]'), tiles: $('[data-pld-tiles]'), sheetGroups: $('[data-pld-sheet-groups]')
+    sheet: $('[data-pld-sheet]'), sheetTitle: $('[data-pld-sheet-title]'), sheetGroups: $('[data-pld-sheet-groups]')
   };
 
-  /* ---------- Subject tabs + group sidebar (desktop) ---------- */
-  function total(b) { return b.groups.reduce(function (a, g) { return a + g.count; }, 0); }
+  /* ---------- Rooms, subject tabs, group list ---------- */
+  function renderRooms() {
+    els.rooms.innerHTML = TABS.map(function (t) {
+      var on = t.id === roomId;
+      return '<a class="pld-room pld-room--' + t.id.split('-')[0] + (on ? ' is-active' : '') + '" href="' + (t.open ? '?phong=' + t.id : '#') + '"' +
+        (t.open ? ' data-room="' + t.id + '"' : '') + (on ? ' aria-current="page"' : '') + '>' +
+        '<span class="pld-room__top"><span class="pld-room__ic" aria-hidden="true">' + (t.letter || '<img src="' + IMG + 'ic-book-white.svg" width="20" height="20" alt="">') + '</span>' +
+        '<span class="pld-room__text"><b>' + t.name + '</b><small>' + t.count + ' đề</small></span></span>' +
+        '<span class="pld-room__bar" aria-hidden="true"><i style="width:' + t.done + '%"></i></span></a>';
+    }).join('');
+    els.rooms.scrollLeft = 0;
+  }
+  function renderHead() {
+    root.dataset.room = roomId;
+    els.title.textContent = room.title;
+    els.count.textContent = room.count + ' đề';
+    els.sub.textContent = room.sub;
+    document.title = room.title + ' · Empire Team';
+  }
   function bar(done, doing, n, cls) {
     return '<span class="pld-prog' + (cls || '') + '" aria-hidden="true"><i style="width:' + done / n * 100 + '%"></i>' +
       (doing ? '<i class="is-doing" style="width:' + doing / n * 100 + '%"></i>' : '') + '</span>';
   }
   function renderTabs() {
-    els.subjects.innerHTML = SUBJECTS.map(function (s) {
+    els.subjects.setAttribute('aria-label', room.tabsLabel);
+    els.subjects.innerHTML = room.subjects.map(function (s) {
       var on = s === subject;
       return '<button class="pld-tab' + (on ? ' is-active' : '') + '" type="button"' + (on ? ' aria-current="true"' : '') + ' data-subject="' + s.id + '">' +
         esc(s.name) + '<span>' + s.count + '</span></button>';
     }).join('');
-    // Narrow desktops: keep the chosen tab in view
-    var cur = $('.is-active', els.subjects), box = els.subjects;
-    if (cur.offsetLeft - box.offsetLeft + cur.offsetWidth > box.clientWidth) box.scrollLeft = cur.offsetLeft - box.offsetLeft - 40;
+    // Keep the chosen tab in view when the row scrolls
+    var box = els.subjects, cur = $('.is-active', box), b = box.getBoundingClientRect(), c = cur.getBoundingClientRect();
+    if (c.right > b.right || c.left < b.left) box.scrollLeft += c.left - b.left - 24;
   }
-  function renderSide() {
-    els.side.innerHTML = subject.branches.map(function (b) {
-      return '<div class="pld-side__group"><p class="pld-side__label">' + esc(b.label) + ' <span>' + total(b) + '</span></p><ul>' +
+  function groupListHTML() {
+    return subject.branches.map(function (b) {
+      var total = b.groups.reduce(function (a, g) { return a + g.count; }, 0);
+      return '<div class="pld-side__group"><p class="pld-side__label">' + esc(b.label) + ' <span>' + total + '</span></p><ul>' +
         b.groups.map(function (g) {
-          var on = g === group, t = tally(subject, g);
+          var on = g === grp, t = tally(subject, g);
           return '<li><button class="pld-item' + (on ? ' is-active' : '') + '" type="button"' + (on ? ' aria-current="true"' : '') + ' data-group="' + g.id + '">' +
-            '<span class="pld-item__row"><b>' + esc(g.short) + '</b><span>' + t.done + '/' + g.count + '<span class="sr-only"> đề đã làm</span></span></span>' +
-            '<span class="pld-item__topic">' + esc(g.topic) + '</span>' + bar(t.done, t.doing, g.count) + '</button></li>';
+            '<span class="pld-item__row"><b>' + esc(g.short) + '</b><span>' + t.done + '/' + g.count + '</span></span>' +
+            (g.topic ? '<span class="pld-item__topic" title="' + esc(g.topic) + '">' + esc(g.topic) + '</span>' : '') + bar(t.done, t.doing, g.count) + '</button></li>';
         }).join('') + '</ul></div>';
     }).join('');
   }
+  function renderGroups() {
+    var t = tally(subject, grp), html = groupListHTML();
+    els.side.innerHTML = html; els.sheetGroups.innerHTML = html;
+    els.sheetTitle.textContent = room.pick + ' · ' + subject.name;
+    els.pickerSub.textContent = branchOf(subject, grp).label;
+    els.pickerTitle.textContent = grp.short + ' · ' + t.done + '/' + grp.count + ' đề';
+  }
 
-  /* ---------- Bottom sheet (phones) ---------- */
-  var sheetSubject = subject;
-  function treeHTML(s) {
-    return s.branches.map(function (b) {
-      return '<p class="pld-label pld-label--flush">' + esc(b.label) + ' · ' + total(b) + '</p>' +
-        '<ul class="pld-tree">' + b.groups.map(function (g) {
-          var on = s === subject && g === group;
-          var label = g.kind === 'chapter' ? 'Ch.' + g.id.slice(1) + ' · ' + g.name : g.name;
-          return '<li><button class="pld-tree__item' + (on ? ' is-active' : '') + '" type="button" data-subject="' + s.id + '" data-group="' + g.id + '"' +
-            (on ? ' aria-current="true"' : '') + '><span>' + esc(label) + '</span><b>' + g.count + '</b></button></li>';
-        }).join('') + '</ul>';
-    }).join('');
+  /* ---------- Summary card ---------- */
+  function renderCard() {
+    var done = list.filter(function (e) { return e.p.state === 'done'; }), doing = list.filter(function (e) { return e.p.state === 'doing'; }).length, n = list.length;
+    // Điểm TB: average of the latest scores
+    var avg = done.length ? (done.reduce(function (a, e) { return a + e.p.last; }, 0) / done.length).toFixed(1).replace('.', ',') + ' / 10' : '–';
+    els.group.innerHTML = '<h3 class="pld-group__title">' + esc(grp.title) + '</h3>' +
+      '<div class="pld-group__foot"><div class="pld-group__progress">' +
+        '<p class="pld-group__legend"><span>Tiến độ bộ đề</span><b>' + done.length + ' đã xong' + (doing ? ' · ' + doing + ' đang làm' : '') + ' / ' + n + ' đề</b></p>' +
+        bar(done.length, doing, n, ' pld-prog--lg') + '</div>' +
+      '<dl class="pld-group__stats"><div><dt>Điểm TB</dt><dd>' + avg + '</dd></div><div><dt>Đang làm</dt><dd>' + doing + ' đề</dd></div></dl></div>';
   }
-  function renderSheet() {
-    els.tiles.innerHTML = SUBJECTS.map(function (s) {
-      var on = s === sheetSubject;
-      return '<button class="pld-tile' + (on ? ' is-active' : '') + '" type="button" aria-pressed="' + on + '" data-tile="' + s.id + '" style="--tint:' + s.tint + '">' +
-        '<span class="pld-subject__ic"><img src="' + IMG + s.icon + '" width="22" height="22" alt=""></span>' +
-        '<span class="pld-tile__name">' + esc(s.short) + '</span><span class="pld-tile__count">' + s.count + '</span></button>';
-    }).join('');
-    els.sheetGroups.innerHTML = treeHTML(sheetSubject);
-  }
-  function openSheet() {
-    sheetSubject = subject; renderSheet();
-    if (els.sheet.showModal) els.sheet.showModal(); else els.sheet.setAttribute('open', '');
-    var cur = $('.pld-tree__item.is-active', els.sheet) || $('.pld-tile', els.sheet);
-    if (cur) cur.focus();
-  }
-  function closeSheet() { if (els.sheet.open) els.sheet.close(); }
 
-  /* ---------- Group card ---------- */
-  function counts() {
-    var c = { done: 0, doing: 0, sum: 0, resume: null, firstTodo: null };
-    list.forEach(function (e) {
-      if (e.p.state === 'done') { c.done++; c.sum += e.p.best; }
-      else if (e.p.state === 'doing') { c.doing++; c.resume = c.resume || e; }
-      else if (!c.firstTodo) c.firstTodo = e;
+  /* ---------- Menus: Lọc, Sắp xếp, số đề mỗi trang ---------- */
+  var MENUS = {
+    status: { label: 'Lọc:', name: 'Lọc theo trạng thái', options: [['all', 'Tất cả'], ['todo', 'Chưa làm'], ['doing', 'Đang làm dở']],
+      count: function (v) { return v === 'all' ? list.length : list.filter(function (e) { return e.p.state === v; }).length; } },
+    sort: { label: 'Sắp xếp:', name: 'Sắp xếp', options: [['order', 'Theo thứ tự đề'], ['todo', 'Chưa làm trước'], ['best', 'Điểm cao nhất']] },
+    size: { name: 'Số đề mỗi trang', options: [[10, '10 đề / trang'], [20, '20 đề / trang'], [50, '50 đề / trang']] }
+  };
+  function current(key) { return MENUS[key].options.filter(function (o) { return o[0] === view[key]; })[0][1]; }
+  function renderMenu(key) {
+    var m = MENUS[key], box = $('[data-pld-menu="' + key + '"]');
+    box.innerHTML = '<button class="pld-menu__btn" type="button" aria-haspopup="menu" aria-expanded="false">' + (m.label ? '<span>' + m.label + '</span>' : '') +
+        '<b>' + current(key) + '</b><img src="' + IMG + 'ic-chevron-down.svg" width="14" height="14" alt=""></button>' +
+      '<div class="pld-menu__list" role="menu" aria-label="' + m.name + '" hidden>' + m.options.map(function (o) {
+        return '<button class="pld-menu__opt" type="button" role="menuitemradio" tabindex="-1" aria-checked="' + (o[0] === view[key]) + '" data-value="' + o[0] + '">' + o[1] +
+          (m.count ? '<span>' + m.count(o[0]) + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
+  }
+  function renderMenus() { Object.keys(MENUS).forEach(renderMenu); }
+  function openMenu(box, on, focus) {
+    $$('.pld-menu').forEach(function (b) {
+      var open = on && b === box;
+      $('.pld-menu__btn', b).setAttribute('aria-expanded', open); $('.pld-menu__list', b).hidden = !open;
     });
-    return c;
+    if (focus) $(on ? '[aria-checked="true"]' : '.pld-menu__btn', box).focus();
   }
-  function makeup() {
-    var by = {};
-    list.forEach(function (e) { by[e.type] = (by[e.type] || 0) + 1; });
-    return [list.length + ' đề'].concat(['mc', 'tf', 'short', 'full'].filter(function (t) { return by[t]; }).map(function (t) {
-      return by[t] + ' ' + TYPE_LONG[t];
-    })).join(' · ');
-  }
-  function renderGroup() {
-    var c = counts(), n = list.length, fresh = !c.done && !c.doing;
-    var next = c.resume || c.firstTodo;
-    var cta = next
-      ? '<a class="pld-btn" href="#">' + (fresh ? 'Bắt đầu' : 'Làm tiếp') + ' · ' + next.name + '</a>' +
-        '<p>' + (c.resume ? 'Đang làm ' + next.p.at + '/' + next.p.of + ' câu · Còn ' + next.p.left + ' phút' : next.minutes + ' phút · ' + typeLabel(next.type)) + '</p>'
-      : '<a class="pld-btn pld-btn--ghost" href="#">Xem kết quả</a>';
-    var foot = fresh
-      ? '<p class="pld-group__hint">Bạn chưa làm đề nào trong ' + unit() + ' này. Bắt đầu với đề ' +
-          (next.type === 'mc' ? 'trắc nghiệm ' : '') + TYPE_LONG[next.type].replace(/^đề /, '') + ', ' + next.minutes + ' phút.</p>'
-      : '<div class="pld-group__progress">' +
-          '<p class="pld-group__legend"><span>Tiến độ bộ đề</span><b>' + c.done + ' đã xong' + (c.doing ? ' · ' + c.doing + ' đang làm' : '') + ' / ' + n + ' đề</b></p>' +
-          bar(c.done, c.doing, n, ' pld-prog--lg') + '<b class="pld-group__ratio">' + c.done + '/' + n + '</b></div>' +
-        '<dl class="pld-group__stats"><div><dt>Điểm TB</dt><dd>' + (c.done ? (c.sum / c.done).toFixed(1).replace('.', ',') + ' / 10' : '–') + '</dd></div>' +
-          '<div><dt>Đang làm</dt><dd>' + c.doing + ' đề</dd></div></dl>';
-    els.group.innerHTML =
-      '<div class="pld-group__top"><div class="pld-group__info">' +
-        '<h3 class="pld-group__title"><span class="pld-group__full">' + esc(groupTitle(group)) + '</span><span class="pld-group__short">' + esc(group.name) + '</span></h3>' +
-        '<p class="pld-group__meta">' + esc(makeup()) + '</p></div>' +
-        '<div class="pld-group__cta">' + cta + '</div></div>' +
-      '<div class="pld-group__foot">' + foot + '</div>';
-  }
-
-  /* ---------- Filters ---------- */
-  function renderTypes() {
-    var by = { all: list.length };
-    list.forEach(function (e) { by[e.type] = (by[e.type] || 0) + 1; });
-    var types = TYPES.filter(function (t) { return by[t.id]; });
-    if (!by[filter.type]) filter.type = 'all';
-    els.types.innerHTML = types.map(function (t) {
-      var on = t.id === filter.type;
-      return '<button class="pld-chip' + (on ? ' is-active' : '') + '" type="button" aria-pressed="' + on + '" data-type="' + t.id + '">' +
-        esc(t.label) + '<span class="pld-chip__n">' + by[t.id] + '</span></button>';
-    }).join('');
-  }
-  function filtered() {
-    var needle = fold(filter.q.trim());
-    var out = list.filter(function (e) {
-      if (filter.type !== 'all' && e.type !== filter.type) return false;
-      if (needle) {
-        var hay = fold(e.name + ' ' + typeLabel(e.type));
-        if (hay.indexOf(needle) < 0 && String(e.n) !== needle) return false;
-      }
-      return true;
-    });
-    var rank = { doing: 0, todo: 1, done: 2 };
-    if (filter.sort === 'todo') out.sort(function (a, b) { return rank[a.p.state] - rank[b.p.state] || a.n - b.n; });
-    if (filter.sort === 'best') out.sort(function (a, b) { return (b.p.best || -1) - (a.p.best || -1) || a.n - b.n; });
-    return out;
-  }
+  root.addEventListener('click', function (e) {
+    var box = e.target.closest('.pld-menu');
+    if (!box) return;
+    var opt = e.target.closest('.pld-menu__opt'), key = box.dataset.pldMenu;
+    if (opt) {
+      view[key] = key === 'size' ? Number(opt.dataset.value) : opt.dataset.value; view.page = 1;
+      renderMenu(key); renderList(); $('.pld-menu__btn', box).focus();
+    } else if (e.target.closest('.pld-menu__btn')) openMenu(box, $('.pld-menu__list', box).hidden, true);
+  });
+  root.addEventListener('keydown', function (e) {
+    var box = e.target.closest('.pld-menu');
+    if (!box || $('.pld-menu__list', box).hidden) return;
+    var opts = $$('.pld-menu__opt', box), i = opts.indexOf(document.activeElement), n = opts.length;
+    var to = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); opts[to].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); openMenu(box, false, true); }
+    else if (e.key === 'Tab') openMenu(box, false);
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.pld-menu')) openMenu(null, false); });
 
   /* ---------- List ---------- */
+  function filtered() {
+    var needle = fold(view.q.trim()), num = /^(?:de\s*)?0*(\d+)$/.exec(needle);
+    var out = list.filter(function (e) {
+      if (view.status !== 'all' && e.p.state !== view.status) return false;
+      // "02" or "Đề 02" finds row 02 as well as names that contain it
+      return !needle || (num && e.n === Number(num[1])) || fold(e.name + ' ' + TYPES[e.type]).indexOf(needle) > -1;
+    });
+    var rank = { doing: 0, todo: 1, done: 2 };
+    if (view.sort === 'todo') out.sort(function (a, b) { return rank[a.p.state] - rank[b.p.state] || a.n - b.n; });
+    if (view.sort === 'best') out.sort(function (a, b) { return (b.p.best || -1) - (a.p.best || -1) || a.n - b.n; });
+    return out;
+  }
   function rowHTML(e) {
-    var p = e.p, st = p.state === 'todo' ? 'todo' : p.state;
-    var no = st === 'done'
-      ? '<img src="' + IMG + 'ic-check-circle.svg" width="20" height="20" alt="Đã làm">'
-      : pad(e.n);
-    var mstatus = st === 'done' ? 'Cao nhất ' + score(p.best) + ' · gần nhất ' + score(p.last)
-      : st === 'doing' ? 'Đang làm dở · còn ' + p.left + '\'' : 'Chưa làm';
-    var aside;
-    if (st === 'done') {
-      aside = '<div class="pld-row__scores"><span class="pld-score"><b>' + score(p.last) + '</b>Gần nhất</span>' +
-        '<span class="pld-score pld-score--best"><b>' + score(p.best) + '</b>Cao nhất</span></div>' +
-        '<a class="pld-pill" href="#"><img src="' + IMG + 'ic-folder.svg" width="14" height="14" alt="">PDF<span class="sr-only"> ' + e.name + '</span></a>' +
-        '<a class="pld-pill" href="#"><img src="' + IMG + 'ic-video.svg" width="14" height="14" alt="">Video<span class="sr-only"> chữa ' + e.name + '</span></a>';
-    } else {
-      aside = '<p class="pld-row__status">' + (st === 'doing' ? 'Đang làm dở · còn ' + p.left + ' phút' : 'Chưa làm') + '</p>';
-    }
-    var btn = st === 'done' ? '<a class="pld-btn pld-btn--ghost pld-btn--sm" href="#">Làm lại<span class="sr-only"> ' + e.name + '</span></a>'
-      : '<a class="pld-btn" href="#">' + (st === 'doing' ? 'Làm tiếp' : 'Vào thi') + '<span class="sr-only"> ' + e.name + '</span>' + arrow() + '</a>';
+    var p = e.p, st = p.state, sr = '<span class="sr-only"> ' + esc(e.name) + '</span>';
+    var aside = st === 'done'
+      ? '<div class="pld-row__scores"><span class="pld-score"><b>' + score(p.last) + '</b>Gần nhất</span><span class="pld-score pld-score--best"><b>' + score(p.best) + '</b>Cao nhất</span></div>' +
+        '<div class="pld-row__docs"><a class="pld-pill" href="#">' + icon('folder') + 'PDF' + sr + '</a><a class="pld-pill" href="#">' + icon('video') + 'Video' + sr + '</a></div>'
+      : '<p class="pld-row__status">' + (st === 'doing' ? 'Đang làm dở · còn ' + p.left + ' phút' : 'Chưa làm') + '</p>';
+    var btn = st === 'done' ? '<a class="pld-btn pld-btn--ghost" href="#">Làm lại' + sr + '</a>'
+      : '<a class="pld-btn" href="#">' + (st === 'doing' ? 'Làm tiếp' : 'Vào thi') + sr + '<img class="pld-btn__arrow" src="' + IMG + 'ic-arrow-white.svg" width="24" height="24" alt=""></a>';
     return '<li class="pld-row" data-state="' + st + '">' +
-      '<span class="pld-row__no" aria-hidden="' + (st !== 'done') + '">' + no + '</span>' +
-      '<div class="pld-row__info"><p class="pld-row__name">' + e.name + '</p>' +
-        '<p class="pld-row__meta"><span class="pld-tag">' + esc(typeLabel(e.type)) + '</span>' +
-        '<span class="pld-meta pld-meta--parts"><img src="' + IMG + 'ic-quiz.svg" width="13" height="13" alt="">' + e.parts + ' phần</span>' +
-        '<span class="pld-meta"><img src="' + IMG + 'ic-clock.svg" width="13" height="13" alt="">' + e.minutes + ' phút</span></p>' +
-        '<p class="pld-row__mstatus">' + mstatus + '</p></div>' +
+      '<span class="pld-row__no">' + (st === 'done' ? '<img src="' + IMG + 'ic-check-circle.svg" width="20" height="20" alt="Đã làm">' : pad(e.n)) + '</span>' +
+      '<div class="pld-row__info"><p class="pld-row__name">' + esc(e.name) + '</p>' +
+        '<p class="pld-row__meta"><span class="pld-tag">' + TYPES[e.type] + '</span>' +
+        '<span class="pld-meta pld-meta--parts">' + icon('quiz') + e.parts + ' phần</span><span class="pld-meta pld-meta--time">' + icon('clock') + e.minutes + ' phút</span></p>' +
+        '<p class="pld-row__mstatus">' + (st === 'done' ? 'Cao nhất ' + score(p.best) + ' · gần nhất ' + score(p.last) : st === 'doing' ? 'Đang làm dở · còn ' + p.left + '\'' : 'Chưa làm') + '</p></div>' +
       aside + btn + '</li>';
   }
   function skeleton() {
-    els.rows.innerHTML = new Array(5).join('.').split('.').map(function () {
-      return '<li class="pld-row pld-row--skeleton" aria-hidden="true"><span class="pld-sk pld-sk--no"></span>' +
-        '<span class="pld-sk__text"><span class="pld-sk pld-sk--a"></span><span class="pld-sk pld-sk--b"></span></span><span class="pld-sk pld-sk--btn"></span></li>';
-    }).join('');
-    els.empty.hidden = true; els.more.hidden = true;
-    els.listCount.textContent = 'Đang tải…';
+    var row = '<li class="pld-row pld-row--skeleton" aria-hidden="true"><span class="pld-sk pld-sk--no"></span>' +
+      '<span class="pld-sk__text"><span class="pld-sk pld-sk--a"></span><span class="pld-sk pld-sk--b"></span></span><span class="pld-sk pld-sk--btn"></span></li>';
+    els.rows.innerHTML = new Array(Math.min(5, list.length) + 1).join(row);
+    els.empty.hidden = true; els.pager.hidden = true;
+  }
+  // 1 2 3 4 5, or 1 … 4 5 6 … 12 when there are many
+  function pageNumbers(p, n) {
+    var out = [];
+    for (var i = 1; i <= n; i++) {
+      if (n <= 5 || i === 1 || i === n || Math.abs(i - p) <= 1) out.push(i);
+      else if (out[out.length - 1] !== 0) out.push(0);
+    }
+    return out;
   }
   function renderList() {
-    var rows = filtered(), n = rows.length, show = Math.min(shown, n);
-    els.listTitle.textContent = 'Danh sách đề · ' + n + ' đề phù hợp';
-    els.listCount.textContent = 'Hiển thị ' + show + ' / ' + n;
-    els.rows.innerHTML = rows.slice(0, show).map(rowHTML).join('');
-    els.empty.hidden = n > 0;
+    var rows = filtered(), n = rows.length, last = Math.max(1, Math.ceil(n / view.size));
+    view.page = Math.min(view.page, last);
+    var from = (view.page - 1) * view.size, to = Math.min(from + view.size, n), p = view.page;
+    els.rows.innerHTML = rows.slice(from, to).map(rowHTML).join('');
+    els.empty.hidden = n > 0; els.pager.hidden = !n;
     if (!n) {
       var bits = [];
-      if (filter.q.trim()) bits.push('“' + filter.q.trim() + '”');
-      if (filter.type !== 'all') bits.push(typeLabel(filter.type));
-      els.emptySub.textContent = bits.join(' · ') + ' — ' + group.short + ' có ' + list.length + ' đề';
+      if (view.q.trim()) bits.push('“' + view.q.trim() + '”');
+      if (view.status !== 'all') bits.push(current('status'));
+      els.emptySub.textContent = bits.join(' · ') + ' — ' + grp.short + ' có ' + list.length + ' đề';
+      return;
     }
-    var left = n - show;
-    els.more.hidden = left <= 0;
-    els.moreLabel.textContent = 'Xem thêm ' + Math.min(MORE, left) + ' đề';
+    var r = (from + 1) + '–' + to;
+    els.range.innerHTML = '<span class="is-long">Hiển thị ' + r + ' trong ' + n + ' đề</span><span class="is-short">' + r + ' / ' + n + ' đề</span>';
+    els.pages.innerHTML =
+      '<button class="pld-page" type="button" data-page="' + (p - 1) + '" aria-label="Trang trước"' + (p === 1 ? ' disabled' : '') + '>' + icon('chevron') + '</button>' +
+      pageNumbers(p, last).map(function (i) {
+        return i ? '<button class="pld-page' + (i === p ? ' is-active' : '') + '" type="button" data-page="' + i + '" aria-label="Trang ' + i + '"' + (i === p ? ' aria-current="page"' : '') + '>' + i + '</button>'
+          : '<span class="pld-page pld-page--gap" aria-hidden="true">…</span>';
+      }).join('') +
+      '<button class="pld-page pld-page--next" type="button" data-page="' + (p + 1) + '" aria-label="Trang sau"' + (p === last ? ' disabled' : '') + '>' + icon('chevron') + '</button>';
   }
 
-  /* ---------- Choosing ---------- */
-  function syncPicker() {
-    els.pickerSub.textContent = subject.name + ' · ' + branchOf(subject, group).label;
-    els.pickerTitle.textContent = group.short + ' · ' + group.count + ' đề';
-  }
-  function select(s, g, opts) {
-    subject = s; group = g || groupsOf(s)[0];
-    list = exams(subject, group);
-    filter.type = 'all'; filter.q = ''; shown = PAGE;
-    els.search.value = '';
-    var inTabs = els.subjects.contains(document.activeElement), inSide = els.side.contains(document.activeElement);
-    renderTabs(); renderSide(); syncPicker(); renderGroup(); renderTypes();
-    // Re-rendering replaces the pressed button; hand keyboard focus to its successor
-    if (inTabs || inSide) $('.is-active', inTabs ? els.subjects : els.side).focus({ preventScroll: true });
-    var u = new URL(location.href); u.searchParams.set('mon', subject.id); u.searchParams.set('nhom', group.id);
-    history.replaceState(null, '', u);
+  /* ---------- Choosing a room / subject / group ---------- */
+  function show(rid, sid, gid, opts) {
+    opts = opts || {};
+    // Re-rendering replaces the pressed control; remember where to hand keyboard focus back
+    var focusIn = [els.rooms, els.subjects, els.side].filter(function (el) { return el.contains(document.activeElement); })[0];
+    var newRoom = rid !== roomId;
+    roomId = rid; room = ROOMS[rid];
+    subject = byId(room.subjects, sid) || byId(room.subjects, room.first);
+    grp = byId(groupsOf(subject), gid) || groupsOf(subject)[0];
+    list = exams(subject, grp);
+    view.status = 'all'; view.sort = 'order'; view.q = ''; view.page = 1; els.search.value = '';
+    if (newRoom) { renderRooms(); renderHead(); }
+    renderTabs(); renderGroups(); renderCard(); renderMenus();
+    if (focusIn) $('.is-active', focusIn).focus({ preventScroll: true });
+    if (!opts.fromHistory) {
+      var u = new URL(location.href);
+      u.searchParams.set('phong', roomId); u.searchParams.set('mon', subject.id); u.searchParams.set('nhom', grp.id);
+      history[newRoom && !opts.instant ? 'pushState' : 'replaceState'](null, '', u);
+    }
     clearTimeout(loadTimer);
-    if (opts && opts.instant) { renderList(); return; }
-    // Only the list shows a skeleton while a group loads; sidebar and card stay put
+    if (opts.instant) { renderList(); return; }
+    // Only the list shows a skeleton while a group loads
     skeleton();
     loadTimer = setTimeout(renderList, 260);
   }
+  function fromURL(opts) {
+    var q = new URLSearchParams(location.search), r = q.get('phong');
+    show(Object.prototype.hasOwnProperty.call(ROOMS, r) ? r : 'thpt', q.get('mon'), q.get('nhom'), opts);
+  }
 
   /* ---------- Events ---------- */
+  els.rooms.addEventListener('click', function (e) {
+    var a = e.target.closest('.pld-room');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); // rooms without a page yet stay put
+    if (a.dataset.room && a.dataset.room !== roomId) show(a.dataset.room);
+  });
+  window.addEventListener('popstate', function () { fromURL({ fromHistory: true, instant: true }); });
   els.subjects.addEventListener('click', function (e) {
     var b = e.target.closest('[data-subject]');
-    if (b && b.dataset.subject !== subject.id) select(findSubject(b.dataset.subject));
+    if (b && b.dataset.subject !== subject.id) show(roomId, b.dataset.subject);
   });
   els.side.addEventListener('click', function (e) {
     var b = e.target.closest('[data-group]');
-    if (b && b.dataset.group !== group.id) select(subject, findGroup(subject, b.dataset.group));
+    if (b && b.dataset.group !== grp.id) show(roomId, subject.id, b.dataset.group);
   });
-  els.types.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-type]');
+  els.search.addEventListener('input', function () { view.q = els.search.value; view.page = 1; renderList(); });
+  els.pages.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
     if (!b) return;
-    filter.type = b.dataset.type; shown = PAGE;
-    $$('[data-type]', els.types).forEach(function (x) { var on = x === b; x.classList.toggle('is-active', on); x.setAttribute('aria-pressed', on); });
-    renderList();
-  });
-  els.search.addEventListener('input', function () { filter.q = els.search.value; shown = PAGE; renderList(); });
-  els.sort.addEventListener('change', function () { filter.sort = els.sort.value; renderList(); });
-  els.more.addEventListener('click', function () {
-    var first = shown;
-    shown += MORE; renderList();
-    var row = els.rows.children[first];
-    if (row) { var a = row.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+    view.page = Number(b.dataset.page); renderList();
+    $('.is-active', els.pages).focus({ preventScroll: true });
+    els.list.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   $('[data-pld-clear]').addEventListener('click', function () {
-    filter.type = 'all'; filter.q = ''; shown = PAGE; els.search.value = '';
-    renderTypes(); renderList();
+    view.status = 'all'; view.q = ''; view.page = 1; els.search.value = '';
+    renderMenu('status'); renderList(); els.search.focus({ preventScroll: true });
   });
 
-  els.picker.addEventListener('click', openSheet);
+  /* ---------- Bottom sheet (phones) ---------- */
+  function closeSheet() { if (els.sheet.open) els.sheet.close(); }
+  els.picker.addEventListener('click', function () { els.sheet.showModal(); $('.is-active', els.sheet).focus(); });
   els.sheet.addEventListener('click', function (e) {
     if (e.target === els.sheet || e.target.closest('[data-pld-sheet-close]')) { closeSheet(); return; }
-    var tile = e.target.closest('[data-tile]');
-    if (tile) { sheetSubject = findSubject(tile.dataset.tile); renderSheet(); $('[data-tile="' + sheetSubject.id + '"]', els.sheet).focus(); return; }
-    var item = e.target.closest('[data-group]');
-    if (item) {
-      var s = findSubject(item.dataset.subject);
-      closeSheet(); select(s, findGroup(s, item.dataset.group));
-      els.picker.focus();
-    }
+    var b = e.target.closest('[data-group]');
+    if (!b) return;
+    closeSheet(); els.picker.focus({ preventScroll: true });
+    if (b.dataset.group !== grp.id) show(roomId, subject.id, b.dataset.group);
   });
-  // The sheet and type chips are phone-only, search is desktop-only: drop what the new layout can't show
-  matchMedia('(min-width: 1024px)').addEventListener('change', function (m) {
-    if (m.matches) closeSheet();
-    filter.type = 'all'; filter.q = ''; els.search.value = ''; shown = PAGE;
-    renderTypes(); renderList();
-  });
-
-  /* ---------- Room tabs: ‹ › and dots move the row one room at a time, in a loop ---------- */
-  (function () {
-    var row = $('[data-pld-rooms]'), box = $('[data-pld-dots]');
-    if (!row || !box) return;
-    var rooms = $$('.pld-room', row), n = rooms.length, lead = 0, settle = null; // settle() ends the running slide
-    var still = matchMedia('(prefers-reduced-motion: reduce)');
-    var dots = rooms.map(function (r, i) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', 'Chuyển đến ' + $('b', r).textContent);
-      b.addEventListener('click', function () { move(i - lead); });
-      return box.appendChild(b);
-    });
-    function paint() { dots.forEach(function (d, i) { d.classList.toggle('is-active', i === lead); if (i === lead) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); }
-    function ghost(r) { var c = r.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; return c; }
-    // d > 0: next rooms slide in from the right; d < 0: from the left
-    function move(d) {
-      if (settle) settle();
-      if (!d) return;
-      var k = Math.abs(d), now = $$('.pld-room', row), step = now[1].offsetLeft - now[0].offsetLeft, extra;
-      lead = (lead + d + n) % n; paint();
-      if (d > 0) extra = now.slice(0, k).map(function (r) { return row.appendChild(ghost(r)); });
-      else {
-        extra = now.slice(-k).map(ghost); // stand-ins for the rooms leaving on the right
-        now.slice(-k).reverse().forEach(function (r) { row.insertBefore(r, row.firstChild); });
-        extra.forEach(function (g) { row.appendChild(g); });
-      }
-      var anims = [], timer;
-      settle = function () {
-        settle = null; clearTimeout(timer);
-        extra.forEach(function (g) { g.remove(); });
-        if (d > 0) now.slice(0, k).forEach(function (r) { row.appendChild(r); });
-        anims.forEach(function (a) { a.cancel(); });
-        row.classList.remove('is-moving');
-      };
-      if (still.matches || !row.animate) { settle(); return; }
-      row.classList.add('is-moving');
-      var from = d > 0 ? 0 : -k * step, to = d > 0 ? -k * step : 0;
-      anims = $$('.pld-room', row).map(function (r) {
-        return r.animate([{ transform: 'translateX(' + from + 'px)' }, { transform: 'translateX(' + to + 'px)' }], { duration: 600, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'both' });
-      });
-      timer = setTimeout(settle, 600);
-    }
-    $('[data-pld-prev]').addEventListener('click', function () { move(-1); });
-    $('[data-pld-next]').addEventListener('click', function () { move(1); });
-    paint();
-  })();
+  matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) closeSheet(); });
 
   /* ---------- Desktop account menu in the top bar ---------- */
   var acct = $('[data-tb-account]');
@@ -425,5 +397,5 @@
     document.addEventListener('authchange', function () { setOpen(false); });
   }
 
-  select(subject, group, { instant: true });
+  fromURL({ instant: true });
 })();
