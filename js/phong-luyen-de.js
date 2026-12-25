@@ -1,5 +1,5 @@
 /* Phòng luyện đề (phong-luyen-de.html)
-   URL: phong-luyen-de.html?phong=thpt|hsa&mon=toan&nhom=c1
+   URL: phong-luyen-de.html?phong=thpt|hsa&mon=toan&nhom=c1&loc=da-lam (loc only for "Đã làm")
    Rooms › subjects (tabs) › groups (sidebar, or a bottom sheet on phones) › exams.
    A room sets data-room on .pld, which picks its colours in css/phong-luyen-de.css.
    The exam bank and the learner's progress below are demo data — replace with the API. */
@@ -82,8 +82,9 @@
       function add(type, label, nums) {
         nums.forEach(function (n) { out.push(['TOÁN 12 – CHƯƠNG 1. ỨNG DỤNG ĐẠO HÀM – ' + label + ' – ĐỀ ' + pad(n), type, type === 'tf' ? 45 : 60]); });
       }
-      add('short', 'TRẢ LỜI NGẮN', [3, 1, 2]); add('tf', 'ĐÚNG/SAI', [1, 2]); add('mc', 'NHIỀU LỰA CHỌN', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-      add('short', 'TRẢ LỜI NGẮN', [4, 5, 6, 7, 8, 9, 10]); add('tf', 'ĐÚNG/SAI', [3, 4, 5, 6, 7, 8, 9]);
+      add('short', 'TRẢ LỜI NGẮN', [3, 1, 2]); add('tf', 'ĐÚNG/SAI', [1, 2]); add('mc', 'NHIỀU LỰA CHỌN', [1, 2, 3, 4]);
+      add('tf', 'ĐÚNG/SAI', [3]); add('mc', 'NHIỀU LỰA CHỌN', [5, 6, 7, 8, 9, 10]);
+      add('short', 'TRẢ LỜI NGẮN', [4, 5, 6, 7, 8, 9, 10]); add('tf', 'ĐÚNG/SAI', [4, 5, 6, 7, 8, 9]);
       return out;
     })(),
     'hsa/kho/tu-luyen': [['[QA] HSA 2027 · 25/11 08:58'], ['[QA] HSA 2027 · 25/11 08:55'], ['ĐỀ TỰ LUYỆN HSA SỐ 27'], ['ĐỀ TỰ LUYỆN HSA SỐ 26']]
@@ -125,12 +126,13 @@
 
   /* ---------- State ---------- */
   var roomId, room, subject, grp, list = [], loadTimer;
-  var view = { status: 'all', sort: 'order', size: 10, q: '', page: 1 };
+  var view = { filter: 'todo', size: 10, q: '', page: 1 };
 
   var els = {
     rooms: $('[data-pld-rooms]'), title: $('[data-pld-room-title]'), count: $('[data-pld-room-count]'), sub: $('[data-pld-room-sub]'),
     subjects: $('[data-pld-subjects]'), side: $('[data-pld-side]'), group: $('[data-pld-group]'), search: $('[data-pld-search]'),
-    list: $('[data-pld-list]'), rows: $('[data-pld-rows]'), empty: $('[data-pld-empty]'), emptySub: $('[data-pld-empty-sub]'),
+    list: $('[data-pld-list]'), rows: $('[data-pld-rows]'), filter: $('[data-pld-filter]'), size: $('[data-pld-size]'),
+    empty: $('[data-pld-empty]'), emptyTitle: $('[data-pld-empty-title]'), emptySub: $('[data-pld-empty-sub]'), emptyBtn: $('[data-pld-empty-btn]'),
     pager: $('[data-pld-pager]'), range: $('[data-pld-range]'), pages: $('[data-pld-pages]'),
     picker: $('[data-pld-picker]'), pickerSub: $('[data-pld-picker-sub]'), pickerTitle: $('[data-pld-picker-title]'),
     sheet: $('[data-pld-sheet]'), sheetTitle: $('[data-pld-sheet-title]'), sheetGroups: $('[data-pld-sheet-groups]')
@@ -202,63 +204,82 @@
       '<dl class="pld-group__stats"><div><dt>Điểm TB</dt><dd>' + avg + '</dd></div><div><dt>Đang làm</dt><dd>' + doing + ' đề</dd></div></dl></div>';
   }
 
-  /* ---------- Menus: Lọc, Sắp xếp, số đề mỗi trang ---------- */
-  var MENUS = {
-    status: { label: 'Lọc:', name: 'Lọc theo trạng thái', options: [['all', 'Tất cả'], ['todo', 'Chưa làm'], ['doing', 'Đang làm dở']],
-      count: function (v) { return v === 'all' ? list.length : list.filter(function (e) { return e.p.state === v; }).length; } },
-    sort: { label: 'Sắp xếp:', name: 'Sắp xếp', options: [['order', 'Theo thứ tự đề'], ['todo', 'Chưa làm trước'], ['best', 'Điểm cao nhất']] },
-    size: { name: 'Số đề mỗi trang', options: [[10, '10 đề / trang'], [20, '20 đề / trang'], [50, '50 đề / trang']] }
-  };
-  function current(key) { return MENUS[key].options.filter(function (o) { return o[0] === view[key]; })[0][1]; }
-  function renderMenu(key) {
-    var m = MENUS[key], box = $('[data-pld-menu="' + key + '"]');
-    box.innerHTML = '<button class="pld-menu__btn" type="button" aria-haspopup="menu" aria-expanded="false">' + (m.label ? '<span>' + m.label + '</span>' : '') +
-        '<b>' + current(key) + '</b><img src="' + IMG + 'ic-chevron-down.svg" width="14" height="14" alt=""></button>' +
-      '<div class="pld-menu__list" role="menu" aria-label="' + m.name + '" hidden>' + m.options.map(function (o) {
-        return '<button class="pld-menu__opt" type="button" role="menuitemradio" tabindex="-1" aria-checked="' + (o[0] === view[key]) + '" data-value="' + o[0] + '">' + o[1] +
-          (m.count ? '<span>' + m.count(o[0]) + '</span>' : '') + '</button>';
+  /* ---------- Số đề mỗi trang ---------- */
+  var SIZES = [10, 20, 50];
+  function renderSize() {
+    els.size.innerHTML = '<button class="pld-menu__btn" type="button" aria-haspopup="menu" aria-expanded="false">' + view.size + ' đề / trang' +
+        '<img src="' + IMG + 'ic-chevron-down.svg" width="14" height="14" alt=""></button>' +
+      '<div class="pld-menu__list" role="menu" aria-label="Số đề mỗi trang" hidden>' + SIZES.map(function (n) {
+        return '<button class="pld-menu__opt" type="button" role="menuitemradio" tabindex="-1" aria-checked="' + (n === view.size) + '" data-value="' + n + '">' + n + ' đề / trang</button>';
       }).join('') + '</div>';
   }
-  function renderMenus() { Object.keys(MENUS).forEach(renderMenu); }
-  function openMenu(box, on, focus) {
-    $$('.pld-menu').forEach(function (b) {
-      var open = on && b === box;
-      $('.pld-menu__btn', b).setAttribute('aria-expanded', open); $('.pld-menu__list', b).hidden = !open;
-    });
-    if (focus) $(on ? '[aria-checked="true"]' : '.pld-menu__btn', box).focus();
+  function sizeOpen() { return !$('.pld-menu__list', els.size).hidden; }
+  function openSize(on, focus) {
+    $('.pld-menu__btn', els.size).setAttribute('aria-expanded', on); $('.pld-menu__list', els.size).hidden = !on;
+    if (focus) $(on ? '[aria-checked="true"]' : '.pld-menu__btn', els.size).focus();
   }
-  root.addEventListener('click', function (e) {
-    var box = e.target.closest('.pld-menu');
-    if (!box) return;
-    var opt = e.target.closest('.pld-menu__opt'), key = box.dataset.pldMenu;
+  els.size.addEventListener('click', function (e) {
+    var opt = e.target.closest('.pld-menu__opt');
     if (opt) {
-      view[key] = key === 'size' ? Number(opt.dataset.value) : opt.dataset.value; view.page = 1;
-      renderMenu(key); renderList(); $('.pld-menu__btn', box).focus();
-    } else if (e.target.closest('.pld-menu__btn')) openMenu(box, $('.pld-menu__list', box).hidden, true);
+      view.size = Number(opt.dataset.value); view.page = 1;
+      renderSize(); renderList(); $('.pld-menu__btn', els.size).focus();
+    } else if (e.target.closest('.pld-menu__btn')) openSize(!sizeOpen(), true);
   });
-  root.addEventListener('keydown', function (e) {
-    var box = e.target.closest('.pld-menu');
-    if (!box || $('.pld-menu__list', box).hidden) return;
-    var opts = $$('.pld-menu__opt', box), i = opts.indexOf(document.activeElement), n = opts.length;
+  els.size.addEventListener('keydown', function (e) {
+    if (!sizeOpen()) return;
+    var opts = $$('.pld-menu__opt', els.size), i = opts.indexOf(document.activeElement), n = opts.length;
     var to = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
     if (to !== undefined) { e.preventDefault(); opts[to].focus(); }
-    else if (e.key === 'Escape') { e.preventDefault(); openMenu(box, false, true); }
-    else if (e.key === 'Tab') openMenu(box, false);
+    else if (e.key === 'Escape') { e.preventDefault(); openSize(false, true); }
+    else if (e.key === 'Tab') openSize(false);
   });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.pld-menu')) openMenu(null, false); });
+  document.addEventListener('click', function (e) { if (!els.size.contains(e.target) && sizeOpen()) openSize(false); });
+
+  /* ---------- Lọc: Chưa làm / Đã làm ---------- */
+  var FILTERS = { todo: 'Chưa làm', done: 'Đã làm' };
+  function other() { return view.filter === 'todo' ? 'done' : 'todo'; }
+  // "Đã làm" also holds unfinished exams, and lists them first. Rows are numbered within each side.
+  function inFilter(f) {
+    var out = list.filter(function (e) { return (e.p.state === 'todo') === (f === 'todo'); });
+    if (f === 'done') out.sort(function (a, b) { return (b.p.state === 'doing') - (a.p.state === 'doing') || a.n - b.n; });
+    out.forEach(function (e, i) { e.no = i + 1; });
+    return out;
+  }
+  function setFilter(f) {
+    view.filter = f; view.page = 1;
+    els.filter.dataset.pldFilter = f;
+    $$('[data-filter]', els.filter).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === f); });
+  }
+  function saveURL(push) {
+    var u = new URL(location.href), q = u.searchParams;
+    q.set('phong', roomId); q.set('mon', subject.id); q.set('nhom', grp.id);
+    if (view.filter === 'done') q.set('loc', 'da-lam'); else q.delete('loc');
+    history[push ? 'pushState' : 'replaceState'](null, '', u);
+  }
+  function chooseFilter(f) {
+    if (f === view.filter) return;
+    clearTimeout(loadTimer); setFilter(f); saveURL(); renderList();
+  }
+  els.filter.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-filter]');
+    if (b) chooseFilter(b.dataset.filter);
+  });
 
   /* ---------- List ---------- */
-  function filtered() {
+  function matches(f) {
     var needle = fold(view.q.trim()), num = /^(?:de\s*)?0*(\d+)$/.exec(needle);
-    var out = list.filter(function (e) {
-      if (view.status !== 'all' && e.p.state !== view.status) return false;
-      // "02" or "Đề 02" finds row 02 as well as names that contain it
-      return !needle || (num && e.n === Number(num[1])) || fold(e.name + ' ' + TYPES[e.type]).indexOf(needle) > -1;
+    // "02" or "Đề 02" finds row 02 as well as names that contain it
+    return inFilter(f).filter(function (e) {
+      return !needle || (num && e.no === Number(num[1])) || fold(e.name + ' ' + TYPES[e.type]).indexOf(needle) > -1;
     });
-    var rank = { doing: 0, todo: 1, done: 2 };
-    if (view.sort === 'todo') out.sort(function (a, b) { return rank[a.p.state] - rank[b.p.state] || a.n - b.n; });
-    if (view.sort === 'best') out.sort(function (a, b) { return (b.p.best || -1) - (a.p.best || -1) || a.n - b.n; });
-    return out;
+  }
+  function renderEmpty() {
+    var q = view.q.trim(), n = q ? matches(other()).length : 0, side = FILTERS[other()];
+    var t = q ? ['Không có đề nào khớp', '“' + q + '” không có trong mục ' + FILTERS[view.filter] + ' của ' + grp.short, n ? 'Xem ' + n + ' đề ở mục ' + side : 'Xoá tìm kiếm']
+      : view.filter === 'done' ? ['Chưa có đề nào đã làm', 'Đề đã nộp hoặc đang làm dở sẽ hiện ở đây', 'Xem đề chưa làm']
+      : ['Bạn đã làm hết đề trong nhóm này', 'Xem lại điểm hoặc làm lại để cải thiện kết quả', 'Xem đề đã làm'];
+    els.emptyTitle.textContent = t[0]; els.emptySub.textContent = t[1]; els.emptyBtn.textContent = t[2];
+    els.emptyBtn.dataset.action = q && !n ? 'clear' : 'switch';
   }
   function rowHTML(e) {
     var p = e.p, st = p.state, sr = '<span class="sr-only"> ' + esc(e.name) + '</span>';
@@ -269,7 +290,7 @@
     var btn = st === 'done' ? '<a class="pld-btn pld-btn--ghost" href="#">Làm lại' + sr + '</a>'
       : '<a class="pld-btn" href="#">' + (st === 'doing' ? 'Làm tiếp' : 'Vào thi') + sr + '<img class="pld-btn__arrow" src="' + IMG + 'ic-arrow-white.svg" width="24" height="24" alt=""></a>';
     return '<li class="pld-row" data-state="' + st + '">' +
-      '<span class="pld-row__no">' + (st === 'done' ? '<img src="' + IMG + 'ic-check-circle.svg" width="20" height="20" alt="Đã làm">' : pad(e.n)) + '</span>' +
+      '<span class="pld-row__no">' + (st === 'done' ? '<img src="' + IMG + 'ic-check-circle.svg" width="20" height="20" alt="Đã làm">' : pad(e.no)) + '</span>' +
       '<div class="pld-row__info"><p class="pld-row__name">' + esc(e.name) + '</p>' +
         '<p class="pld-row__meta"><span class="pld-tag">' + TYPES[e.type] + '</span>' +
         '<span class="pld-meta pld-meta--parts">' + icon('quiz') + e.parts + ' phần</span><span class="pld-meta pld-meta--time">' + icon('clock') + e.minutes + ' phút</span></p>' +
@@ -279,7 +300,7 @@
   function skeleton() {
     var row = '<li class="pld-row pld-row--skeleton" aria-hidden="true"><span class="pld-sk pld-sk--no"></span>' +
       '<span class="pld-sk__text"><span class="pld-sk pld-sk--a"></span><span class="pld-sk pld-sk--b"></span></span><span class="pld-sk pld-sk--btn"></span></li>';
-    els.rows.innerHTML = new Array(Math.min(5, list.length) + 1).join(row);
+    els.rows.innerHTML = new Array(Math.min(5, inFilter(view.filter).length || 1) + 1).join(row);
     els.empty.hidden = true; els.pager.hidden = true;
   }
   // 1 2 3 4 5, or 1 … 4 5 6 … 12 when there are many
@@ -292,19 +313,13 @@
     return out;
   }
   function renderList() {
-    var rows = filtered(), n = rows.length, last = Math.max(1, Math.ceil(n / view.size));
+    var rows = matches(view.filter), n = rows.length, last = Math.max(1, Math.ceil(n / view.size));
     view.page = Math.min(view.page, last);
     var from = (view.page - 1) * view.size, to = Math.min(from + view.size, n), p = view.page;
     els.rows.innerHTML = rows.slice(from, to).map(rowHTML).join('');
     els.empty.hidden = n > 0; els.pager.hidden = !n;
-    if (!n) {
-      var bits = [];
-      if (view.q.trim()) bits.push('“' + view.q.trim() + '”');
-      if (view.status !== 'all') bits.push(current('status'));
-      els.emptySub.textContent = bits.join(' · ') + ' — ' + grp.short + ' có ' + list.length + ' đề';
-      return;
-    }
-    var r = (from + 1) + '–' + to;
+    if (!n) { renderEmpty(); return; }
+    var r = to - from > 1 ? (from + 1) + '–' + to : to;
     els.range.innerHTML = '<span class="is-long">Hiển thị ' + r + ' trong ' + n + ' đề</span><span class="is-short">' + r + ' / ' + n + ' đề</span>';
     els.pages.innerHTML =
       '<button class="pld-page" type="button" data-page="' + (p - 1) + '" aria-label="Trang trước"' + (p === 1 ? ' disabled' : '') + '>' + icon('chevron') + '</button>' +
@@ -325,15 +340,11 @@
     subject = byId(room.subjects, sid) || byId(room.subjects, room.first);
     grp = byId(groupsOf(subject), gid) || groupsOf(subject)[0];
     list = exams(subject, grp);
-    view.status = 'all'; view.sort = 'order'; view.q = ''; view.page = 1; els.search.value = '';
+    view.q = ''; els.search.value = ''; setFilter(opts.filter || 'todo');
     if (newRoom) { renderRooms(); renderHead(); }
-    renderTabs(); renderGroups(); renderCard(); renderMenus();
+    renderTabs(); renderGroups(); renderCard();
     if (focusIn) $('.is-active', focusIn).focus({ preventScroll: true });
-    if (!opts.fromHistory) {
-      var u = new URL(location.href);
-      u.searchParams.set('phong', roomId); u.searchParams.set('mon', subject.id); u.searchParams.set('nhom', grp.id);
-      history[newRoom && !opts.instant ? 'pushState' : 'replaceState'](null, '', u);
-    }
+    if (!opts.fromHistory) saveURL(newRoom && !opts.instant);
     clearTimeout(loadTimer);
     if (opts.instant) { renderList(); return; }
     // Only the list shows a skeleton while a group loads
@@ -342,6 +353,7 @@
   }
   function fromURL(opts) {
     var q = new URLSearchParams(location.search), r = q.get('phong');
+    opts.filter = q.get('loc') === 'da-lam' ? 'done' : 'todo';
     show(Object.prototype.hasOwnProperty.call(ROOMS, r) ? r : 'thpt', q.get('mon'), q.get('nhom'), opts);
   }
 
@@ -369,9 +381,9 @@
     $('.is-active', els.pages).focus({ preventScroll: true });
     els.list.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
-  $('[data-pld-clear]').addEventListener('click', function () {
-    view.status = 'all'; view.q = ''; view.page = 1; els.search.value = '';
-    renderMenu('status'); renderList(); els.search.focus({ preventScroll: true });
+  els.emptyBtn.addEventListener('click', function () {
+    if (els.emptyBtn.dataset.action === 'switch') { chooseFilter(other()); $('[aria-pressed="true"]', els.filter).focus({ preventScroll: true }); return; }
+    view.q = ''; view.page = 1; els.search.value = ''; renderList(); els.search.focus({ preventScroll: true });
   });
 
   /* ---------- Bottom sheet (phones) ---------- */
@@ -397,5 +409,6 @@
     document.addEventListener('authchange', function () { setOpen(false); });
   }
 
+  renderSize();
   fromURL({ instant: true });
 })();

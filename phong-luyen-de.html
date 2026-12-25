@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/phong-luyen-de.css?v=3">
+  <link rel="stylesheet" href="css/phong-luyen-de.css?v=4">
   <script>
     document.documentElement.classList.add('js');
     // Demo auth state (replace with your real session check): ?auth=member|guest or the last state saved by the demo login
@@ -220,21 +220,25 @@
               <!-- Danh sách đề -->
               <section class="pld-list" aria-label="Danh sách đề" data-pld-list>
                 <div class="pld-list__head">
-                  <div class="pld-menu" data-pld-menu="status"></div>
-                  <div class="pld-menu" data-pld-menu="sort"></div>
+                  <!-- Lọc: Chưa làm / Đã làm (12404:16856) -->
+                  <span class="pld-filter__label" id="pld-filter-label">Lọc:</span>
+                  <div class="pld-seg" role="group" aria-labelledby="pld-filter-label" data-pld-filter="todo">
+                    <button class="pld-seg__btn" type="button" aria-pressed="true" data-filter="todo">Chưa làm</button>
+                    <button class="pld-seg__btn" type="button" aria-pressed="false" data-filter="done">Đã làm</button>
+                  </div>
                 </div>
                 <ol class="pld-rows" data-pld-rows></ol>
                 <div class="pld-empty" data-pld-empty hidden>
                   <span class="pld-empty__ic"><i class="pld-ic pld-ic--search" aria-hidden="true"></i></span>
-                  <p class="pld-empty__title">Không có đề nào khớp bộ lọc</p>
+                  <p class="pld-empty__title" data-pld-empty-title></p>
                   <p class="pld-empty__sub" data-pld-empty-sub></p>
-                  <button class="pld-btn pld-btn--ghost" type="button" data-pld-clear>Xoá bộ lọc</button>
+                  <button class="pld-btn pld-btn--ghost" type="button" data-pld-empty-btn></button>
                 </div>
                 <!-- Phân trang (12410:16411) -->
                 <footer class="pld-pager" data-pld-pager>
                   <p role="status" data-pld-range></p>
                   <nav class="pld-pages" aria-label="Phân trang" data-pld-pages></nav>
-                  <div class="pld-menu pld-menu--up pld-menu--box" data-pld-menu="size"></div>
+                  <div class="pld-menu" data-pld-size></div>
                 </footer>
               </section>
             </div>
@@ -394,7 +398,7 @@
   <!-- nav:mobile:end -->
 
   <script src="js/main.js" defer></script>
-  <script src="js/phong-luyen-de.js?v=3" defer></script>
+  <script src="js/phong-luyen-de.js?v=4" defer></script>
 </body>
 </html>
 
