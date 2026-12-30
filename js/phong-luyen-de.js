@@ -398,17 +398,6 @@
   });
   matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) closeSheet(); });
 
-  /* ---------- Desktop account menu in the top bar ---------- */
-  var acct = $('[data-tb-account]');
-  if (acct) {
-    var toggle = $('[data-tb-account-toggle]', acct), menu = $('.tb-account__menu', acct);
-    var setOpen = function (on) { toggle.setAttribute('aria-expanded', on); menu.hidden = !on; };
-    toggle.addEventListener('click', function () { setOpen(menu.hidden); if (!menu.hidden) menu.querySelector('.menu-link').focus(); });
-    document.addEventListener('click', function (e) { if (!menu.hidden && !acct.contains(e.target)) setOpen(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
-    document.addEventListener('authchange', function () { setOpen(false); });
-  }
-
   renderSize();
   fromURL({ instant: true });
 })();
