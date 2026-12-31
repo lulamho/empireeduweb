@@ -176,7 +176,7 @@
      turn = { a: the page being turned, b: the page under it, t: 0 lying flat … 1 turned over, lean: -1 top corner … 1 bottom corner } */
   var TIME = 600; // ms for a whole turn
   var ZOOMS = [.75, 1, 1.25, 1.5, 2], zoom = 1, pan = { x: 0, y: 0 };
-  var cards = [], box = { w: 0, h: 0, W: 1, H: 1 }, book = null, turn = null, shift = 0, frame = 0;
+  var cards = [], box = { w: 0, h: 0, W: 1, H: 1 }, book = null, turn = null, shift = { x: 0, y: 0 }, frame = 0;
 
   function measure() {
     box.w = els.stage.clientWidth; box.h = els.stage.clientHeight;
@@ -244,7 +244,7 @@
     var W = box.W, a = turn ? turn.a : page, b = turn ? turn.b : page, t = turn ? turn.t : 0, left = mix(edges(a), edges(b), t);
     var top = Math.max((box.h - box.H) / 2, zoom > 1 ? 24 : -1e4) + pan.y;
     book.el.style.width = W + 'px'; book.el.style.height = box.H + 'px';
-    book.el.style.transform = 'translate(' + Math.round((box.w - W) / 2 + pan.x + shift) + 'px,' + Math.round(top) + 'px)';
+    book.el.style.transform = 'translate(' + Math.round((box.w - W) / 2 + pan.x + shift.x) + 'px,' + Math.round(top + shift.y) + 'px)';
     book.edge1.style.opacity = clamp(left, 0, 1); book.edge2.style.opacity = clamp(left - 1, 0, 1);
     cards.forEach(function (c) {
       var on = c.n === a || c.n === b, st = c.el.style;
@@ -256,7 +256,7 @@
     bend(cards[a - 1].el, W, box.H, t, turn ? turn.lean : 0);
   }
   // Ends any turn at once; call paint() after it
-  function settle() { cancelAnimationFrame(frame); frame = 0; turn = null; shift = 0; }
+  function settle() { cancelAnimationFrame(frame); frame = 0; turn = null; shift = { x: 0, y: 0 }; }
   // Finishes the turn from wherever it is. After a swipe the page is already moving, so it only slows down.
   function run(swiped) {
     cancelAnimationFrame(frame);
@@ -267,7 +267,7 @@
       start = start || now;
       var k = clamp((now - start) / ms, 0, 1), e = swiped ? 1 - Math.pow(1 - k, 3) : k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
       if (turn) turn.t = mix(t0, t1, e);
-      shift = s0 * (1 - e);
+      shift = { x: s0.x * (1 - e), y: s0.y * (1 - e) };
       if (k < 1) frame = requestAnimationFrame(step); else settle();
       paint();
     });
@@ -308,7 +308,8 @@
     pan.x = clamp(pan.x, -mx, mx); pan.y = clamp(pan.y, -my, 0);
   }
 
-  /* ---------- Swipe ---------- */
+  /* ---------- Swipe and scroll ----------
+     Up or left turns to the next page, down or right to the previous one. */
   var drag = null, lastTap = null;
   function point(e) { return { x: e.clientX, y: e.clientY, t: e.timeStamp }; }
   function drop() {
@@ -322,26 +323,26 @@
     if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
     if (!e.isPrimary) { cancelDrag(); return; } // second finger: a pinch
     if (window.visualViewport && visualViewport.scale > 1.01) return; // pinched in: the browser pans
-    drag = { id: e.pointerId, a: point(e), last: [point(e)], dx: 0, on: false, book: !!e.target.closest('.tl-book'), pan: { x: pan.x, y: pan.y } };
+    drag = { id: e.pointerId, a: point(e), last: [point(e)], axis: 'x', by: 0, on: false, book: !!e.target.closest('.tl-book'), pan: { x: pan.x, y: pan.y } };
   });
   els.stage.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     var dx = e.clientX - drag.a.x, dy = e.clientY - drag.a.y;
     if (!drag.on) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
-      if (zoom <= 1 && Math.abs(dy) > Math.abs(dx)) { if (e.pointerType !== 'mouse') drag = null; return; } // a vertical scroll
       var r = book.el.getBoundingClientRect();
       drag.lean = clamp((drag.a.y - r.top) / r.height * 2 - 1, -1, 1); // where the page was taken hold of
-      drag.on = true; drag.a.x += zoom <= 1 ? Math.sign(dx) * 6 : 0; dx = e.clientX - drag.a.x;
+      drag.on = true; drag.axis = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x'; // the first few pixels decide the direction
+      if (zoom <= 1) drag.a[drag.axis] += Math.sign(drag.axis === 'y' ? dy : dx) * 6;
       settle();
       els.stage.setPointerCapture(e.pointerId); els.stage.classList.add('is-dragging');
     }
     if (zoom > 1) { pan.x = drag.pan.x + dx; pan.y = drag.pan.y + dy; limitPan(); paint(); return; }
     // The fold follows the finger. No page on that side: the book gives a little instead.
-    var to = page + (dx < 0 ? 1 : -1), far = clamp(Math.abs(dx) / box.W, 0, 1);
-    drag.dx = dx; turn = null; shift = 0;
-    if (!cards[to - 1]) shift = dx * .12;
-    else if (dx) { turn = turnTo(to, drag.lean); turn.t = Math.abs(turn.t - far); }
+    var by = drag.by = point(e)[drag.axis] - drag.a[drag.axis], to = page + (by < 0 ? 1 : -1);
+    settle();
+    if (!cards[to - 1]) shift[drag.axis] = by * .12;
+    else if (by) { turn = turnTo(to, drag.lean); turn.t = Math.abs(turn.t - clamp(Math.abs(by) / box.W, 0, 1)); }
     drag.last.push(point(e)); if (drag.last.length > 5) drag.last.shift();
     paint();
   });
@@ -350,8 +351,8 @@
     var d = drop();
     if (!d.on) { tap(e, d.book); return; }
     if (zoom > 1) return;
-    var a = d.last[0], ms = e.timeStamp - a.t, v = ms > 0 && ms < 200 ? (e.clientX - a.x) / ms : 0; // px/ms at release
-    var dir = d.dx < 0 ? 1 : -1, far = Math.abs(d.dx) > box.W * .24, flick = Math.abs(v) > .4 && v * dir < 0 && Math.abs(d.dx) > 12;
+    var a = d.last[0], ms = e.timeStamp - a.t, v = ms > 0 && ms < 200 ? (point(e)[d.axis] - a[d.axis]) / ms : 0; // px/ms at release
+    var dir = d.by < 0 ? 1 : -1, far = Math.abs(d.by) > box.W * .24, flick = Math.abs(v) > .4 && v * dir < 0 && Math.abs(d.by) > 12;
     var back = Math.abs(v) > .4 && v * dir > 0; // pulled back before letting go
     if (turn && (far || flick) && !back) { page += dir; syncPage(); }
     run(true);
@@ -366,23 +367,34 @@
     var b = els.stage.getBoundingClientRect();
     setZoom(zoom > 1 ? 1 : 2, { x: e.clientX - b.left - b.width / 2, y: e.clientY - b.top - b.height / 2 });
   }
-  // Trackpads: a sideways two-finger swipe turns one page
-  var wheel = { sum: 0, t: 0, lock: false };
+  // Mouse wheel and trackpad: one scroll turns one page. A trackpad keeps sending ever smaller steps after the fingers lift,
+  // so the rest of a scroll is ignored until it pauses, turns around, or (still going when the page has landed) stops slowing down.
+  var wheel = { sum: 0, t: 0, dir: 0, size: 0, steady: 0, turned: 0 }, scrolled = -1e4;
+  addEventListener('scroll', function () { scrolled = performance.now(); }, { passive: true });
   els.stage.addEventListener('wheel', function (e) {
-    if (e.ctrlKey) return;
+    if (e.ctrlKey || !e.cancelable) return;
     if (zoom > 1) { e.preventDefault(); pan.x -= e.deltaX; pan.y -= e.deltaY; settle(); limitPan(); paint(); return; }
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    var now = e.timeStamp, d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 24 : 1), dir = Math.sign(d), size = Math.abs(d);
+    if (!d || (!els.full.open && now - scrolled < 160)) return; // the page itself is scrolling past
+    var gap = now - wheel.t;
+    wheel.steady = gap < 160 && size >= wheel.size ? wheel.steady + 1 : 0;
+    if (gap > 600 || dir !== Math.sign(wheel.sum)) wheel.sum = 0;
+    if (gap > 160 || dir !== wheel.dir || (now - wheel.turned > TIME && size > 24 && wheel.steady > 1)) wheel.dir = 0;
+    wheel.t = now; wheel.size = size;
+    if (wheel.dir) { e.preventDefault(); return; }
+    if (!cards[page - 1 + dir]) return; // first or last page: scroll the page as usual
     e.preventDefault();
-    if (e.timeStamp - wheel.t > 160) { wheel.sum = 0; wheel.lock = false; }
-    wheel.t = e.timeStamp;
-    if (wheel.lock) return;
-    wheel.sum += e.deltaX;
-    if (Math.abs(wheel.sum) > 40) { wheel.lock = true; go(page + Math.sign(wheel.sum)); }
+    wheel.sum += d;
+    if (Math.abs(wheel.sum) < 30) return;
+    wheel.sum = 0; wheel.dir = dir; wheel.turned = now; wheel.steady = 0;
+    go(page + dir);
   }, { passive: false });
   if (window.visualViewport) visualViewport.addEventListener('resize', function () { els.stage.classList.toggle('is-pinched', visualViewport.scale > 1.01); });
 
   els.viewer.addEventListener('keydown', function (e) {
     var to = { ArrowRight: page + 1, ArrowLeft: page - 1, Home: 1, End: cards.length }[e.key];
+    var up = e.target === els.stage && { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (up && cards[page - 1 + up]) to = page + up;
     if (to === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
     e.preventDefault(); go(to);
   });

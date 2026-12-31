@@ -122,7 +122,7 @@ a.tl-room:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -4px var(-
 .tl-open:hover { box-shadow: 0 6px 14px -4px var(--r-shadow); }
 
 /* Sách lật. Size, position and the turning page are set in js/tai-lieu.js. */
-.tl-stage { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--r-tab); touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; cursor: grab; }
+.tl-stage { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--r-tab); touch-action: pinch-zoom; -webkit-user-select: none; user-select: none; cursor: grab; }
 .tl-stage.is-dragging { cursor: grabbing; }
 .tl-stage.is-zoomed { touch-action: none; }
 .tl-stage.is-pinched { touch-action: auto; }
