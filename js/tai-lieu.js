@@ -1,12 +1,13 @@
 /* Tài liệu (tai-lieu.html)
-   URL: tai-lieu.html?ky-thi=thpt|hsa&lop=11&bo=cuoi-ki-2&de=12&tep=handout (defaults are left out)
+   URL: tai-lieu.html?ky-thi=thpt|hsa&lop=11&bo=cuoi-ki-2&de=12&tep=handout&mo=lat-sach|cuon-trang (defaults are left out)
    Exam (tabs) › class › set (chips) › exam list, with a page preview next to it.
-   Below 1024px the preview opens full screen. The list is in js/tai-lieu-data.js. */
+   Below 1024px the preview opens full screen. "Mở đề" opens the exam in a window (mo=…), as a book or as one long scroll.
+   The list is in js/tai-lieu-data.js, the book itself in js/tai-lieu-book.js. */
 (function () {
   var root = document.querySelector('.tl');
   if (!root) return;
 
-  var IMG = 'assets/img/tai-lieu/', SIZE = 10, RATIO = 1240 / 1730;
+  var IMG = 'assets/img/tai-lieu/', PDF = 'assets/files/tai-lieu/', SIZE = 10, ZOOMS = TLBook.ZOOMS;
 
   /* ---------- Demo data ---------- */
   // Every exam shows the same few demo pages; give each exam its own files when the API is ready
@@ -15,7 +16,11 @@
     { id: 'handout', name: 'Handout', pages: 4 },
     { id: 'loi-giai', name: 'Lời giải', pages: 4 }
   ];
-  function pageSrc(file, n) { return IMG + file.id + '-' + n + '.jpg'; }
+  function pagesOf(f) {
+    var list = [];
+    for (var n = 1; n <= f.pages; n++) list.push({ src: IMG + f.id + '-' + n + '.jpg', alt: f.name + ' trang ' + n });
+    return list;
+  }
 
   function hsa(name, set, noHandout) { return noHandout ? [name, set, 0] : [name, set]; }
   var ROOMS = {
@@ -51,12 +56,12 @@
 
   var els = {};
   ['search', 'rooms', 'class', 'class-label', 'class-menu', 'chips', 'list', 'rows', 'empty', 'empty-title', 'empty-sub', 'empty-btn', 'pager', 'range', 'pages',
-    'side', 'viewer', 'none', 'name', 'meta', 'zoom-value', 'expand', 'files', 'stage', 'stack', 'sheet', 'sheet-opts', 'full'].forEach(function (k) {
+    'side', 'viewer', 'none', 'expand', 'files', 'stage', 'sheet', 'sheet-opts', 'full', 'modal', 'modal-files', 'modal-stage', 'doc', 'thumbs', 'download'].forEach(function (k) {
     els[k.replace(/-(.)/g, function (m, c) { return c.toUpperCase(); })] = $('[data-tl-' + k + ']');
   });
 
   /* ---------- State ---------- */
-  var roomId, room, exam, file, page = 1;
+  var roomId, room, exam, file;
   var view = { cls: 12, set: '', q: '', page: 1 };
 
   function inClass() { return view.cls === 12 ? room.exams : []; } // demo: only Lớp 12 has exams
@@ -75,6 +80,7 @@
     var showing = exam && (!phone.matches || els.full.open);
     put('de', showing && exam.no);
     put('tep', showing && file.id !== 'de-thi' && file.id);
+    put('mo', els.modal.open && modal.view);
     history[push ? 'pushState' : 'replaceState'](state || (push ? null : history.state), '', u);
   }
 
@@ -154,270 +160,168 @@
     $$('.tl-row', els.rows).forEach(function (b) {
       if (exam && Number(b.dataset.exam) === exam.no) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
-    if (!exam) { els.stack.innerHTML = ''; cards = []; return; }
-    els.name.textContent = exam.name; els.meta.textContent = exam.meta;
+    if (!exam) { book.open([]); return; }
+    $$('[data-tl-name]').forEach(function (el) { el.textContent = exam.name; });
+    $$('[data-tl-meta]').forEach(function (el) { el.textContent = exam.meta; });
     els.viewer.setAttribute('aria-label', 'Xem trước: ' + exam.name);
     setFile(fileId);
   }
-  function setFile(id) {
+  function setFile(id, at) {
     file = FILES.filter(function (f) { return f.id === id && (f.id !== 'handout' || exam.handout); })[0] || FILES[0];
-    els.files.innerHTML = FILES.map(function (f) {
+    els.files.innerHTML = els.modalFiles.innerHTML = FILES.map(function (f) {
       var none = f.id === 'handout' && !exam.handout;
       return '<button class="tl-file" type="button" aria-pressed="' + (f === file) + '" data-file="' + f.id + '"' + (none ? ' disabled title="Đề này chưa có Handout"' : '') + '>' + f.name + '</button>';
     }).join('');
-    page = 1; buildStack();
+    els.download.href = PDF + file.id + '.pdf';
+    els.download.download = (exam.name + ' - ' + file.name).replace(/[\\/:*?"<>|]/g, '-') + '.pdf';
+    book.open(pagesOf(file), at);
   }
 
-  /* ---------- Book ----------
-     One page shows at a time, bound on the left (Figma 12473:18620). Turning a page folds it over from the right edge:
-     the page is cut off at the fold line, its back is the cut-off part mirrored across that line, with the print showing
-     through faintly, and the next page lies underneath. Going back plays the same turn in reverse, in from the left edge.
-     The fold leans, so the corner nearest the finger leads; it straightens as the page lands.
-     turn = { a: the page being turned, b: the page under it, t: 0 lying flat … 1 turned over, lean: -1 top corner … 1 bottom corner } */
-  var TIME = 600; // ms for a whole turn
-  var ZOOMS = [.75, 1, 1.25, 1.5, 2], zoom = 1, pan = { x: 0, y: 0 };
-  var cards = [], box = { w: 0, h: 0, W: 1, H: 1 }, book = null, turn = null, shift = { x: 0, y: 0 }, frame = 0;
+  // Page number, step buttons and zoom around a document
+  function syncBar(box, page, total, zoom) {
+    $$('[data-tl-page]', box).forEach(function (el) { el.textContent = page; });
+    $$('[data-tl-total]', box).forEach(function (el) { el.textContent = total; });
+    $$('[data-tl-step]', box).forEach(function (b) { var to = page + Number(b.dataset.tlStep); b.disabled = to < 1 || to > total; });
+    $$('[data-tl-zoom-value]', box).forEach(function (el) { el.textContent = Math.round(zoom * 100) + '%'; });
+    $$('[data-tl-zoom]', box).forEach(function (b) { b.disabled = nextZoom(zoom, b) === undefined; });
+  }
+  function nextZoom(zoom, b) { return ZOOMS[ZOOMS.indexOf(zoom) + Number(b.dataset.tlZoom)]; }
 
-  function measure() {
-    box.w = els.stage.clientWidth; box.h = els.stage.clientHeight;
-    var W = Math.min((box.h - 49) * RATIO, phone.matches ? box.w - 32 : box.w * .8155) * zoom;
-    box.W = Math.max(W, 1); box.H = box.W / RATIO;
-  }
-  function load(card) {
-    if (card.img) return;
-    var img = card.img = new Image();
-    img.alt = file.name + ' trang ' + card.n; img.draggable = false; img.decoding = 'async';
-    img.onload = function () { card.el.classList.add('is-loaded'); };
-    img.src = card.src; card.el.appendChild(img);
-  }
-  function part(name, parent) {
-    var el = document.createElement('div');
-    el.className = name; parent.appendChild(el);
-    return el;
-  }
-  function buildStack() {
-    settle();
-    zoom = 1; pan.x = pan.y = 0; els.stack.innerHTML = ''; measure();
-    var el = part('tl-book', els.stack);
-    book = { el: el, edge2: part('tl-book__edge tl-book__edge--2', el), edge1: part('tl-book__edge', el), leaves: part('tl-book__leaves', el) };
-    cards = [];
-    for (var n = 1; n <= file.pages; n++) cards.push({ n: n, el: part('tl-leaf', book.leaves), src: pageSrc(file, n), img: null });
-    book.cast = part('tl-book__cast', book.leaves); book.fold = part('tl-book__fold', book.leaves); part('tl-book__spine', book.leaves);
-    book.back = part('tl-book__back', book.fold); book.print = new Image(); book.print.alt = ''; book.back.appendChild(book.print);
-    book.sheen = part('tl-book__sheen', book.back);
-    paint(); syncPage();
-  }
-  // Paper edges on the right: one for each page still to come, two at most
-  function edges(n) { return clamp(cards.length - n, 0, 2); }
-  // Keeps the part of a shape on one side of a line (nx, ny: its direction; d: its distance from the corner)
-  function cut(shape, nx, ny, d) {
-    var out = [];
-    shape.forEach(function (a, i) {
-      var b = shape[(i + 1) % shape.length], da = a[0] * nx + a[1] * ny - d, db = b[0] * nx + b[1] * ny - d, k = da / (da - db);
-      if (da <= 0) out.push(a);
-      if (da * db < 0) out.push([mix(a[0], b[0], k), mix(a[1], b[1], k)]);
-    });
-    return 'polygon(' + (out.length ? out : [[0, 0], [0, 0], [0, 0]]).map(function (q) { return q[0].toFixed(2) + 'px ' + q[1].toFixed(2) + 'px'; }).join(',') + ')';
-  }
-  // Draws the fold on the turning page (el)
-  function bend(el, W, H, t, lean) {
-    var on = t > 0 && t < 1;
-    book.cast.style.display = book.fold.style.display = on ? 'block' : 'none';
-    if (!on) return;
-    var a = lean * .2 * Math.sin(Math.PI * Math.min(1, t * 1.05)), nx = Math.cos(a), ny = Math.sin(a), x = W * (1 - t), d = x * nx + H / 2 * ny;
-    var sheet = [[0, 0], [W, 0], [W, H], [0, H]], src = cards[turn.a - 1].src;
-    el.style.clipPath = cut(sheet, nx, ny, d);
-    if (book.print.getAttribute('src') !== src) book.print.src = src;
-    book.back.style.clipPath = cut(sheet, -nx, -ny, -d);
-    book.back.style.transform = 'matrix(' + [1 - 2 * nx * nx, -2 * nx * ny, -2 * nx * ny, 1 - 2 * ny * ny, 2 * d * nx, 2 * d * ny].map(function (v) { return v.toFixed(5); }).join(',') + ')';
-    // Shading on the back runs outward from the fold
-    var len = W * nx + H * Math.abs(ny), from = (W * nx + H * ny - len) / 2, r = Math.max(40, W * t);
-    function at(v) { return ((d + v - from) / len * 100).toFixed(2) + '%'; }
-    book.sheen.style.background = 'linear-gradient(' + (90 + a * 180 / Math.PI).toFixed(2) + 'deg,rgba(90,115,140,.42) ' + at(0) + ',rgba(140,165,190,.2) ' + at(r * .09) +
-      ',rgba(255,255,255,0) ' + at(r * .3) + ',rgba(255,255,255,0) ' + at(r * .75) + ',rgba(120,145,170,.16) ' + at(r) + ')';
-    book.cast.style.width = (40 + W * .16 * Math.sin(Math.PI * t)).toFixed(1) + 'px';
-    book.cast.style.transform = 'translateX(' + x.toFixed(1) + 'px) rotate(' + a.toFixed(4) + 'rad)';
-    book.cast.style.opacity = Math.min(1, (1 - t) * 4);
-  }
-  function paint() {
-    if (!cards.length) return;
-    var W = box.W, a = turn ? turn.a : page, b = turn ? turn.b : page, t = turn ? turn.t : 0, left = mix(edges(a), edges(b), t);
-    var top = Math.max((box.h - box.H) / 2, zoom > 1 ? 24 : -1e4) + pan.y;
-    book.el.style.width = W + 'px'; book.el.style.height = box.H + 'px';
-    book.el.style.transform = 'translate(' + Math.round((box.w - W) / 2 + pan.x + shift.x) + 'px,' + Math.round(top + shift.y) + 'px)';
-    book.edge1.style.opacity = clamp(left, 0, 1); book.edge2.style.opacity = clamp(left - 1, 0, 1);
-    cards.forEach(function (c) {
-      var on = c.n === a || c.n === b, st = c.el.style;
-      if (on || Math.abs(c.n - page) <= 2) load(c);
-      st.visibility = on ? 'visible' : 'hidden'; st.zIndex = c.n === a ? 2 : 1;
-      st.clipPath = t >= 1 && c.n === a ? 'inset(0 100% 0 0)' : 'none';
-      c.el.setAttribute('aria-hidden', c.n !== page);
-    });
-    bend(cards[a - 1].el, W, box.H, t, turn ? turn.lean : 0);
-  }
-  // Ends any turn at once; call paint() after it
-  function settle() { cancelAnimationFrame(frame); frame = 0; turn = null; shift = { x: 0, y: 0 }; }
-  // Finishes the turn from wherever it is. After a swipe the page is already moving, so it only slows down.
-  function run(swiped) {
-    cancelAnimationFrame(frame);
-    if (calm.matches || zoom > 1) { settle(); paint(); return; }
-    var t0 = turn ? turn.t : 0, t1 = turn && page === turn.b ? 1 : 0, s0 = shift, start = 0;
-    var ms = swiped ? Math.max(TIME * Math.abs(t1 - t0), 240) : TIME;
-    frame = requestAnimationFrame(function step(now) {
-      start = start || now;
-      var k = clamp((now - start) / ms, 0, 1), e = swiped ? 1 - Math.pow(1 - k, 3) : k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
-      if (turn) turn.t = mix(t0, t1, e);
-      shift = { x: s0.x * (1 - e), y: s0.y * (1 - e) };
-      if (k < 1) frame = requestAnimationFrame(step); else settle();
-      paint();
-    });
-  }
-  function turnTo(to, lean) { return { a: Math.min(page, to), b: Math.max(page, to), t: to > page ? 0 : 1, lean: lean }; }
-  function go(to) {
-    to = clamp(to, 1, cards.length);
-    if (to === page) return;
-    pan.x = pan.y = 0;
-    // Changing direction halfway through a turn folds the same page back
-    if (!turn || (to !== turn.a && to !== turn.b)) { settle(); turn = turnTo(to, 1); }
-    page = to; syncPage(); run();
-  }
-  function syncPage() {
-    var n = cards.length;
-    $$('[data-tl-page]', els.viewer).forEach(function (el) { el.textContent = page; });
-    $$('[data-tl-total]', els.viewer).forEach(function (el) { el.textContent = n; });
-    $$('[data-tl-step]', els.viewer).forEach(function (b) { b.disabled = !cards[page - 1 + Number(b.dataset.tlStep)]; });
-    els.zoomValue.textContent = Math.round(zoom * 100) + '%';
-    $$('[data-tl-zoom]', els.viewer).forEach(function (b) { b.disabled = ZOOMS[ZOOMS.indexOf(zoom) + Number(b.dataset.tlZoom)] === undefined; });
-    els.stage.classList.toggle('is-zoomed', zoom > 1);
-  }
-
-  /* Zoom: above 100% dragging moves around the page instead of turning it */
-  function setZoom(z, at) {
-    var k = z / zoom, x0 = pan.x, y0 = pan.y;
-    settle(); zoom = z; measure();
-    if (z > 1) {
-      // keep the point under the pointer (or the top of the page) where it is
-      pan.x = at ? (x0 - at.x) * k + at.x : x0 * k;
-      pan.y = at ? (y0 - at.y) * k + at.y - box.h / 2 + box.H / 2 : y0 * k;
-      limitPan();
-    } else pan.x = pan.y = 0;
-    paint(); syncPage();
-  }
-  function limitPan() {
-    var mx = Math.max(0, (box.W - box.w) / 2 + 24), my = Math.max(0, box.H + 48 - box.h);
-    pan.x = clamp(pan.x, -mx, mx); pan.y = clamp(pan.y, -my, 0);
-  }
-
-  /* ---------- Swipe and scroll ----------
-     Up or left turns to the next page, down or right to the previous one. */
-  var drag = null, lastTap = null;
-  function point(e) { return { x: e.clientX, y: e.clientY, t: e.timeStamp }; }
-  function drop() {
-    if (!drag) return;
-    var d = drag; drag = null;
-    els.stage.classList.remove('is-dragging');
-    return d;
-  }
-  function cancelDrag() { var d = drop(); if (d && d.on && zoom <= 1) run(true); }
-  els.stage.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    if (!e.isPrimary) { cancelDrag(); return; } // second finger: a pinch
-    if (window.visualViewport && visualViewport.scale > 1.01) return; // pinched in: the browser pans
-    drag = { id: e.pointerId, a: point(e), last: [point(e)], axis: 'x', by: 0, on: false, book: !!e.target.closest('.tl-book'), pan: { x: pan.x, y: pan.y } };
-  });
-  els.stage.addEventListener('pointermove', function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    var dx = e.clientX - drag.a.x, dy = e.clientY - drag.a.y;
-    if (!drag.on) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
-      var r = book.el.getBoundingClientRect();
-      drag.lean = clamp((drag.a.y - r.top) / r.height * 2 - 1, -1, 1); // where the page was taken hold of
-      drag.on = true; drag.axis = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x'; // the first few pixels decide the direction
-      if (zoom <= 1) drag.a[drag.axis] += Math.sign(drag.axis === 'y' ? dy : dx) * 6;
-      settle();
-      els.stage.setPointerCapture(e.pointerId); els.stage.classList.add('is-dragging');
-    }
-    if (zoom > 1) { pan.x = drag.pan.x + dx; pan.y = drag.pan.y + dy; limitPan(); paint(); return; }
-    // The fold follows the finger. No page on that side: the book gives a little instead.
-    var by = drag.by = point(e)[drag.axis] - drag.a[drag.axis], to = page + (by < 0 ? 1 : -1);
-    settle();
-    if (!cards[to - 1]) shift[drag.axis] = by * .12;
-    else if (by) { turn = turnTo(to, drag.lean); turn.t = Math.abs(turn.t - clamp(Math.abs(by) / box.W, 0, 1)); }
-    drag.last.push(point(e)); if (drag.last.length > 5) drag.last.shift();
-    paint();
-  });
-  els.stage.addEventListener('pointerup', function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    var d = drop();
-    if (!d.on) { tap(e, d.book); return; }
-    if (zoom > 1) return;
-    var a = d.last[0], ms = e.timeStamp - a.t, v = ms > 0 && ms < 200 ? (point(e)[d.axis] - a[d.axis]) / ms : 0; // px/ms at release
-    var dir = d.by < 0 ? 1 : -1, far = Math.abs(d.by) > box.W * .24, flick = Math.abs(v) > .4 && v * dir < 0 && Math.abs(d.by) > 12;
-    var back = Math.abs(v) > .4 && v * dir > 0; // pulled back before letting go
-    if (turn && (far || flick) && !back) { page += dir; syncPage(); }
-    run(true);
-  });
-  els.stage.addEventListener('pointercancel', cancelDrag);
-  els.stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  // Double-tap the page to zoom
-  function tap(e, on) {
-    var twice = lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 24;
-    if (!on || !twice) { lastTap = on ? point(e) : null; return; }
-    lastTap = null;
-    var b = els.stage.getBoundingClientRect();
-    setZoom(zoom > 1 ? 1 : 2, { x: e.clientX - b.left - b.width / 2, y: e.clientY - b.top - b.height / 2 });
-  }
-  // Mouse wheel and trackpad: one scroll turns one page. A trackpad keeps sending ever smaller steps after the fingers lift,
-  // so the rest of a scroll is ignored until it pauses, turns around, or (still going when the page has landed) stops slowing down.
-  var wheel = { sum: 0, t: 0, dir: 0, size: 0, steady: 0, turned: 0 }, scrolled = -1e4;
-  addEventListener('scroll', function () { scrolled = performance.now(); }, { passive: true });
-  els.stage.addEventListener('wheel', function (e) {
-    if (e.ctrlKey || !e.cancelable) return;
-    if (zoom > 1) { e.preventDefault(); pan.x -= e.deltaX; pan.y -= e.deltaY; settle(); limitPan(); paint(); return; }
-    var now = e.timeStamp, d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 24 : 1), dir = Math.sign(d), size = Math.abs(d);
-    if (!d || (!els.full.open && now - scrolled < 160)) return; // the page itself is scrolling past
-    var gap = now - wheel.t;
-    wheel.steady = gap < 160 && size >= wheel.size ? wheel.steady + 1 : 0;
-    if (gap > 600 || dir !== Math.sign(wheel.sum)) wheel.sum = 0;
-    if (gap > 160 || dir !== wheel.dir || (now - wheel.turned > TIME && size > 24 && wheel.steady > 1)) wheel.dir = 0;
-    wheel.t = now; wheel.size = size;
-    if (wheel.dir) { e.preventDefault(); return; }
-    if (!cards[page - 1 + dir]) return; // first or last page: scroll the page as usual
-    e.preventDefault();
-    wheel.sum += d;
-    if (Math.abs(wheel.sum) < 30) return;
-    wheel.sum = 0; wheel.dir = dir; wheel.turned = now; wheel.steady = 0;
-    go(page + dir);
-  }, { passive: false });
-  if (window.visualViewport) visualViewport.addEventListener('resize', function () { els.stage.classList.toggle('is-pinched', visualViewport.scale > 1.01); });
-
-  els.viewer.addEventListener('keydown', function (e) {
-    var to = { ArrowRight: page + 1, ArrowLeft: page - 1, Home: 1, End: cards.length }[e.key];
-    var up = e.target === els.stage && { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
-    if (up && cards[page - 1 + up]) to = page + up;
-    if (to === undefined || e.metaKey || e.ctrlKey || e.altKey) return;
-    e.preventDefault(); go(to);
-  });
+  var book = TLBook(els.stage, function () { syncBar(els.viewer, book.page, book.total, book.zoom); });
+  els.viewer.addEventListener('keydown', book.key);
   els.viewer.addEventListener('click', function (e) {
-    var b = e.target.closest('button, a');
+    var b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.tlStep) {
-      go(page + Number(b.dataset.tlStep));
+      book.go(book.page + Number(b.dataset.tlStep));
       if (b.disabled) els.stage.focus({ preventScroll: true });
-    } else if (b.dataset.tlZoom) setZoom(ZOOMS[ZOOMS.indexOf(zoom) + Number(b.dataset.tlZoom)]);
+    } else if (b.dataset.tlZoom) book.zoom = nextZoom(book.zoom, b);
     else if (b.dataset.file) {
       if (b.dataset.file === file.id) return;
       setFile(b.dataset.file); saveURL(); $('[aria-pressed="true"]', els.files).focus({ preventScroll: true });
     } else if (b === els.expand) { if (els.full.open) closeFull(); else openFull(); }
     else if (b.hasAttribute('data-tl-close')) closeFull();
-    else if (b.hasAttribute('data-tl-open')) e.preventDefault(); // the exam's own page is not designed yet
+    else if (b.hasAttribute('data-tl-open')) { openModal('lat-sach', b); saveURL(true, { modal: true }); }
   });
-  new ResizeObserver(function () { drop(); settle(); measure(); limitPan(); paint(); }).observe(els.stage);
+
+  /* ---------- "Mở đề": the exam in a window (12480:18521, 12480:18590) ----------
+     Two views of the same file: lat-sach (the book) and cuon-trang (every page in one scroll, with thumbnails).
+     It opens on the page the preview shows, and the preview follows when it closes. */
+  var modal = { view: 'lat-sach', page: 1, zoom: 1, from: null, auto: 0 };
+  var modalBook = TLBook(els.modalStage, function () { modal.page = modalBook.page; modal.zoom = modalBook.zoom; syncModal(); });
+
+  function openModal(name, from) {
+    if (els.modal.open || !exam) return;
+    if (els.full.open && !phone.matches) shut();
+    book.rest(); modal.from = from || null;
+    document.documentElement.classList.add('has-tl-modal');
+    els.modal.showModal();
+    showModal(name, book.page);
+  }
+  function showModal(name, page) {
+    var scroll = name === 'cuon-trang', list = pagesOf(file);
+    stopScroll(); modal.view = scroll ? name : 'lat-sach'; modal.page = page; modal.zoom = 1;
+    els.modal.dataset.view = modal.view;
+    $$('[data-tl-view]', els.modal).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tlView === modal.view); });
+    if (scroll) {
+      els.thumbs.innerHTML = list.map(function (p, i) {
+        return '<button class="tl-thumb" type="button" aria-label="Trang ' + (i + 1) + '" data-page="' + (i + 1) + '"><img src="' + p.src + '" width="1240" height="1730" alt="" draggable="false"><span aria-hidden="true">' + (i + 1) + '</span></button>';
+      }).join('');
+      els.doc.innerHTML = list.map(function (p) { return '<div class="tl-doc__page"><img src="' + p.src + '" width="1240" height="1730" alt="' + p.alt + '" draggable="false"></div>'; }).join('');
+      els.doc.style.setProperty('--zoom', 1);
+      els.doc.scrollTop = pageTop(page); els.doc.scrollLeft = 0;
+      syncModal();
+    } else { els.doc.innerHTML = els.thumbs.innerHTML = ''; modalBook.open(list, page); }
+    (scroll ? els.doc : els.modalStage).focus({ preventScroll: true });
+  }
+  function syncModal() {
+    syncBar(els.modal, modal.page, file.pages, modal.zoom);
+    $$('.tl-thumb', els.thumbs).forEach(function (b) {
+      var on = Number(b.dataset.page) === modal.page;
+      if (on === (b.getAttribute('aria-current') === 'true')) return;
+      if (!on) { b.removeAttribute('aria-current'); return; }
+      b.setAttribute('aria-current', 'true');
+      // Keep the current thumbnail in sight without moving anything else
+      var t = els.thumbs, across = t.scrollWidth > t.clientWidth, gap = across ? 12 : 24;
+      if (across) t.scrollLeft = clamp(t.scrollLeft, b.offsetLeft + b.offsetWidth + gap - t.clientWidth, b.offsetLeft - gap);
+      else t.scrollTop = clamp(t.scrollTop, b.offsetTop + b.offsetHeight + gap - t.clientHeight, b.offsetTop - gap);
+    });
+  }
+  function pageTop(n) { var p = els.doc.children[n - 1]; return p ? p.offsetTop - els.doc.firstElementChild.offsetTop : 0; }
+  function stopScroll() { cancelAnimationFrame(modal.auto); modal.auto = 0; }
+  function scrollToPage(n) {
+    n = clamp(n, 1, file.pages); stopScroll();
+    modal.page = n; syncModal();
+    var a = els.doc.scrollTop, b = Math.min(pageTop(n), els.doc.scrollHeight - els.doc.clientHeight), start = 0;
+    if (calm.matches) { els.doc.scrollTop = b; return; }
+    modal.auto = requestAnimationFrame(function step(now) {
+      start = start || now;
+      var k = clamp((now - start) / 300, 0, 1);
+      els.doc.scrollTop = mix(a, b, 1 - Math.pow(1 - k, 3));
+      modal.auto = k < 1 ? requestAnimationFrame(step) : 0;
+    });
+  }
+  function modalGo(n) { if (modal.view === 'cuon-trang') scrollToPage(n); else modalBook.go(n); }
+  // The current page is the one crossing a line 40% down the window; at the very end it is the last one
+  els.doc.addEventListener('scroll', function () {
+    if (modal.auto || !els.doc.children.length) return;
+    var d = els.doc, line = d.scrollTop + d.clientHeight * .4, n = 1;
+    if (d.scrollTop + d.clientHeight >= d.scrollHeight - 2 && d.scrollTop > 0) n = file.pages;
+    else while (n < file.pages && d.children[n].offsetTop <= line) n++;
+    if (n !== modal.page) { modal.page = n; syncModal(); }
+  }, { passive: true });
+  ['wheel', 'pointerdown', 'keydown'].forEach(function (t) { els.doc.addEventListener(t, stopScroll, { passive: true }); });
+  function zoomDoc(z) {
+    if (!z) return;
+    var d = els.doc, h = d.clientHeight / 2, at = (d.scrollTop + h) / d.scrollHeight;
+    stopScroll(); modal.zoom = z; d.style.setProperty('--zoom', z);
+    d.scrollTop = at * d.scrollHeight - h; d.scrollLeft = (d.scrollWidth - d.clientWidth) / 2;
+    syncModal();
+  }
+
+  function closeModal() {
+    if (!els.modal.open) return;
+    // Opened from the page: it is its own history step, so the back button and this do the same thing
+    if (history.state && history.state.modal) { history.back(); return; }
+    hideModal(); saveURL();
+  }
+  function hideModal() {
+    if (!els.modal.open) return;
+    stopScroll(); modalBook.rest(); els.modal.close();
+    document.documentElement.classList.remove('has-tl-modal');
+    setFile(file.id, modal.page);
+    els.doc.innerHTML = els.thumbs.innerHTML = ''; modalBook.open([]);
+    var back = modal.from && modal.from.offsetParent ? modal.from : els.stage;
+    back.focus({ preventScroll: true });
+  }
+  els.modal.addEventListener('cancel', function (e) { e.preventDefault(); closeModal(); });
+  // A click on the dark area closes it, but not a drag that started inside and ended there
+  var pressed = null;
+  els.modal.addEventListener('pointerdown', function (e) { pressed = e.target; });
+  els.modal.addEventListener('click', function (e) {
+    if (e.target === els.modal) { if (pressed === els.modal) closeModal(); return; }
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.tlStep) { modalGo(modal.page + Number(b.dataset.tlStep)); if (b.disabled) (modal.view === 'cuon-trang' ? els.doc : els.modalStage).focus({ preventScroll: true }); }
+    else if (b.dataset.page) scrollToPage(Number(b.dataset.page));
+    else if (b.dataset.tlZoom) { if (modal.view === 'cuon-trang') zoomDoc(nextZoom(modal.zoom, b)); else modalBook.zoom = nextZoom(modalBook.zoom, b); }
+    else if (b.dataset.tlView) { if (b.dataset.tlView !== modal.view) { showModal(b.dataset.tlView, modal.page); saveURL(); b.focus({ preventScroll: true }); } }
+    else if (b.dataset.file) {
+      if (b.dataset.file === file.id) return;
+      setFile(b.dataset.file); showModal(modal.view, 1); saveURL(); $('[aria-pressed="true"]', els.modalFiles).focus({ preventScroll: true });
+    } else if (b.hasAttribute('data-tl-modal-close')) closeModal();
+  });
+  els.modal.addEventListener('keydown', function (e) {
+    if (modal.view === 'lat-sach') { modalBook.key(e); return; }
+    var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d || modal.zoom > 1 || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault(); scrollToPage(modal.page + d);
+  });
 
   /* ---------- Full screen: phones, and "Toàn màn hình" ---------- */
   function openFull() {
     if (els.full.open || !exam) return;
-    settle(); els.full.appendChild(els.viewer); els.full.showModal();
+    book.rest(); els.full.appendChild(els.viewer); els.full.showModal();
     document.documentElement.classList.add('has-tl-full');
     els.expand.setAttribute('aria-pressed', 'true');
     els.stage.focus({ preventScroll: true });
@@ -432,7 +336,7 @@
   function shut() {
     if (!els.full.open) return;
     if (document.fullscreenElement) document.exitFullscreen();
-    settle(); els.full.close(); els.side.insertBefore(els.viewer, els.none);
+    book.rest(); els.full.close(); els.side.insertBefore(els.viewer, els.none);
     document.documentElement.classList.remove('has-tl-full');
     els.expand.setAttribute('aria-pressed', 'false');
     var row = exam && $('[data-exam="' + exam.no + '"]', els.rows);
@@ -472,6 +376,7 @@
     var q = new URLSearchParams(location.search), r = q.get('ky-thi'), c = Number(q.get('lop'));
     showRoom(Object.prototype.hasOwnProperty.call(ROOMS, r) ? r : 'thpt', { set: q.get('bo'), cls: CLASSES.indexOf(c) > -1 ? c : 12, exam: Number(q.get('de')), file: q.get('tep') });
     if (phone.matches && q.get('de') && exam) openFull();
+    if (q.get('mo') && exam) openModal(q.get('mo'));
   }
 
   els.rooms.addEventListener('click', function (e) {
@@ -482,6 +387,8 @@
     showRoom(a.dataset.room); saveURL(true); $('.is-active', els.rooms).focus({ preventScroll: true });
   });
   window.addEventListener('popstate', function () {
+    if (els.modal.open) { hideModal(); saveURL(); return; }
+    if (history.state && history.state.modal && els.full.open) { openModal(new URLSearchParams(location.search).get('mo')); return; } // forward again
     if (els.full.open) { shut(); return; } // back from the preview: the list is still as it was
     fromURL();
   });

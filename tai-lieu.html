@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <!-- Room colours, header account and bottom sheet are shared with Phòng luyện đề -->
   <link rel="stylesheet" href="css/phong-luyen-de.css?v=5">
-  <link rel="stylesheet" href="css/tai-lieu.css?v=5">
+  <link rel="stylesheet" href="css/tai-lieu.css?v=6">
   <script>
     document.documentElement.classList.add('js');
     // Demo auth state (replace with your real session check): ?auth=member|guest or the last state saved by the demo login
@@ -226,7 +226,7 @@
               </div>
               <p class="tl-count" role="status"><span class="tl-count__word">Trang </span><b data-tl-page>1</b> / <span data-tl-total>6</span></p>
               <div class="tl-files" role="group" aria-label="Chọn tệp" data-tl-files></div>
-              <a class="tl-open" href="#" data-tl-open>Mở đề<i class="tl-ic tl-ic--open" aria-hidden="true"></i></a>
+              <button class="tl-open" type="button" aria-haspopup="dialog" data-tl-open>Mở đề<i class="tl-ic tl-ic--open" aria-hidden="true"></i></button>
             </div>
             <!-- Xấp trang: vuốt trái = trang sau, vuốt phải = trang trước (12466:17876) -->
             <div class="tl-stage" tabindex="0" role="group" aria-label="Trang tài liệu. Cuộn hoặc vuốt lên, xuống, trái, phải, hoặc dùng phím mũi tên để chuyển trang." data-tl-stage>
@@ -240,7 +240,7 @@
                 <span class="tl-foot__now" aria-hidden="true" data-tl-page>1</span><span class="tl-foot__of" aria-hidden="true">/ <span data-tl-total>6</span></span>
                 <button class="tl-foot__btn tl-foot__btn--next" type="button" aria-label="Trang sau" data-tl-step="1"><i class="tl-ic tl-ic--right" aria-hidden="true"></i></button>
               </div>
-              <a class="tl-open" href="#" data-tl-open>Mở đề<i class="tl-ic tl-ic--open" aria-hidden="true"></i></a>
+              <button class="tl-open" type="button" aria-haspopup="dialog" data-tl-open>Mở đề<i class="tl-ic tl-ic--open" aria-hidden="true"></i></button>
             </footer>
           </section>
           <p class="tl-side__none" data-tl-none hidden>Chọn một đề để xem trước</p>
@@ -261,6 +261,41 @@
     </dialog>
     <!-- Xem toàn màn hình (di động 12459:17718) -->
     <dialog class="tl-full" aria-label="Xem trước tài liệu" data-tl-full></dialog>
+    <!-- "Mở đề": lật sách 12480:18521, cuộn trang 12480:18590 (di động 12480:18795, 12480:18868) -->
+    <dialog class="tl-modal" aria-labelledby="tl-modal-title" data-view="lat-sach" data-tl-modal>
+      <header class="tl-mhead">
+        <div class="tl-mhead__title"><h2 id="tl-modal-title" data-tl-name></h2><p data-tl-meta></p></div>
+        <div class="tl-files" role="group" aria-label="Chọn tệp" data-tl-modal-files></div>
+        <span class="tl-mhead__rule" aria-hidden="true"></span>
+        <p class="tl-count" role="status">Trang <b data-tl-page>1</b> / <span data-tl-total>6</span></p>
+        <div class="tl-zoom">
+          <button class="tl-tool" type="button" aria-label="Thu nhỏ" data-tl-zoom="-1"><i class="tl-ic tl-ic--minus" aria-hidden="true"></i></button>
+          <output data-tl-zoom-value>100%</output>
+          <button class="tl-tool" type="button" aria-label="Phóng to" data-tl-zoom="1"><i class="tl-ic tl-ic--plus" aria-hidden="true"></i></button>
+        </div>
+        <span class="tl-mhead__rule" aria-hidden="true"></span>
+        <div class="tl-files tl-views" role="group" aria-label="Chế độ xem"><button class="tl-file" type="button" aria-pressed="true" data-tl-view="lat-sach">Lật sách</button><button class="tl-file" type="button" aria-pressed="false" data-tl-view="cuon-trang">Cuộn trang</button></div>
+        <a class="tl-open tl-mhead__save" href="assets/files/tai-lieu/de-thi.pdf" download data-tl-download><span>Tải về</span><i class="tl-ic tl-ic--save" aria-hidden="true"></i></a>
+        <button class="tl-mhead__close" type="button" aria-label="Đóng" data-tl-modal-close><i class="tl-ic tl-ic--close" aria-hidden="true"></i></button>
+      </header>
+      <div class="tl-stage" tabindex="0" role="group" aria-label="Sách lật. Cuộn hoặc vuốt lên, xuống, trái, phải, hoặc dùng phím mũi tên để chuyển trang." data-tl-modal-stage>
+        <div class="tl-stack"></div>
+        <button class="tl-arrow tl-arrow--prev" type="button" aria-label="Trang trước" data-tl-step="-1"><i class="tl-ic tl-ic--right" aria-hidden="true"></i></button>
+        <button class="tl-arrow tl-arrow--next" type="button" aria-label="Trang sau" data-tl-step="1"><i class="tl-ic tl-ic--right" aria-hidden="true"></i></button>
+      </div>
+      <div class="tl-scroll">
+        <nav class="tl-thumbs" aria-label="Trang thu nhỏ" data-tl-thumbs></nav>
+        <div class="tl-doc" tabindex="0" role="group" aria-label="Các trang tài liệu" data-tl-doc></div>
+      </div>
+      <footer class="tl-foot">
+        <div class="tl-foot__pages">
+          <button class="tl-foot__btn" type="button" aria-label="Trang trước" data-tl-step="-1"><i class="tl-ic tl-ic--right" aria-hidden="true"></i></button>
+          <span class="tl-foot__now" aria-hidden="true" data-tl-page>1</span><span class="tl-foot__of" aria-hidden="true">/ <span data-tl-total>6</span></span>
+          <button class="tl-foot__btn tl-foot__btn--next" type="button" aria-label="Trang sau" data-tl-step="1"><i class="tl-ic tl-ic--right" aria-hidden="true"></i></button>
+        </div>
+        <div class="tl-files tl-views" role="group" aria-label="Chế độ xem"><button class="tl-file" type="button" aria-pressed="true" data-tl-view="lat-sach">Lật sách</button><button class="tl-file" type="button" aria-pressed="false" data-tl-view="cuon-trang">Cuộn trang</button></div>
+      </footer>
+    </dialog>
   </main>
 
   <footer class="footer">
@@ -403,7 +438,8 @@
   <script src="js/main.js" defer></script>
   <script src="js/topbar-account.js" defer></script>
   <script src="js/tai-lieu-data.js?v=1" defer></script>
-  <script src="js/tai-lieu.js?v=4" defer></script>
+  <script src="js/tai-lieu-book.js?v=1" defer></script>
+  <script src="js/tai-lieu.js?v=5" defer></script>
 </body>
 </html>
 
