@@ -168,38 +168,21 @@
     page = 1; buildStack();
   }
 
-  /* ---------- Page stack ----------
-     Pages are cards in a pile: the current one in front, the next two fanned out to the right behind it, the previous two to the left.
-     SLOT gives each place relative to the current page (x, y in page widths; r in degrees; s = size), from Figma 12468:18431.
-     Dragging moves the front page with the finger while the pile follows; letting go past a third of the way, or with a flick, turns the page. */
-  var SLOT = {
-    '0': { x: 0, y: 0, r: 0, s: 1, o: 1 },
-    '1': { x: .1153, y: .026, r: 2.5, s: .941, o: 1 }, '2': { x: .2157, y: .0568, r: 5, s: .88, o: 1 }, '3': { x: .2157, y: .0568, r: 5, s: .88, o: 0 },
-    '-1': { x: -.0555, y: .067, r: -2.5, s: .941, o: 1 }, '-2': { x: -.0921, y: .1334, r: -5, s: .88, o: 1 }, '-3': { x: -.0921, y: .1334, r: -5, s: .88, o: 0 }
-  };
-  var TILT = 23, REACH = .44, TIME = 350, EASE = 'cubic-bezier(.22, .8, .3, 1)';
+  /* ---------- Book ----------
+     One page shows at a time, bound on the left (Figma 12473:18620). Turning a page folds it over from the right edge:
+     the page is cut off at the fold line, its back is the cut-off part mirrored across that line, with the print showing
+     through faintly, and the next page lies underneath. Going back plays the same turn in reverse, in from the left edge.
+     The fold leans, so the corner nearest the finger leads; it straightens as the page lands.
+     turn = { a: the page being turned, b: the page under it, t: 0 lying flat … 1 turned over, lean: -1 top corner … 1 bottom corner } */
+  var TIME = 600; // ms for a whole turn
   var ZOOMS = [.75, 1, 1.25, 1.5, 2], zoom = 1, pan = { x: 0, y: 0 };
-  var cards = [], box = { w: 0, h: 0, W: 1, H: 1 }, running = [];
+  var cards = [], box = { w: 0, h: 0, W: 1, H: 1 }, book = null, turn = null, shift = 0, frame = 0;
 
   function measure() {
     box.w = els.stage.clientWidth; box.h = els.stage.clientHeight;
-    var W = Math.min((box.h - 49) * RATIO, box.w * .8155) * zoom;
+    var W = Math.min((box.h - 49) * RATIO, phone.matches ? box.w - 32 : box.w * .8155) * zoom;
     box.W = Math.max(W, 1); box.H = box.W / RATIO;
   }
-  function slot(rel) { return SLOT[clamp(rel, -3, 3)]; }
-  function blend(a, b, t) { return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), r: mix(a.r, b.r, t), s: mix(a.s, b.s, t), o: mix(a.o, b.o, t) }; }
-  // The front page tilts around its centre as it is dragged; everything else is placed by its top-left corner
-  function held(d) {
-    var r = clamp(d / box.W * TILT, -16, 16), a = r * Math.PI / 180, cx = .5, cy = .5 / RATIO;
-    return { x: d / box.W + cx - (cx * Math.cos(a) - cy * Math.sin(a)), y: cy - (cx * Math.sin(a) + cy * Math.cos(a)) + Math.abs(d) / box.W * .05, r: r, s: 1, o: 1 };
-  }
-  function css(p) {
-    var x = (box.w - box.W) / 2 + pan.x + p.x * box.W, y = Math.max((box.h - box.H) / 2, zoom > 1 ? 24 : -1e4) + pan.y + p.y * box.W;
-    return 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) rotate(' + p.r.toFixed(3) + 'deg) scale(' + p.s.toFixed(4) + ')';
-  }
-  // Back to front: two away, the side you are not heading to, the side you are, then the current page
-  function depth(rel, dir) { return rel === 0 ? 10 : Math.abs(rel) > 1 ? 4 - Math.min(Math.abs(rel), 4) : (rel > 0) === (dir >= 0) ? 8 : 6; }
-
   function load(card) {
     if (card.img) return;
     var img = card.img = new Image();
@@ -207,56 +190,96 @@
     img.onload = function () { card.el.classList.add('is-loaded'); };
     img.src = card.src; card.el.appendChild(img);
   }
+  function part(name, parent) {
+    var el = document.createElement('div');
+    el.className = name; parent.appendChild(el);
+    return el;
+  }
   function buildStack() {
     settle();
     zoom = 1; pan.x = pan.y = 0; els.stack.innerHTML = ''; measure();
+    var el = part('tl-book', els.stack);
+    book = { el: el, edge2: part('tl-book__edge tl-book__edge--2', el), edge1: part('tl-book__edge', el), leaves: part('tl-book__leaves', el) };
     cards = [];
-    for (var n = 1; n <= file.pages; n++) {
-      var el = document.createElement('div');
-      el.className = 'tl-sheetpage'; el.dataset.n = n;
-      cards.push({ n: n, el: el, src: pageSrc(file, n), img: null });
-      els.stack.appendChild(el);
-    }
-    layout(); syncPage();
+    for (var n = 1; n <= file.pages; n++) cards.push({ n: n, el: part('tl-leaf', book.leaves), src: pageSrc(file, n), img: null });
+    book.cast = part('tl-book__cast', book.leaves); book.fold = part('tl-book__fold', book.leaves); part('tl-book__spine', book.leaves);
+    book.back = part('tl-book__back', book.fold); book.print = new Image(); book.print.alt = ''; book.back.appendChild(book.print);
+    book.sheen = part('tl-book__sheen', book.back);
+    paint(); syncPage();
   }
-  // Puts every page in place at once; d = how far the front page is dragged
-  function layout(d) {
+  // Paper edges on the right: one for each page still to come, two at most
+  function edges(n) { return clamp(cards.length - n, 0, 2); }
+  // Keeps the part of a shape on one side of a line (nx, ny: its direction; d: its distance from the corner)
+  function cut(shape, nx, ny, d) {
+    var out = [];
+    shape.forEach(function (a, i) {
+      var b = shape[(i + 1) % shape.length], da = a[0] * nx + a[1] * ny - d, db = b[0] * nx + b[1] * ny - d, k = da / (da - db);
+      if (da <= 0) out.push(a);
+      if (da * db < 0) out.push([mix(a[0], b[0], k), mix(a[1], b[1], k)]);
+    });
+    return 'polygon(' + (out.length ? out : [[0, 0], [0, 0], [0, 0]]).map(function (q) { return q[0].toFixed(2) + 'px ' + q[1].toFixed(2) + 'px'; }).join(',') + ')';
+  }
+  // Draws the fold on the turning page (el)
+  function bend(el, W, H, t, lean) {
+    var on = t > 0 && t < 1;
+    book.cast.style.display = book.fold.style.display = on ? 'block' : 'none';
+    if (!on) return;
+    var a = lean * .2 * Math.sin(Math.PI * Math.min(1, t * 1.05)), nx = Math.cos(a), ny = Math.sin(a), x = W * (1 - t), d = x * nx + H / 2 * ny;
+    var sheet = [[0, 0], [W, 0], [W, H], [0, H]], src = cards[turn.a - 1].src;
+    el.style.clipPath = cut(sheet, nx, ny, d);
+    if (book.print.getAttribute('src') !== src) book.print.src = src;
+    book.back.style.clipPath = cut(sheet, -nx, -ny, -d);
+    book.back.style.transform = 'matrix(' + [1 - 2 * nx * nx, -2 * nx * ny, -2 * nx * ny, 1 - 2 * ny * ny, 2 * d * nx, 2 * d * ny].map(function (v) { return v.toFixed(5); }).join(',') + ')';
+    // Shading on the back runs outward from the fold
+    var len = W * nx + H * Math.abs(ny), from = (W * nx + H * ny - len) / 2, r = Math.max(40, W * t);
+    function at(v) { return ((d + v - from) / len * 100).toFixed(2) + '%'; }
+    book.sheen.style.background = 'linear-gradient(' + (90 + a * 180 / Math.PI).toFixed(2) + 'deg,rgba(90,115,140,.42) ' + at(0) + ',rgba(140,165,190,.2) ' + at(r * .09) +
+      ',rgba(255,255,255,0) ' + at(r * .3) + ',rgba(255,255,255,0) ' + at(r * .75) + ',rgba(120,145,170,.16) ' + at(r) + ')';
+    book.cast.style.width = (40 + W * .16 * Math.sin(Math.PI * t)).toFixed(1) + 'px';
+    book.cast.style.transform = 'translateX(' + x.toFixed(1) + 'px) rotate(' + a.toFixed(4) + 'rad)';
+    book.cast.style.opacity = Math.min(1, (1 - t) * 4);
+  }
+  function paint() {
     if (!cards.length) return;
-    d = d || 0;
-    var t = clamp(Math.abs(d) / (box.W * REACH), 0, 1), dir = d > 0 ? -1 : 1, held0 = d && held(d);
-    if (d && !cards[page - 1 + dir]) t = 0; // nothing on that side: the pile stays put
+    var W = box.W, a = turn ? turn.a : page, b = turn ? turn.b : page, t = turn ? turn.t : 0, left = mix(edges(a), edges(b), t);
+    var top = Math.max((box.h - box.H) / 2, zoom > 1 ? 24 : -1e4) + pan.y;
+    book.el.style.width = W + 'px'; book.el.style.height = box.H + 'px';
+    book.el.style.transform = 'translate(' + Math.round((box.w - W) / 2 + pan.x + shift) + 'px,' + Math.round(top) + 'px)';
+    book.edge1.style.opacity = clamp(left, 0, 1); book.edge2.style.opacity = clamp(left - 1, 0, 1);
     cards.forEach(function (c) {
-      var rel = c.n - page, p = rel === 0 && d ? held0 : blend(slot(rel), slot(rel - dir), t), st = c.el.style;
-      if (Math.abs(rel) <= 3) load(c);
-      st.width = box.W + 'px'; st.height = box.H + 'px';
-      st.transform = css(p); st.zIndex = depth(rel, dir);
-      st.opacity = zoom > 1 && rel ? 0 : p.o;
-      c.el.classList.toggle('is-current', rel === 0);
-      c.el.setAttribute('aria-hidden', rel !== 0);
+      var on = c.n === a || c.n === b, st = c.el.style;
+      if (on || Math.abs(c.n - page) <= 2) load(c);
+      st.visibility = on ? 'visible' : 'hidden'; st.zIndex = c.n === a ? 2 : 1;
+      st.clipPath = t >= 1 && c.n === a ? 'inset(0 100% 0 0)' : 'none';
+      c.el.setAttribute('aria-hidden', c.n !== page);
+    });
+    bend(cards[a - 1].el, W, box.H, t, turn ? turn.lean : 0);
+  }
+  // Ends any turn at once; call paint() after it
+  function settle() { cancelAnimationFrame(frame); frame = 0; turn = null; shift = 0; }
+  // Finishes the turn from wherever it is. After a swipe the page is already moving, so it only slows down.
+  function run(swiped) {
+    cancelAnimationFrame(frame);
+    if (calm.matches || zoom > 1) { settle(); paint(); return; }
+    var t0 = turn ? turn.t : 0, t1 = turn && page === turn.b ? 1 : 0, s0 = shift, start = 0;
+    var ms = swiped ? Math.max(TIME * Math.abs(t1 - t0), 240) : TIME;
+    frame = requestAnimationFrame(function step(now) {
+      start = start || now;
+      var k = clamp((now - start) / ms, 0, 1), e = swiped ? 1 - Math.pow(1 - k, 3) : k < .5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
+      if (turn) turn.t = mix(t0, t1, e);
+      shift = s0 * (1 - e);
+      if (k < 1) frame = requestAnimationFrame(step); else settle();
+      paint();
     });
   }
-  function settle() { running.splice(0).forEach(function (a) { a.cancel(); }); }
-  // Moves the pile from where it is now (drag offset d) to `to`; the page that leaves swings out, then slips in behind
-  function animate(d, to) {
-    var from = page, dir = to === from ? 0 : to > from ? 1 : -1;
-    settle(); layout(d);
-    var before = cards.map(function (c) { return { transform: c.el.style.transform, opacity: c.el.style.opacity }; });
-    page = to; layout(); syncPage();
-    if (calm.matches || zoom > 1 || !cards[0].el.animate) return;
-    cards.forEach(function (c, i) {
-      var a = before[i], b = { transform: c.el.style.transform, opacity: c.el.style.opacity }, frames = [a, b];
-      if (a.transform === b.transform && a.opacity === b.opacity) return;
-      if (dir && c.n === from) {
-        var out = css(held(-dir * Math.max(Math.abs(d), box.W * .62))), under = c.el.style.zIndex;
-        frames = [
-          { transform: a.transform, zIndex: 20, easing: 'cubic-bezier(.3, .7, .5, 1)' }, { transform: out, zIndex: 20, offset: .45 },
-          { transform: out, zIndex: under, offset: .45, easing: 'cubic-bezier(.4, 0, .3, 1)' }, { transform: b.transform, zIndex: under }
-        ];
-        running.push(c.el.animate(frames, { duration: TIME }));
-        return;
-      }
-      running.push(c.el.animate(frames, { duration: TIME, easing: EASE }));
-    });
+  function turnTo(to, lean) { return { a: Math.min(page, to), b: Math.max(page, to), t: to > page ? 0 : 1, lean: lean }; }
+  function go(to) {
+    to = clamp(to, 1, cards.length);
+    if (to === page) return;
+    pan.x = pan.y = 0;
+    // Changing direction halfway through a turn folds the same page back
+    if (!turn || (to !== turn.a && to !== turn.b)) { settle(); turn = turnTo(to, 1); }
+    page = to; syncPage(); run();
   }
   function syncPage() {
     var n = cards.length;
@@ -266,12 +289,6 @@
     els.zoomValue.textContent = Math.round(zoom * 100) + '%';
     $$('[data-tl-zoom]', els.viewer).forEach(function (b) { b.disabled = ZOOMS[ZOOMS.indexOf(zoom) + Number(b.dataset.tlZoom)] === undefined; });
     els.stage.classList.toggle('is-zoomed', zoom > 1);
-  }
-  function go(to, d) {
-    to = clamp(to, 1, cards.length);
-    if (to === page && !d) return;
-    pan.x = pan.y = 0;
-    animate(d || 0, to);
   }
 
   /* Zoom: above 100% dragging moves around the page instead of turning it */
@@ -284,7 +301,7 @@
       pan.y = at ? (y0 - at.y) * k + at.y - box.h / 2 + box.H / 2 : y0 * k;
       limitPan();
     } else pan.x = pan.y = 0;
-    layout(); syncPage();
+    paint(); syncPage();
   }
   function limitPan() {
     var mx = Math.max(0, (box.W - box.w) / 2 + 24), my = Math.max(0, box.H + 48 - box.h);
@@ -300,13 +317,12 @@
     els.stage.classList.remove('is-dragging');
     return d;
   }
-  function cancelDrag() { var d = drop(); if (d && d.on && zoom <= 1) animate(d.dx, page); }
+  function cancelDrag() { var d = drop(); if (d && d.on && zoom <= 1) run(true); }
   els.stage.addEventListener('pointerdown', function (e) {
     if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
     if (!e.isPrimary) { cancelDrag(); return; } // second finger: a pinch
     if (window.visualViewport && visualViewport.scale > 1.01) return; // pinched in: the browser pans
-    var card = e.target.closest('.tl-sheetpage');
-    drag = { id: e.pointerId, a: point(e), last: [point(e)], dx: 0, on: false, card: card ? Number(card.dataset.n) : 0, pan: { x: pan.x, y: pan.y } };
+    drag = { id: e.pointerId, a: point(e), last: [point(e)], dx: 0, on: false, book: !!e.target.closest('.tl-book'), pan: { x: pan.x, y: pan.y } };
   });
   els.stage.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
@@ -314,33 +330,38 @@
     if (!drag.on) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
       if (zoom <= 1 && Math.abs(dy) > Math.abs(dx)) { if (e.pointerType !== 'mouse') drag = null; return; } // a vertical scroll
+      var r = book.el.getBoundingClientRect();
+      drag.lean = clamp((drag.a.y - r.top) / r.height * 2 - 1, -1, 1); // where the page was taken hold of
       drag.on = true; drag.a.x += zoom <= 1 ? Math.sign(dx) * 6 : 0; dx = e.clientX - drag.a.x;
       settle();
       els.stage.setPointerCapture(e.pointerId); els.stage.classList.add('is-dragging');
     }
-    if (zoom > 1) { pan.x = drag.pan.x + dx; pan.y = drag.pan.y + dy; limitPan(); layout(); return; }
-    // No page on that side: the front page resists
-    drag.dx = cards[page - 1 + (dx < 0 ? 1 : -1)] ? dx : dx * .22;
+    if (zoom > 1) { pan.x = drag.pan.x + dx; pan.y = drag.pan.y + dy; limitPan(); paint(); return; }
+    // The fold follows the finger. No page on that side: the book gives a little instead.
+    var to = page + (dx < 0 ? 1 : -1), far = clamp(Math.abs(dx) / box.W, 0, 1);
+    drag.dx = dx; turn = null; shift = 0;
+    if (!cards[to - 1]) shift = dx * .12;
+    else if (dx) { turn = turnTo(to, drag.lean); turn.t = Math.abs(turn.t - far); }
     drag.last.push(point(e)); if (drag.last.length > 5) drag.last.shift();
-    layout(drag.dx);
+    paint();
   });
   els.stage.addEventListener('pointerup', function (e) {
     if (!drag || e.pointerId !== drag.id) return;
     var d = drop();
-    if (!d.on) { tap(e, d.card); return; }
+    if (!d.on) { tap(e, d.book); return; }
     if (zoom > 1) return;
     var a = d.last[0], ms = e.timeStamp - a.t, v = ms > 0 && ms < 200 ? (e.clientX - a.x) / ms : 0; // px/ms at release
     var dir = d.dx < 0 ? 1 : -1, far = Math.abs(d.dx) > box.W * .24, flick = Math.abs(v) > .4 && v * dir < 0 && Math.abs(d.dx) > 12;
     var back = Math.abs(v) > .4 && v * dir > 0; // pulled back before letting go
-    animate(d.dx, cards[page - 1 + dir] && (far || flick) && !back ? page + dir : page);
+    if (turn && (far || flick) && !back) { page += dir; syncPage(); }
+    run(true);
   });
   els.stage.addEventListener('pointercancel', cancelDrag);
   els.stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  // Tap a page behind to turn to it; double-tap the front page to zoom
-  function tap(e, n) {
+  // Double-tap the page to zoom
+  function tap(e, on) {
     var twice = lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 24;
-    if (n && n !== page && zoom <= 1) { lastTap = null; go(page + Math.sign(n - page)); return; }
-    if (!n || !twice) { lastTap = n ? point(e) : null; return; }
+    if (!on || !twice) { lastTap = on ? point(e) : null; return; }
     lastTap = null;
     var b = els.stage.getBoundingClientRect();
     setZoom(zoom > 1 ? 1 : 2, { x: e.clientX - b.left - b.width / 2, y: e.clientY - b.top - b.height / 2 });
@@ -349,7 +370,7 @@
   var wheel = { sum: 0, t: 0, lock: false };
   els.stage.addEventListener('wheel', function (e) {
     if (e.ctrlKey) return;
-    if (zoom > 1) { e.preventDefault(); pan.x -= e.deltaX; pan.y -= e.deltaY; settle(); limitPan(); layout(); return; }
+    if (zoom > 1) { e.preventDefault(); pan.x -= e.deltaX; pan.y -= e.deltaY; settle(); limitPan(); paint(); return; }
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault();
     if (e.timeStamp - wheel.t > 160) { wheel.sum = 0; wheel.lock = false; }
@@ -379,7 +400,7 @@
     else if (b.hasAttribute('data-tl-close')) closeFull();
     else if (b.hasAttribute('data-tl-open')) e.preventDefault(); // the exam's own page is not designed yet
   });
-  new ResizeObserver(function () { drop(); settle(); measure(); limitPan(); layout(); }).observe(els.stage);
+  new ResizeObserver(function () { drop(); settle(); measure(); limitPan(); paint(); }).observe(els.stage);
 
   /* ---------- Full screen: phones, and "Toàn màn hình" ---------- */
   function openFull() {

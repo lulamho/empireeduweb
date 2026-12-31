@@ -121,24 +121,34 @@ a.tl-room:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -4px var(-
 .tl-open { display: inline-flex; align-items: center; gap: 8px; flex: none; height: 36px; padding: 0 12px; border-radius: 100px; background: var(--r-btn); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--white); white-space: nowrap; transition: box-shadow .3s var(--ease-out); }
 .tl-open:hover { box-shadow: 0 6px 14px -4px var(--r-shadow); }
 
-/* Xấp trang. Position, size and tilt of every page are set in js/tai-lieu.js. */
+/* Sách lật. Size, position and the turning page are set in js/tai-lieu.js. */
 .tl-stage { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--r-tab); touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; cursor: grab; }
 .tl-stage.is-dragging { cursor: grabbing; }
 .tl-stage.is-zoomed { touch-action: none; }
 .tl-stage.is-pinched { touch-action: auto; }
 .pld .tl-stage:focus-visible { outline: 2px solid var(--r-accent); outline-offset: -2px; }
 .tl-stack { position: absolute; inset: 0; }
-.tl-sheetpage { position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 6px; background: var(--white); transform-origin: 0 0; box-shadow: 0 0 0 1px var(--r-line), 0 2px 8px rgba(0, 51, 89, .08); -webkit-touch-callout: none; }
-.tl-sheetpage.is-current { box-shadow: 0 0 0 1px var(--r-line), 0 6px 20px rgba(0, 51, 89, .16); }
-.tl-sheetpage img { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .2s; pointer-events: none; }
-.tl-sheetpage.is-loaded img { opacity: 1; }
-.tl-arrow { position: absolute; top: calc(50% - 20px); z-index: 30; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--r-line); border-radius: 50%; background: var(--white); color: var(--r-accent); cursor: pointer; transition: opacity .2s, background-color .2s; }
+.tl-book { position: absolute; left: 0; top: 0; border-radius: 2px 6px 6px 2px; box-shadow: 0 6px 20px rgba(0, 51, 89, .16); -webkit-touch-callout: none; }
+.tl-book__edge { position: absolute; left: 4px; right: -4px; top: 3px; bottom: -1px; border: 1px solid var(--r-line); border-radius: 0 6px 6px 0; background: var(--white); }
+.tl-book__edge--2 { right: -8px; top: 6px; bottom: -2px; }
+.tl-book__leaves { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--white); }
+.tl-leaf { position: absolute; inset: 0; background: var(--white); }
+.tl-leaf img { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.tl-leaf.is-loaded img { opacity: 1; }
+.tl-book__cast, .tl-book__fold, .tl-book__back, .tl-book__sheen, .tl-book__spine { position: absolute; left: 0; top: 0; pointer-events: none; }
+.tl-book__cast { z-index: 3; top: -20%; height: 140%; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(13, 41, 71, .32), rgba(13, 41, 71, .12) 35%, rgba(13, 41, 71, 0)); }
+.tl-book__fold { z-index: 4; width: 100%; height: 100%; filter: drop-shadow(-3px 0 9px rgba(0, 38, 76, .28)); }
+.tl-book__back { width: 100%; height: 100%; overflow: hidden; background: var(--white); transform-origin: 0 0; }
+.tl-book__back img { display: block; width: 100%; height: 100%; opacity: .07; }
+.tl-book__sheen { width: 100%; height: 100%; }
+.tl-book__spine { z-index: 5; width: 36px; height: 100%; background: linear-gradient(90deg, rgba(13, 41, 71, .2), rgba(13, 41, 71, .07) 25%, rgba(13, 41, 71, 0)); }
+.tl-arrow { position: absolute; top: calc(50% - 20px); z-index: 30; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--r-line); border-radius: 50%; background: var(--white); color: var(--r-accent); cursor: pointer; transition: background-color .2s; }
+.tl-arrow .tl-ic { width: 24px; height: 24px; }
 .tl-arrow--prev { left: 16px; }
 .tl-arrow--next { right: 16px; }
 .tl-arrow--prev .tl-ic, .tl-foot__btn:not(.tl-foot__btn--next) .tl-ic { transform: scaleX(-1); }
 .tl-arrow:not(:disabled):hover { background: var(--r-soft); }
 .tl-arrow:disabled { border-color: var(--r-row); color: #a3a3a3; cursor: default; }
-.tl-stage.is-dragging .tl-arrow { opacity: 0; }
 
 /* Toàn màn hình */
 .tl-full { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--white); }
